@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">opah</string>
+
+    <string-array name="islands">
+        <item>Oahu</item>
+        <item>Maui</item>
+        <item>Kauai</item>
+        <item>Hawaii</item>
+    </string-array>
+
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
 </resources>
