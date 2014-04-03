@@ -3,9 +3,11 @@ package com.opah.activities;
 import android.app.Activity;
 import android.app.ListActivity;
 import android.app.LoaderManager;
+import android.content.Intent;
 import android.content.Loader;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.SimpleCursorAdapter;
 import com.opah.data.helpers.SiteHelper;
 
@@ -37,5 +39,11 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
     @Override
     public void onLoaderReset(Loader<Cursor> cursorLoader) {
         site_adapter.swapCursor(null);
+    }
+
+
+    public void launch_site_activity(View view) {
+        Intent intent = new Intent(this, Site.class);
+        startActivity(intent);
     }
 }

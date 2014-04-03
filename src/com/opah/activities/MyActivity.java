@@ -28,6 +28,7 @@ public class MyActivity extends Activity {
         menu_options = getResources().getStringArray(R.array.menu_options);
 
         drawerList.setAdapter(new ArrayAdapter<String>(this, R.layout.drawer_list_item, menu_options));
+        drawerList.setOnClickListener();
 
         getActionBar().setDisplayHomeAsUpEnabled(true);
         getActionBar().setHomeButtonEnabled(true);
@@ -74,4 +75,6 @@ public class MyActivity extends Activity {
         // Handle your other action bar items...
         return super.onOptionsItemSelected(item);
     }
+
+
 }

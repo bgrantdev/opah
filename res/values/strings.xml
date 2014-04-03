@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--Application Strings-->
     <string name="app_name">opah</string>
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
 
+    <!--String Arrays-->
     <string-array name="islands">
         <item>Oahu</item>
         <item>Maui</item>
@@ -13,16 +17,21 @@
         <item>Sites</item>
     </string-array>
 
-    <string-array name="car-tyoes">
+    <string-array name="car_types">
         <item>Car</item>
         <item>Truck</item>
         <item>Van</item>
         <item>SUV</item>
     </string-array>
 
-    <!--Button Text-->
-    <string name="add_site">Add Site</string>
 
-    <string name="drawer_open">Open navigation drawer</string>
-    <string name="drawer_close">Close navigation drawer</string>
+    <!--Buttons Text-->
+    <string name="add_site">Add Site</string>
+    <string name="save">Save</string>
+
+    <!--Labels Text-->
+    <string name="code">Code:</string>
+    <string name="description">Desciption:</string>
+    <string name="Island">Island</string>
+
 </resources>
