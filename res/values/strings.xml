@@ -9,6 +9,17 @@
         <item>Hawaii</item>
     </string-array>
 
+    <string-array name="menu_options">
+        <item>Sites</item>
+    </string-array>
+
+    <string-array name="car-tyoes">
+        <item>Car</item>
+        <item>Truck</item>
+        <item>Van</item>
+        <item>SUV</item>
+    </string-array>
+
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
 </resources>

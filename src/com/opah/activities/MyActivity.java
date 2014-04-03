@@ -15,20 +15,19 @@ public class MyActivity extends Activity {
 
     private DrawerLayout drawer;
     private ListView drawerList;
-    private String[] islands;
+    private String[] menu_options;
     private ActionBarDrawerToggle mDrawerToggle;
-    /**
-     * Called when the activity is first created.
-     */
+
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
         drawer = (DrawerLayout)findViewById(R.id.drawer_layout);
         drawerList = (ListView)findViewById(R.id.left_drawer);
-        islands = getResources().getStringArray(R.array.islands);
+        menu_options = getResources().getStringArray(R.array.menu_options);
 
-        drawerList.setAdapter(new ArrayAdapter<String>(this, R.layout.drawer_list_item, islands));
+        drawerList.setAdapter(new ArrayAdapter<String>(this, R.layout.drawer_list_item, menu_options));
 
         getActionBar().setDisplayHomeAsUpEnabled(true);
         getActionBar().setHomeButtonEnabled(true);
@@ -40,7 +39,7 @@ public class MyActivity extends Activity {
                 R.string.drawer_close  /* "close drawer" description for accessibility */
         ) {
             public void onDrawerClosed(View view) {
-                getActionBar().setTitle("Options");
+                getActionBar().setTitle("Opah");
                 invalidateOptionsMenu(); // creates call to onPrepareOptionsMenu()
             }
 
@@ -50,7 +49,6 @@ public class MyActivity extends Activity {
             }
         };
         drawer.setDrawerListener(mDrawerToggle);
-
     }
 
     @Override
@@ -74,7 +72,6 @@ public class MyActivity extends Activity {
             return true;
         }
         // Handle your other action bar items...
-
         return super.onOptionsItemSelected(item);
     }
 }
