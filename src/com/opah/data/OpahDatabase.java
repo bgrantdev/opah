@@ -16,10 +16,10 @@ public class OpahDatabase extends SQLiteOpenHelper {
     public static final String SITES_TABLE_NAME = "site";
 
     //SITES COLUMN NAMES
-    private static final String COLUMN_SITE_ID = "_id";
-    private static final String COLUMN_SITE_CODE = "code";
-    private static final String COLUMN_SITE_DESCRIPTION = "description";
-    private static final String COLUMN_SITE_ISLAND = "island";
+    public static final String COLUMN_SITE_ID = "_id";
+    public static final String COLUMN_SITE_CODE = "code";
+    public static final String COLUMN_SITE_DESCRIPTION = "description";
+    public static final String COLUMN_SITE_ISLAND = "island";
 
     //CREATE TABLE STRINGS
     private static final String CREATE_TABLE_SITES =
