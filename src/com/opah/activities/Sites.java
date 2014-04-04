@@ -34,7 +34,7 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.sites);
-        site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, SiteHelper.listview_columns, SiteHelper.listview_views, 0);
+        site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, listview_columns, listview_views, 0);
         getLoaderManager().initLoader(0, null, this);
         setListAdapter(site_adapter);
     }
