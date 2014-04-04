@@ -10,20 +10,25 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"/>
 
-    <EditText android:background="@color/white"
+    <EditText android:id="@+id/site_code_input"
+            android:background="@color/white"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:textSize="35sp"/>
+            android:textSize="35sp"
+            android:textColor="@color/black"
+            android:inputType="number"/>
 
     <TextView android:text="@string/description"
               android:textSize="35sp"
               android:layout_width="fill_parent"
               android:layout_height="wrap_content"/>
 
-    <EditText android:background="@color/white"
+    <EditText android:id="@+id/site_description_input"
+              android:background="@color/white"
               android:layout_width="fill_parent"
-              android:layout_height="wrap_content"
-              android:textSize="180sp"/>
+              android:layout_height="100sp"
+              android:textSize="35sp"
+              android:textColor="@color/black"/>
 
     <TextView android:text="@string/Island"
               android:textSize="35sp"
@@ -37,7 +42,7 @@
 
     <Button android:text="@string/save"
             android:layout_width="fill_parent"
-            android:layout_height="wrap_content"/>
-
+            android:layout_height="wrap_content"
+            android:onClick="save_site" ></Button>
 
 </LinearLayout>

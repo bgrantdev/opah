@@ -36,8 +36,11 @@ public class OpahContentProvider extends ContentProvider {
     }
 
     @Override
-    public Cursor query(Uri uri, String[] strings, String s, String[] strings2, String s2) {
-        return null;
+    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+        Cursor cursor;
+        String table = this.getType(uri);
+        cursor = database.getReadableDatabase().query(table, projection, selection, selectionArgs, sortOrder, null, null);
+        return cursor;
     }
 
     @Override
@@ -64,7 +67,7 @@ public class OpahContentProvider extends ContentProvider {
             getContext().getContentResolver().notifyChange(uri, null);
         }
         else{
-            throw new SQLException("Failed to insert row into uri");
+            throw new SQLException("Failed to insert Row");
         }
         return null;
     }
