@@ -10,48 +10,69 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
+import com.opah.adapters.Utilities;
 import com.opah.data.OpahContentProvider;
 import com.opah.data.OpahDatabase;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Site extends Activity {
 
     Spinner island_spinner;
-    EditText code;
-    EditText description;
+    EditText code_input, description_input;
+    String code, island, description;
+    int site_id;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.site);
-        code = (EditText)findViewById(R.id.site_code_input);
-        description = (EditText)findViewById(R.id.site_description_input);
+        code_input = (EditText)findViewById(R.id.site_code_input);
+        description_input = (EditText)findViewById(R.id.site_description_input);
         island_spinner = (Spinner)findViewById(R.id.island_spinner);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.islands, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         island_spinner.setAdapter(adapter);
-
+        if (getIntent().getExtras() != null){
+            site_id = getIntent().getIntExtra("id", -1);
+            code = getIntent().getStringExtra("code");
+            description = getIntent().getStringExtra("description");
+            island = getIntent().getStringExtra("island");
+            code_input.setText(code);
+            description_input.setText(description);
+            island_spinner.setSelection(getIndex(island));
+        }
     }
 
     public void save_site(View view) {
-        if (code.getText().toString().isEmpty() || description.getText().toString().isEmpty()){
-            //Raise Error Message or Toast no blank fields
-
+        if (code_input.getText().toString().isEmpty() || description_input.getText().toString().isEmpty()){
+            Utilities.raiseErrorMessage("Fields cannot be blank", this);
         }
         else{
             try{
                 ContentValues values = new ContentValues();
-                values.put(OpahDatabase.COLUMN_SITE_CODE, code.getText().toString());
-                values.put(OpahDatabase.COLUMN_SITE_DESCRIPTION, description.getText().toString());
+                values.put(OpahDatabase.COLUMN_SITE_CODE, code_input.getText().toString());
+                values.put(OpahDatabase.COLUMN_SITE_DESCRIPTION, description_input.getText().toString());
                 values.put(OpahDatabase.COLUMN_SITE_ISLAND, island_spinner.getSelectedItem().toString());
-                Uri uri = getContentResolver().insert(OpahContentProvider.SITE_URI, values);
+                if (site_id > 0){
+                    String selection = "_id = ? ";
+                    String [] selectionArgs = { Integer.toString(site_id)};
+                    getContentResolver().update(OpahContentProvider.SITE_URI, values, selection, selectionArgs);
+                }
+                else{
+                    Uri uri = getContentResolver().insert(OpahContentProvider.SITE_URI, values);
+                }
             }
             catch(Exception exception){
-                AlertDialog alert = new AlertDialog.Builder(this).create();
-                alert.setMessage(exception.getMessage());
+                Utilities.raiseErrorMessage(exception.toString(), this);
             }
-
         }
+    }
 
+    private int getIndex(String myString){
+        ArrayList<String> list = new ArrayList(Arrays.asList(getResources().getStringArray(R.array.islands)));
+        int index = list.indexOf(myString);
+        return index;
     }
 }
