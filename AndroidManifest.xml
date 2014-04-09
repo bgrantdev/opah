@@ -14,7 +14,7 @@
         </activity>
         <activity android:name=".Sites"/>
         <activity android:name=".Site"/>
-        <activity android:name=".SelectSurveyType"/>
+        <activity android:name=".SelectSurvey"/>
         <provider android:authorities="com.opah.data.OpahContentProvider" android:name="com.opah.data.OpahContentProvider"></provider>
     </application>
 </manifest>

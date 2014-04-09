@@ -1,4 +1,4 @@
-package com.opah.adapters;
+package com.opah.utilities;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -12,5 +12,20 @@ public class Utilities {
         AlertDialog alert = new AlertDialog.Builder(context).create();
         alert.setMessage(message);
         alert.show();
+    }
+
+    public static int islandToInt(String island){
+
+        return 0;
+    }
+
+    public static int weatherToInt(String weather){
+
+        return 0;
+    }
+
+    public static int vehicleToInt(String vehicle){
+
+        return 0;
     }
 }

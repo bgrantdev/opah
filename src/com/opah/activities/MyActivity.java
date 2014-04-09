@@ -1,34 +1,39 @@
 package com.opah.activities;
 
 import android.app.Activity;
+import android.app.LoaderManager;
+import android.content.CursorLoader;
 import android.content.Intent;
+import android.content.Loader;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.support.v4.app.ActionBarDrawerToggle;
 import android.support.v4.widget.DrawerLayout;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
+import android.widget.*;
 import android.content.res.Configuration;
 import android.view.MenuItem;
+import com.opah.data.helpers.SiteHelper;
 
 
-public class MyActivity extends Activity {
+public class MyActivity extends Activity  implements LoaderManager.LoaderCallbacks<Cursor> {
 
     private DrawerLayout drawer;
-    private ListView drawerList;
+    private ListView drawerList, sites_list;
     private String[] menu_options;
     private ActionBarDrawerToggle mDrawerToggle;
+    private SimpleCursorAdapter site_adapter;
 
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
+
+        //Drawer Setup
         drawer = (DrawerLayout)findViewById(R.id.drawer_layout);
         drawerList = (ListView)findViewById(R.id.left_drawer);
         menu_options = getResources().getStringArray(R.array.menu_options);
-
         drawerList.setAdapter(new ArrayAdapter<String>(this, R.layout.drawer_list_item, menu_options));
         drawerList.setOnItemClickListener(new DrawerItemClickListener());
 
@@ -52,8 +57,17 @@ public class MyActivity extends Activity {
             }
         };
         drawer.setDrawerListener(mDrawerToggle);
+
+        //Set up sites list
+        sites_list = (ListView)findViewById(R.id.sites_list);
+        site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, SiteHelper.listview_columns, SiteHelper.listview_views, 0);        menu_options = getResources().getStringArray(R.array.menu_options);
+        sites_list.setOnItemClickListener(new SitesItemClickListener());
+        getLoaderManager().initLoader(0, null, this);
+        sites_list.setAdapter(site_adapter);
     }
 
+
+    /*Drawer Methods*/
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
@@ -76,6 +90,41 @@ public class MyActivity extends Activity {
         }
         // Handle your other action bar items...
         return super.onOptionsItemSelected(item);
+    }
+
+    /*Cursor Loader Methods*/
+    @Override
+    public Loader<Cursor> onCreateLoader(int i, Bundle bundle) {
+        return SiteHelper.get_sites_for_listview(this);
+//        CursorLoader sites = new CursorLoader(this, OpahContentProvider.SITE_URI, null, null, null, null);
+//        return sites;
+    }
+
+    @Override
+    public void onLoadFinished(Loader<Cursor> cursorLoader, Cursor cursor) {
+        site_adapter.swapCursor(cursor);
+    }
+
+    @Override
+    public void onLoaderReset(Loader<Cursor> cursorLoader) {
+        site_adapter.swapCursor(null);
+    }
+
+    private class SitesItemClickListener implements AdapterView.OnItemClickListener{
+
+        @Override
+        public void onItemClick(AdapterView<?> adapterView, View view, int i, long id) {
+            LinearLayout linearLayout = (LinearLayout)view;
+            TextView code = (TextView)linearLayout.getChildAt(0);
+            TextView description = (TextView)linearLayout.getChildAt(1);
+            TextView island = (TextView)linearLayout.getChildAt(2);
+            Bundle bundle = new Bundle();
+            bundle.putString("code", code.getText().toString());
+            bundle.putString("island", island.getText().toString());
+            Intent intent = new Intent(getApplicationContext(), SelectSurvey.class);
+            intent.putExtras(bundle);
+            startActivity(intent);
+        }
     }
 
 

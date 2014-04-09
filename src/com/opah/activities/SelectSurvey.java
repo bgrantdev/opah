@@ -1,0 +1,26 @@
+package com.opah.activities;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Spinner;
+
+/**
+ * Created by brandon on 4/8/14.
+ */
+public class SelectSurvey extends Activity {
+
+
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.select_survey);
+
+
+    }
+
+    public void launch_seatbelt_survey(View view) {
+    }
+
+    public void launch_seatbelt_night_survey(View view) {
+    }
+}

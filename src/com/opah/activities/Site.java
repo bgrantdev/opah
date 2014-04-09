@@ -1,20 +1,17 @@
 package com.opah.activities;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.net.Uri;
 import android.os.Bundle;
-import android.preference.EditTextPreference;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
-import com.opah.adapters.Utilities;
+import com.opah.utilities.Utilities;
 import com.opah.data.OpahContentProvider;
 import com.opah.data.OpahDatabase;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 

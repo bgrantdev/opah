@@ -5,6 +5,21 @@
               android:layout_width="match_parent"
               android:layout_height="match_parent">
 
+    <TextView android:textSize="30dp"
+              android:background="@color/white"
+              android:textColor="@color/black"
+              android:layout_width="fill_parent"
+              android:layout_height="wrap_content"
+              android:text="@string/edit_site_label"/>
+
+    <TextView android:textSize="20dp"
+              android:background="@color/white"
+              android:textColor="@color/black"
+              android:layout_width="fill_parent"
+              android:layout_height="wrap_content"
+              android:text="@string/edit_site_instructions"/>
+
+
     <Button android:id="@+id/add_site"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"

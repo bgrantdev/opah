@@ -33,8 +33,24 @@
     <!--Buttons Text-->
     <string name="add_site">Add Site</string>
     <string name="save">Save</string>
+    <string name="next">Next</string>
+    <string name="seatbelt_survey_regular">Seatbelt Survey</string>
+    <string name="seatbelt_survey_night">Seatbelt Survey Night</string>
 
     <!--Labels Text-->
+    <string name="select_site_label">Select Survey Site</string>
+    <string name="edit_site_label">Add or Edit Sites</string>
+
+    <!--Instructions Text-->
+    <string name="select_site_instructions">
+        Select a site by pressing it to begin conducting a survey at that location.
+    </string>
+    <string name="edit_site_instructions">
+        Select a site to edit info for that site or click Add Site button to create new site.
+    </string>
+
+
+    <!--InputLabels Text-->
     <string name="code">Code:</string>
     <string name="description">Desciption:</string>
     <string name="Island">Island</string>
