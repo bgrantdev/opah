@@ -1,6 +1,5 @@
 package com.opah.activities;
 
-import android.app.Activity;
 import android.app.ListActivity;
 import android.app.LoaderManager;
 import android.content.CursorLoader;
@@ -15,8 +14,6 @@ import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
 import com.opah.data.OpahContentProvider;
 import com.opah.data.OpahDatabase;
-import com.opah.data.helpers.SiteHelper;
-import com.opah.adapters.Utilities;
 
 /**
  * Created by brandon on 4/2/14.

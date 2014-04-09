@@ -24,10 +24,18 @@
         <item>SUV</item>
     </string-array>
 
+    <string-array name="survey_modes">
+        <item>Seatbelt</item>
+        <item>Seatbelt Night</item>
+    </string-array>
+
 
     <!--Buttons Text-->
     <string name="add_site">Add Site</string>
     <string name="save">Save</string>
+    <string name="next">Next</string>
+    <string name="seatbelt_survey_regular">Seatbelt Survey</string>
+    <string name="seatbelt_survey_night">Seatbelt Survey Night</string>
 
     <!--Labels Text-->
     <string name="code">Code:</string>

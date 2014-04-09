@@ -1,4 +1,4 @@
-package com.opah.adapters;
+package com.opah.utilities;
 
 import android.app.AlertDialog;
 import android.content.Context;
