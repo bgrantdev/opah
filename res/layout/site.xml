@@ -27,7 +27,7 @@
               android:background="@color/white"
               android:layout_width="fill_parent"
               android:layout_height="100sp"
-              android:textSize="35sp"
+              android:gravity="top"
               android:textColor="@color/black"/>
 
     <TextView android:text="@string/Island"

@@ -24,6 +24,11 @@
         <item>SUV</item>
     </string-array>
 
+    <string-array name="genders">
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+
 
     <!--Buttons Text-->
     <string name="add_site">Add Site</string>
