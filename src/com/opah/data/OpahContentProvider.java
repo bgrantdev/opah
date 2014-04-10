@@ -19,13 +19,17 @@ public class OpahContentProvider extends ContentProvider {
 
     //TABLE CODES
     private static final int SITE_TABLE_CODE = 110;
+    private static final int WEATHER_TABLE_CODE = 120;
+
 
     //TABLE URI's
     public static final Uri SITE_URI = Uri.parse(CONTENT_PROVIDER + "/" + OpahDatabase.SITES_TABLE_NAME);
+    public static final Uri WEATHER_URI = Uri.parse(CONTENT_PROVIDER + "/" + OpahDatabase.WEATHER_TABLE_NAME);
 
     private static final UriMatcher atUriMatcher = new UriMatcher(UriMatcher.NO_MATCH);
     static {
         atUriMatcher.addURI(AUTHORITY, OpahDatabase.SITES_TABLE_NAME, SITE_TABLE_CODE);
+        atUriMatcher.addURI(AUTHORITY, OpahDatabase.WEATHER_TABLE_NAME, WEATHER_TABLE_CODE);
     }
 
 
@@ -51,6 +55,9 @@ public class OpahContentProvider extends ContentProvider {
         switch(uriType){
             case SITE_TABLE_CODE:
                 table = OpahDatabase.SITES_TABLE_NAME;
+                break;
+            case WEATHER_TABLE_CODE:
+                table = OpahDatabase.WEATHER_TABLE_NAME;
                 break;
             default:
                 throw new IllegalArgumentException("Unknown URI" + Integer.toString(uriType));

@@ -9,7 +9,6 @@ import android.net.Uri;
 import com.opah.activities.R;
 import com.opah.data.OpahContentProvider;
 import com.opah.data.OpahDatabase;
-import com.opah.data.classes.Site;
 
 import java.util.ArrayList;
 

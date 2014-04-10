@@ -10,6 +10,22 @@
                   android:layout_height="wrap_content"
                   android:layout_alignParentTop="true">
 
+        <TextView
+                android:text="@string/survey_select_label"
+                android:textSize="20sp"
+                android:textColor="@color/white"
+                android:background="@color/SteelBlue"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"/>
+
+        <TextView
+                android:text="@string/survey_select_instructions"
+                android:textSize="15sp"
+                android:textColor="@color/white"
+                android:background="@color/Blue"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"/>
+
         <Button android:text="@string/seatbelt_survey_regular"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
@@ -20,10 +36,15 @@
                 android:layout_height="wrap_content"
                 android:onClick="launch_seatbelt_night_survey"/>
 
-        <Button android:text=""
+        <Button android:text="@string/childseat_survey"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:onClick=""/>
+                android:onClick="launch_childseat_survey"/>
+
+        <Button android:text="@string/misc_survey"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:onClick="launch_misc_survey"/>
     </LinearLayout>
 
 </RelativeLayout>

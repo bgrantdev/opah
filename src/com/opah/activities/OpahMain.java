@@ -1,8 +1,9 @@
 package com.opah.activities;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.LoaderManager;
-import android.content.CursorLoader;
+import android.content.Context;
 import android.content.Intent;
 import android.content.Loader;
 import android.database.Cursor;
@@ -14,9 +15,10 @@ import android.widget.*;
 import android.content.res.Configuration;
 import android.view.MenuItem;
 import com.opah.data.helpers.SiteHelper;
+import com.opah.utilities.Utilities;
 
 
-public class MyActivity extends Activity  implements LoaderManager.LoaderCallbacks<Cursor> {
+public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<Cursor>{
 
     private DrawerLayout drawer;
     private ListView drawerList, sites_list;
@@ -29,14 +31,11 @@ public class MyActivity extends Activity  implements LoaderManager.LoaderCallbac
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
-
-        //Drawer Setup
         drawer = (DrawerLayout)findViewById(R.id.drawer_layout);
         drawerList = (ListView)findViewById(R.id.left_drawer);
         menu_options = getResources().getStringArray(R.array.menu_options);
         drawerList.setAdapter(new ArrayAdapter<String>(this, R.layout.drawer_list_item, menu_options));
         drawerList.setOnItemClickListener(new DrawerItemClickListener());
-
         getActionBar().setDisplayHomeAsUpEnabled(true);
         getActionBar().setHomeButtonEnabled(true);
         mDrawerToggle = new ActionBarDrawerToggle(
@@ -61,13 +60,13 @@ public class MyActivity extends Activity  implements LoaderManager.LoaderCallbac
         //Set up sites list
         sites_list = (ListView)findViewById(R.id.sites_list);
         site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, SiteHelper.listview_columns, SiteHelper.listview_views, 0);        menu_options = getResources().getStringArray(R.array.menu_options);
-        sites_list.setOnItemClickListener(new SitesItemClickListener());
+        sites_list.setOnItemClickListener(new SiteListItemClickListener(this));
         getLoaderManager().initLoader(0, null, this);
         sites_list.setAdapter(site_adapter);
     }
 
 
-    /*Drawer Methods*/
+    //DRAWER METHODS
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
@@ -92,47 +91,64 @@ public class MyActivity extends Activity  implements LoaderManager.LoaderCallbac
         return super.onOptionsItemSelected(item);
     }
 
-    /*Cursor Loader Methods*/
+    //CURSOR LOADER METHODS
     @Override
-    public Loader<Cursor> onCreateLoader(int i, Bundle bundle) {
+    public Loader<Cursor> onCreateLoader(int id, Bundle args) {
         return SiteHelper.get_sites_for_listview(this);
-//        CursorLoader sites = new CursorLoader(this, OpahContentProvider.SITE_URI, null, null, null, null);
-//        return sites;
     }
 
     @Override
-    public void onLoadFinished(Loader<Cursor> cursorLoader, Cursor cursor) {
+    public void onLoadFinished(Loader<Cursor> loader, Cursor cursor) {
         site_adapter.swapCursor(cursor);
     }
 
     @Override
-    public void onLoaderReset(Loader<Cursor> cursorLoader) {
+    public void onLoaderReset(Loader<Cursor> loader) {
         site_adapter.swapCursor(null);
     }
 
-    private class SitesItemClickListener implements AdapterView.OnItemClickListener{
-
-        @Override
-        public void onItemClick(AdapterView<?> adapterView, View view, int i, long id) {
-            LinearLayout linearLayout = (LinearLayout)view;
-            TextView code = (TextView)linearLayout.getChildAt(0);
-            TextView description = (TextView)linearLayout.getChildAt(1);
-            TextView island = (TextView)linearLayout.getChildAt(2);
-            Bundle bundle = new Bundle();
-            bundle.putString("code", code.getText().toString());
-            bundle.putString("island", island.getText().toString());
-            Intent intent = new Intent(getApplicationContext(), SelectSurvey.class);
-            intent.putExtras(bundle);
-            startActivity(intent);
-        }
-    }
-
-
+    //PRIVATE CLASSES
     private class DrawerItemClickListener implements AdapterView.OnItemClickListener {
 
         @Override
         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-            Intent intent = new Intent(getApplicationContext(), Sites.class);
+            TextView textView = (TextView)view;
+
+            switch (position){
+                case 0:
+
+                    break;
+                case 1:
+
+                    break;
+                case 2:
+                    Intent startMain = new Intent(Intent.ACTION_MAIN);
+                    startMain.addCategory(Intent.CATEGORY_HOME);
+                    startMain.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(startMain);
+                    break;
+
+            }
+//            Intent intent = new Intent(OpahMain.this, Sites.class);
+//            startActivity(intent);
+        }
+    }
+
+    private class SiteListItemClickListener implements AdapterView.OnItemClickListener {
+
+        private Context context;
+
+        public SiteListItemClickListener(Context context){
+            this.context = context;
+        }
+
+        @Override
+        public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+//            Utilities.raiseErrorMessage(view.toString(), OpahMain.this);
+            AlertDialog alert = new AlertDialog.Builder(context).create();
+            alert.setMessage(view.toString());
+            alert.show();
+            Intent intent = new Intent(context, SelectSurvey.class);
             startActivity(intent);
         }
     }

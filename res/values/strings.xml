@@ -15,6 +15,8 @@
 
     <string-array name="menu_options">
         <item>Sites</item>
+        <item>Weather</item>
+        <item>Quit</item>
     </string-array>
 
     <string-array name="car_types">
@@ -24,9 +26,9 @@
         <item>SUV</item>
     </string-array>
 
-    <string-array name="genders">
-        <item>Male</item>
-        <item>Female</item>
+    <string-array name="times">
+        <item>Day</item>
+        <item>Night</item>
     </string-array>
 
 
@@ -36,23 +38,23 @@
     <string name="next">Next</string>
     <string name="seatbelt_survey_regular">Seatbelt Survey</string>
     <string name="seatbelt_survey_night">Seatbelt Survey Night</string>
+    <string name="childseat_survey">Childseat Survey</string>
+    <string name="misc_survey">Helmet/Truckbed/Backseat Survey</string>
 
-    <!--Labels Text-->
-    <string name="select_site_label">Select Survey Site</string>
-    <string name="edit_site_label">Add or Edit Sites</string>
+    <!--Activity Labels-->
+    <string name="site_select_label">Select Site to Survey</string>
+    <string name="site_add_edit">Add or Edit Sites</string>
+    <string name="survey_select_label">Select Survey Type</string>
 
-    <!--Instructions Text-->
-    <string name="select_site_instructions">
-        Select a site by pressing it to begin conducting a survey at that location.
-    </string>
-    <string name="edit_site_instructions">
-        Select a site to edit info for that site or click Add Site button to create new site.
-    </string>
+    <!--Instructions-->
+    <string name="site_select_instructions">Scroll through the sites list and click the site to begin survey.</string>
+    <string name="site_add_edit_instructions">Add a new site by clicking the add site button or edit an existing site </string>
+    <string name="survey_select_instructions">Select weather conditions from the dropdown and then press the button for the survey type</string>
 
-
-    <!--InputLabels Text-->
+    <!--Input Labels Text-->
     <string name="code">Code:</string>
-    <string name="description">Desciption:</string>
-    <string name="Island">Island</string>
+    <string name="description">Description:</string>
+    <string name="island">Island:</string>
+    <string name="times">Day/Night:</string>
 
 </resources>

@@ -14,12 +14,18 @@ public class OpahDatabase extends SQLiteOpenHelper {
 
     //TABLE NAMES
     public static final String SITES_TABLE_NAME = "site";
+    public static final String WEATHER_TABLE_NAME = "weather";
 
     //SITES COLUMN NAMES
     public static final String COLUMN_SITE_ID = "_id";
     public static final String COLUMN_SITE_CODE = "code";
     public static final String COLUMN_SITE_DESCRIPTION = "description";
     public static final String COLUMN_SITE_ISLAND = "island";
+    public static final String COLUMN_SITE_TIME = "time";
+
+    //WEATHER COLUMN NAMES
+    public static final String COLUMN_WEATHER_ID = "_id";
+    public static final String COLUMN_WEATHER_TITLE = "title";
 
     //CREATE TABLE STRINGS
     private static final String CREATE_TABLE_SITES =
@@ -28,8 +34,16 @@ public class OpahDatabase extends SQLiteOpenHelper {
                     "code integer not null, " +
                     "description text not null," +
                     "island text not null" +
+                    "time text not null" +
                     ");";
 
+    private static final String CREATE_TABLE_WEATHER =
+            "create table weather (" +
+                    "_id integer primary key autoincrement, " +
+                    "title integer not null, " +
+                    ");";
+
+            ;
 
 
     public OpahDatabase(Context context) {
@@ -39,6 +53,7 @@ public class OpahDatabase extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(CREATE_TABLE_SITES);
+        db.execSQL(CREATE_TABLE_WEATHER);
     }
 
     @Override

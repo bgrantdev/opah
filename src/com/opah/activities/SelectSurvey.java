@@ -23,4 +23,10 @@ public class SelectSurvey extends Activity {
 
     public void launch_seatbelt_night_survey(View view) {
     }
+
+    public void launch_misc_survey(View view) {
+    }
+
+    public void launch_childseat_survey(View view) {
+    }
 }

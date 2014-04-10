@@ -12,20 +12,34 @@ public class Utilities {
         AlertDialog alert = new AlertDialog.Builder(context).create();
         alert.setMessage(message);
         alert.show();
+
     }
 
-    public static int islandToInt(String island){
+    public static class Drawer{
 
-        return 0;
+        public static void doSomething(){
+
+        }
+
     }
 
-    public static int weatherToInt(String weather){
+    public static class CSV {
+        public static int islandToInt(String island){
 
-        return 0;
-    }
+            return 0;
+        }
 
-    public static int vehicleToInt(String vehicle){
+        public static int weatherToInt(String weather){
 
-        return 0;
+            return 0;
+        }
+
+        public static int vehicleToInt(String vehicle){
+
+            return 0;
+
+        }
     }
 }
+
+

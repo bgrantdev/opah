@@ -15,7 +15,7 @@ import android.widget.TextView;
 import com.opah.data.OpahContentProvider;
 import com.opah.data.OpahDatabase;
 import com.opah.data.helpers.SiteHelper;
-
+import com.opah.utilities.Utilities;
 
 public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks<Cursor> {
 
@@ -27,6 +27,7 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
         site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, SiteHelper.listview_columns, SiteHelper.listview_views, 0);
         getLoaderManager().initLoader(0, null, this);
         setListAdapter(site_adapter);
+
     }
 
     @Override
