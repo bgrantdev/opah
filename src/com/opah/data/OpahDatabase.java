@@ -20,6 +20,7 @@ public class OpahDatabase extends SQLiteOpenHelper {
     public static final String COLUMN_SITE_CODE = "code";
     public static final String COLUMN_SITE_DESCRIPTION = "description";
     public static final String COLUMN_SITE_ISLAND = "island";
+    public static final String COLUMN_SITE_TIME = "time";
 
     //CREATE TABLE STRINGS
     private static final String CREATE_TABLE_SITES =
@@ -28,6 +29,7 @@ public class OpahDatabase extends SQLiteOpenHelper {
                     "code integer not null, " +
                     "description text not null," +
                     "island text not null" +
+                    "time text not null" +
                     ");";
 
 

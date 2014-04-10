@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:orientation="vertical"
               android:layout_width="match_parent"
               android:layout_height="match_parent">
 
    <TextView android:text="@string/code"
-            android:textSize="35sp"
+            android:textSize="25sp"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"/>
 
@@ -19,7 +21,7 @@
             android:inputType="number"/>
 
     <TextView android:text="@string/description"
-              android:textSize="35sp"
+              android:textSize="25sp"
               android:layout_width="fill_parent"
               android:layout_height="wrap_content"/>
 
@@ -30,12 +32,22 @@
               android:textSize="35sp"
               android:textColor="@color/black"/>
 
-    <TextView android:text="@string/Island"
-              android:textSize="35sp"
+    <TextView android:text="@string/island"
+              android:textSize="25sp"
               android:layout_width="fill_parent"
               android:layout_height="wrap_content"/>
 
     <Spinner android:id="@+id/island_spinner"
+             android:layout_width="fill_parent"
+             android:layout_height="wrap_content">
+    </Spinner>
+
+    <TextView android:text="@string/times"
+              android:textSize="25sp"
+              android:layout_width="fill_parent"
+              android:layout_height="wrap_content"/>
+
+    <Spinner android:id="@+id/time_spinner"
              android:layout_width="fill_parent"
              android:layout_height="wrap_content">
     </Spinner>

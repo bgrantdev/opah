@@ -17,7 +17,7 @@ import java.util.Arrays;
 
 public class Site extends Activity {
 
-    Spinner island_spinner;
+    Spinner island_spinner, time_spinner;
     EditText code_input, description_input;
     String code, island, description;
     int site_id;
@@ -28,9 +28,15 @@ public class Site extends Activity {
         code_input = (EditText)findViewById(R.id.site_code_input);
         description_input = (EditText)findViewById(R.id.site_description_input);
         island_spinner = (Spinner)findViewById(R.id.island_spinner);
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.islands, android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        island_spinner.setAdapter(adapter);
+        ArrayAdapter<CharSequence> island_adapter = ArrayAdapter.createFromResource(this, R.array.islands, android.R.layout.simple_spinner_item);
+        island_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        island_spinner.setAdapter(island_adapter);
+
+        time_spinner = (Spinner)findViewById(R.id.time_spinner);
+        ArrayAdapter<CharSequence> time_adapter = ArrayAdapter.createFromResource(this, R.array.times, android.R.layout.simple_spinner_item);
+        time_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        time_spinner.setAdapter(time_adapter);
+
         if (getIntent().getExtras() != null){
             site_id = getIntent().getIntExtra("id", -1);
             code = getIntent().getStringExtra("code");
