@@ -10,7 +10,7 @@ public class OpahDatabase extends SQLiteOpenHelper {
 
     //DATABASE INFORMATION
     private static final String DATABASE_NAME = "opah.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     //TABLE NAMES
     public static final String SITES_TABLE_NAME = "site";
@@ -33,7 +33,7 @@ public class OpahDatabase extends SQLiteOpenHelper {
                     "_id integer primary key autoincrement, " +
                     "code integer not null, " +
                     "description text not null," +
-                    "island text not null" +
+                    "island text not null," +
                     "time text not null" +
                     ");";
 
@@ -53,7 +53,7 @@ public class OpahDatabase extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(CREATE_TABLE_SITES);
-        db.execSQL(CREATE_TABLE_WEATHER);
+//        db.execSQL(CREATE_TABLE_WEATHER);
     }
 
     @Override

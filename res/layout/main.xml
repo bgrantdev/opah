@@ -37,7 +37,6 @@
                 android:layout_weight="1"
                 android:layout_width="fill_parent"
                 android:layout_height="fill_parent"/>
->>>>>>> dd0dbad9bf8367291a8e27b2747dd08ecc8332ff
 
         </LinearLayout>
 

@@ -18,11 +18,13 @@ public class SiteHelper {
             OpahDatabase.COLUMN_SITE_CODE,
             OpahDatabase.COLUMN_SITE_DESCRIPTION,
             OpahDatabase.COLUMN_SITE_ISLAND,
+            OpahDatabase.COLUMN_SITE_TIME,
     };
     public static final int [] listview_views = {
             R.id.site_code,
             R.id.site_description,
-            R.id.site_island
+            R.id.site_island,
+            R.id.site_time,
     };
 
 

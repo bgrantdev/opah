@@ -60,7 +60,7 @@ public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<
         //Set up sites list
         sites_list = (ListView)findViewById(R.id.sites_list);
         site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, SiteHelper.listview_columns, SiteHelper.listview_views, 0);        menu_options = getResources().getStringArray(R.array.menu_options);
-        sites_list.setOnItemClickListener(new SiteListItemClickListener(this));
+        sites_list.setOnItemClickListener(new SiteListItemClickListener());
         getLoaderManager().initLoader(0, null, this);
         sites_list.setAdapter(site_adapter);
     }
@@ -116,39 +116,38 @@ public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<
 
             switch (position){
                 case 0:
-
+                    Intent intent = new Intent(OpahMain.this, Sites.class);
+                    startActivity(intent);
                     break;
                 case 1:
-
-                    break;
-                case 2:
                     Intent startMain = new Intent(Intent.ACTION_MAIN);
                     startMain.addCategory(Intent.CATEGORY_HOME);
                     startMain.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(startMain);
                     break;
-
             }
-//            Intent intent = new Intent(OpahMain.this, Sites.class);
-//            startActivity(intent);
+            Intent intent = new Intent(OpahMain.this, Sites.class);
+            startActivity(intent);
         }
     }
 
     private class SiteListItemClickListener implements AdapterView.OnItemClickListener {
 
-        private Context context;
-
-        public SiteListItemClickListener(Context context){
-            this.context = context;
-        }
-
         @Override
         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-//            Utilities.raiseErrorMessage(view.toString(), OpahMain.this);
-            AlertDialog alert = new AlertDialog.Builder(context).create();
-            alert.setMessage(view.toString());
-            alert.show();
-            Intent intent = new Intent(context, SelectSurvey.class);
+            LinearLayout linearLayout = (LinearLayout)view;
+            TextView code = (TextView)linearLayout.getChildAt(0);
+            TextView description = (TextView)linearLayout.getChildAt(1);
+            TextView island = (TextView)linearLayout.getChildAt(2);
+            TextView time = (TextView)linearLayout.getChildAt(3);
+            Bundle bundle = new Bundle();
+            bundle.putInt("id",(int)id);
+            bundle.putString("code", code.getText().toString());
+            bundle.putString("description", description.getText().toString());
+            bundle.putString("island", island.getText().toString());
+            bundle.putString("time", time.getText().toString());
+            Intent intent = new Intent(OpahMain.this, SelectSurvey.class);
+            intent.putExtras(bundle);
             startActivity(intent);
         }
     }

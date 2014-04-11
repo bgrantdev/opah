@@ -15,7 +15,6 @@
 
     <string-array name="menu_options">
         <item>Sites</item>
-        <item>Weather</item>
         <item>Quit</item>
     </string-array>
 
@@ -29,6 +28,12 @@
     <string-array name="times">
         <item>Day</item>
         <item>Night</item>
+    </string-array>
+
+    <string-array name="weather">
+        <item>Sunny</item>
+        <item>Partly Cloudy</item>
+        <item>Cloudy/Rainy</item>
     </string-array>
 
 
@@ -56,5 +61,27 @@
     <string name="description">Description:</string>
     <string name="island">Island:</string>
     <string name="times">Day/Night:</string>
+    <string name="weather">Weather:</string>
+    <string name="cellphone">Cell::</string>
+
+
+    <!--Survey Options-->
+    <string name="car">Car</string>
+    <string name="truck">Truck</string>
+    <string name="van">Van</string>
+    <string name="suv">SUV</string>
+
+    <string name="one">One</string>
+    <string name="two">Two</string>
+
+    <string name="driver">Driver</string>
+    <string name="passenger">Passenger</string>
+    <string name="both">Both</string>
+
+
+    <string name="yes">Yes</string>
+    <string name="no">no</string>
+
+
 
 </resources>

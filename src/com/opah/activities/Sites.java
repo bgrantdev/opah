@@ -27,7 +27,6 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
         site_adapter = new SimpleCursorAdapter(this, R.layout.list_site_row, null, SiteHelper.listview_columns, SiteHelper.listview_views, 0);
         getLoaderManager().initLoader(0, null, this);
         setListAdapter(site_adapter);
-
     }
 
     @Override
@@ -37,11 +36,13 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
         TextView code = (TextView)linearLayout.getChildAt(0);
         TextView description = (TextView)linearLayout.getChildAt(1);
         TextView island = (TextView)linearLayout.getChildAt(2);
+        TextView time = (TextView)linearLayout.getChildAt(3);
         Bundle bundle = new Bundle();
         bundle.putInt("id",(int)id);
         bundle.putString("code", code.getText().toString());
         bundle.putString("description", description.getText().toString());
         bundle.putString("island", island.getText().toString());
+        bundle.putString("time", time.getText().toString());
         Intent intent = new Intent(this, Site.class);
         intent.putExtras(bundle);
         startActivity(intent);
@@ -50,8 +51,6 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
     @Override
     public Loader<Cursor> onCreateLoader(int i, Bundle bundle) {
         return SiteHelper.get_sites_for_listview(this);
-//        CursorLoader sites = new CursorLoader(this, OpahContentProvider.SITE_URI, null, null, null, null);
-//        return sites;
     }
 
     @Override
@@ -63,7 +62,6 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
     public void onLoaderReset(Loader<Cursor> cursorLoader) {
         site_adapter.swapCursor(null);
     }
-
 
     public void launch_site_activity(View view) {
         Intent intent = new Intent(this, Site.class);

@@ -19,7 +19,7 @@ public class Site extends Activity {
 
     Spinner island_spinner, time_spinner;
     EditText code_input, description_input;
-    String code, island, description;
+    String code, island, description, time;
     int site_id;
 
     public void onCreate(Bundle savedInstanceState) {
@@ -28,23 +28,18 @@ public class Site extends Activity {
         code_input = (EditText)findViewById(R.id.site_code_input);
         description_input = (EditText)findViewById(R.id.site_description_input);
         island_spinner = (Spinner)findViewById(R.id.island_spinner);
-        ArrayAdapter<CharSequence> island_adapter = ArrayAdapter.createFromResource(this, R.array.islands, android.R.layout.simple_spinner_item);
-        island_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        island_spinner.setAdapter(island_adapter);
-
         time_spinner = (Spinner)findViewById(R.id.time_spinner);
-        ArrayAdapter<CharSequence> time_adapter = ArrayAdapter.createFromResource(this, R.array.times, android.R.layout.simple_spinner_item);
-        time_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        time_spinner.setAdapter(time_adapter);
 
         if (getIntent().getExtras() != null){
             site_id = getIntent().getIntExtra("id", -1);
             code = getIntent().getStringExtra("code");
             description = getIntent().getStringExtra("description");
             island = getIntent().getStringExtra("island");
+            time = getIntent().getStringExtra("time");
             code_input.setText(code);
             description_input.setText(description);
-            island_spinner.setSelection(getIndex(island));
+            island_spinner.setSelection(getIndex(island, R.array.islands));
+            island_spinner.setSelection(getIndex(island, R.array.islands));
         }
     }
 
@@ -58,6 +53,7 @@ public class Site extends Activity {
                 values.put(OpahDatabase.COLUMN_SITE_CODE, code_input.getText().toString());
                 values.put(OpahDatabase.COLUMN_SITE_DESCRIPTION, description_input.getText().toString());
                 values.put(OpahDatabase.COLUMN_SITE_ISLAND, island_spinner.getSelectedItem().toString());
+                values.put(OpahDatabase.COLUMN_SITE_TIME, time_spinner.getSelectedItem().toString());
                 if (site_id > 0){
                     String selection = "_id = ? ";
                     String [] selectionArgs = { Integer.toString(site_id)};
@@ -73,9 +69,9 @@ public class Site extends Activity {
         }
     }
 
-    private int getIndex(String myString){
-        ArrayList<String> list = new ArrayList(Arrays.asList(getResources().getStringArray(R.array.islands)));
-        int index = list.indexOf(myString);
+    private int getIndex(String value, int array){
+        ArrayList<String> list = new ArrayList(Arrays.asList(getResources().getStringArray(array)));
+        int index = list.indexOf(value);
         return index;
     }
 }

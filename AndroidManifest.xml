@@ -15,8 +15,7 @@
         <activity android:name=".Sites"/>
         <activity android:name=".Site"/>
         <activity android:name=".SelectSurvey"/>
-        <activity android:name=".WeatherTypes"/>
-        <activity android:name=".Weather"/>
+        <activity android:name=".SeatbeltSurvey"/>
         <provider android:authorities="com.opah.data.OpahContentProvider" android:name="com.opah.data.OpahContentProvider"></provider>
     </application>
 </manifest>

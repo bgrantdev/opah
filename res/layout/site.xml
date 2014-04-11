@@ -32,25 +32,38 @@
               android:gravity="top"
               android:textColor="@color/black"/>
 
+    <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+
     <TextView android:text="@string/island"
               android:textSize="25sp"
               android:layout_width="fill_parent"
-              android:layout_height="wrap_content"/>
+              android:layout_height="wrap_content"
+              android:layout_weight="1"/>
 
     <Spinner android:id="@+id/island_spinner"
              android:layout_width="fill_parent"
-             android:layout_height="wrap_content">
+             android:layout_height="wrap_content"
+            android:entries="@array/islands"
+            android:layout_weight="1">
     </Spinner>
 
     <TextView android:text="@string/times"
               android:textSize="25sp"
               android:layout_width="fill_parent"
-              android:layout_height="wrap_content"/>
+              android:layout_height="wrap_content"
+              android:layout_weight="1"/>
 
     <Spinner android:id="@+id/time_spinner"
              android:layout_width="fill_parent"
-             android:layout_height="wrap_content">
+             android:layout_height="wrap_content"
+             android:entries="@array/times"
+             android:layout_weight="1">
     </Spinner>
+
+    </LinearLayout>
 
     <Button android:text="@string/save"
             android:layout_width="fill_parent"
