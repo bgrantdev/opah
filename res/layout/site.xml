@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:orientation="vertical"
               android:layout_width="match_parent"
               android:layout_height="match_parent">
 
-   <TextView android:text="@string/code"
-            android:textSize="25sp"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"/>
+    <TextView android:text="@string/code"
+              android:textSize="25sp"
+              android:layout_width="fill_parent"
+              android:layout_height="wrap_content"/>
 
     <EditText android:id="@+id/site_code_input"
-            android:background="@color/white"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:textSize="35sp"
-            android:textColor="@color/black"
-            android:inputType="number"/>
+              android:background="@color/white"
+              android:layout_width="fill_parent"
+              android:layout_height="wrap_content"
+              android:textSize="35sp"
+              android:textColor="@color/black"
+              android:inputType="number"/>
 
     <TextView android:text="@string/description"
               android:textSize="25sp"
@@ -37,37 +36,53 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content">
 
-    <TextView android:text="@string/island"
-              android:textSize="25sp"
-              android:layout_width="fill_parent"
-              android:layout_height="wrap_content"
-              android:layout_weight="1"/>
+        <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
 
-    <Spinner android:id="@+id/island_spinner"
-             android:layout_width="fill_parent"
-             android:layout_height="wrap_content"
-            android:entries="@array/islands"
-            android:layout_weight="1">
-    </Spinner>
+            <TextView android:text="@string/island"
+                      android:textSize="25sp"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"/>
 
-    <TextView android:text="@string/times"
-              android:textSize="25sp"
-              android:layout_width="fill_parent"
-              android:layout_height="wrap_content"
-              android:layout_weight="1"/>
+            <Spinner android:id="@+id/island_spinner"
+                     android:layout_width="fill_parent"
+                     android:layout_height="wrap_content"
+                     android:entries="@array/islands"
+                     android:layout_weight="1">
+            </Spinner>
 
-    <Spinner android:id="@+id/time_spinner"
-             android:layout_width="fill_parent"
-             android:layout_height="wrap_content"
-             android:entries="@array/times"
-             android:layout_weight="1">
-    </Spinner>
+        </LinearLayout>
+
+        <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+            <TextView android:text="@string/times"
+                      android:textSize="25sp"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"/>
+
+            <Spinner android:id="@+id/time_spinner"
+                     android:layout_width="fill_parent"
+                     android:layout_height="wrap_content"
+                     android:entries="@array/times"
+                     android:layout_weight="1">
+            </Spinner>
+
+        </LinearLayout>
 
     </LinearLayout>
 
     <Button android:text="@string/save"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:onClick="save_site" ></Button>
+            android:onClick="save_site"></Button>
 
 </LinearLayout>

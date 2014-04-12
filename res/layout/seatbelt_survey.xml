@@ -1,66 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:orientation="vertical"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent" android:weightSum="1">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_height="match_parent"
+                android:layout_width="match_parent">
 
-    <RadioGroup android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_weight="0.14">
+    <LinearLayout android:layout_alignParentTop="true"
+                  android:orientation="vertical"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent" android:weightSum="1">
 
-        <RadioButton android:text="@string/car"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+        <RadioGroup android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.14">
 
-        <RadioButton android:text="@string/truck"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+            <RadioButton android:text="@string/car"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-        <RadioButton android:text="@string/suv"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+            <RadioButton android:text="@string/truck"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-        <RadioButton android:text="@string/van"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
-    </RadioGroup>
+            <RadioButton android:text="@string/suv"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+
+            <RadioButton android:text="@string/van"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+        </RadioGroup>
 
 
-    <RadioGroup android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_weight="0.14">
+        <RadioGroup android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.14">
 
-        <RadioButton android:text="@string/one"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+            <RadioButton android:text="@string/one"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-        <RadioButton android:text="@string/two"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+            <RadioButton android:text="@string/two"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-    </RadioGroup>
-    <RadioGroup android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_weight="0.14">
+        </RadioGroup>
+        <RadioGroup android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.14">
 
-        <RadioButton android:text="@string/driver"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+            <RadioButton android:text="@string/driver"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-        <RadioButton android:text="@string/passenger"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
+            <RadioButton android:text="@string/passenger"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-        <RadioButton android:text="@string/both"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"/>
-    </RadioGroup>
+            <RadioButton android:text="@string/both"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+        </RadioGroup>
 
-    <ToggleButton
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textOn="@string/yes"
-            android:textOff="@string/no"/>
+        <LinearLayout android:orientation="horizontal"
+                      android:layout_width="fill_parent"
+                      android:layout_height="wrap_content">
 
-</LinearLayout>
+            <TextView android:text="@string/cellphone"
+                      android:textSize="20sp"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"/>
+
+
+            <ToggleButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textOn="@string/yes"
+                    android:textOff="@string/no"/>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <LinearLayout android:layout_alignParentBottom="true"
+                  android:orientation="horizontal"
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content">
+        <Button android:text="@string/exit"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+        <Button android:text="@string/common"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+        <Button android:text="@string/next"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+    </LinearLayout>
+
+
+</RelativeLayout>

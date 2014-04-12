@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--Application Strings-->
-    <string name="app_name">opah</string>
+    <string name="app_name">opah - seatbelt survey</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
 
@@ -45,6 +45,8 @@
     <string name="seatbelt_survey_night">Seatbelt Survey Night</string>
     <string name="childseat_survey">Childseat Survey</string>
     <string name="misc_survey">Helmet/Truckbed/Backseat Survey</string>
+    <string name="common">C1D</string>
+    <string name="exit">Exit</string>
 
     <!--Activity Labels-->
     <string name="site_select_label">Select Site to Survey</string>
@@ -62,7 +64,7 @@
     <string name="island">Island:</string>
     <string name="times">Day/Night:</string>
     <string name="weather">Weather:</string>
-    <string name="cellphone">Cell::</string>
+    <string name="cellphone">Cell Phone:</string>
 
 
     <!--Survey Options-->
@@ -81,7 +83,5 @@
 
     <string name="yes">Yes</string>
     <string name="no">no</string>
-
-
 
 </resources>
