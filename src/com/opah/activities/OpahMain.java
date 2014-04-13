@@ -65,6 +65,13 @@ public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<
         sites_list.setAdapter(site_adapter);
     }
 
+    @Override
+    public void onResume(){
+        super.onResume();
+        getLoaderManager().restartLoader(0 ,null, this);
+        drawer.closeDrawers();
+    }
+
 
     //DRAWER METHODS
     @Override
@@ -90,6 +97,7 @@ public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<
         // Handle your other action bar items...
         return super.onOptionsItemSelected(item);
     }
+
 
     //CURSOR LOADER METHODS
     @Override

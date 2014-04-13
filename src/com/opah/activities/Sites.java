@@ -30,6 +30,12 @@ public class Sites extends ListActivity implements LoaderManager.LoaderCallbacks
     }
 
     @Override
+    public void onResume(){
+        super.onResume();
+        getLoaderManager().restartLoader(0 ,null, this);
+    }
+
+    @Override
     public void onListItemClick(ListView l, View view, int position, long id){
         super.onListItemClick(l, view, position, id);
         LinearLayout linearLayout = (LinearLayout)view;

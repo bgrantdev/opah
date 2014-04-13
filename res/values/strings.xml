@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <!--Application Strings-->
     <string name="app_name">opah - seatbelt survey</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
 
+
     <!--String Arrays-->
     <string-array name="islands">
         <item>Oahu</item>
         <item>Maui</item>
-        <item>Kauai</item>
         <item>Hawaii</item>
+        <item>Kauai</item>
     </string-array>
 
     <string-array name="menu_options">
@@ -46,7 +48,7 @@
     <string name="childseat_survey">Childseat Survey</string>
     <string name="misc_survey">Helmet/Truckbed/Backseat Survey</string>
     <string name="common">C1D</string>
-    <string name="exit">Exit</string>
+    <string name="unsure">Unsure</string>
 
     <!--Activity Labels-->
     <string name="site_select_label">Select Site to Survey</string>
@@ -76,10 +78,10 @@
     <string name="one">One</string>
     <string name="two">Two</string>
 
+    <string name="not">Not</string>
     <string name="driver">Driver</string>
     <string name="passenger">Passenger</string>
     <string name="both">Both</string>
-
 
     <string name="yes">Yes</string>
     <string name="no">no</string>

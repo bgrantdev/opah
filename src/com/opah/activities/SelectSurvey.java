@@ -12,7 +12,6 @@ import android.widget.Spinner;
 public class SelectSurvey extends Activity {
 
     private Spinner weather_spinner;
-    private String code, description, island, time;
     private Bundle bundle;
 
     public void onCreate(Bundle savedInstanceState) {
