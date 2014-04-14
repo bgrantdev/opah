@@ -9,15 +9,34 @@
                   android:layout_width="match_parent"
                   android:layout_height="match_parent" android:weightSum="1">
 
+        <LinearLayout android:orientation="horizontal"
+                      android:layout_width="fill_parent"
+                      android:layout_height="wrap_content">
+
+            <TextView android:id="@+id/filename"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"/>
+
+            <TextView android:id="@+id/entry_count"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"/>
+
+        </LinearLayout>
+
         <RadioGroup android:id="@+id/car_group"
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:layout_weight="0.14">
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.14"
+                    android:background="@color/gray">
 
             <RadioButton android:id="@+id/car_button"
                          android:text="@string/car"
                          android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"/>
+                         android:layout_height="wrap_content"
+                         android:checked="true"/>
 
             <RadioButton android:id="@+id/truck_button"
                          android:text="@string/truck"
@@ -44,12 +63,15 @@
             <RadioButton android:id="@+id/one_button"
                          android:text="@string/one"
                          android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"/>
+                         android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:onClick="disable_belted_options"/>
 
             <RadioButton android:id="@+id/two_button"
                          android:text="@string/two"
                          android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"/>
+                         android:layout_height="wrap_content"
+                        android:onClick="enable_belted_buttons"/>
 
         </RadioGroup>
         <RadioGroup android:id="@+id/belted_group"
@@ -60,7 +82,8 @@
             <RadioButton android:id="@+id/not_button"
                          android:text="@string/not"
                          android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"/>
+                         android:layout_height="wrap_content"
+                    android:checked="true"/>
 
             <RadioButton android:id="@+id/driver_button"
                          android:text="@string/driver"
@@ -70,12 +93,14 @@
             <RadioButton android:id="@+id/passenger_button"
                          android:text="@string/passenger"
                          android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"/>
+                         android:layout_height="wrap_content"
+                    android:enabled="false"/>
 
             <RadioButton android:id="@+id/both_button"
                          android:text="@string/both"
                          android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"/>
+                         android:layout_height="wrap_content"
+                    android:enabled="false"/>
         </RadioGroup>
 
         <LinearLayout android:orientation="horizontal"
@@ -88,7 +113,7 @@
                       android:layout_height="wrap_content"/>
 
 
-            <ToggleButton
+            <ToggleButton android:id="@+id/cell_button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textOn="@string/yes"

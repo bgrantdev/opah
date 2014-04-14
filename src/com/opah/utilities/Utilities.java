@@ -9,6 +9,7 @@ import com.opah.activities.R;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Calendar;
 
 /**
  * Created by brandon on 4/7/14.
@@ -58,40 +59,92 @@ public class Utilities {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEH", "CELL", "CODE"
         };
 
+
         public static String islandToInt(String island, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.islands)));
-            return Integer.toString((list.indexOf(island) + 1));
+            return Integer.toString((list.indexOf(island) + 1)) + " i";
         }
 
         public static String weatherToInt(String weather, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.weather)));
-            return Integer.toString((list.indexOf(weather) + 1));
+            return Integer.toString((list.indexOf(weather) + 1)) + " weat";
         }
 
         public static String vehicleToInt(String vehicle, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.car_types)));
-            return Integer.toString((list.indexOf(vehicle) + 1));
+            return Integer.toString((list.indexOf(vehicle) + 1)) + " veh";
+        }
+
+        public static String cellToInt(Boolean checked, Context context){
+            if (checked){
+                return "9 cell";
+            }
+            else {
+                return "1 cell";
+            }
+        }
+
+        public static String weekdayToInt(int weekday){
+            String weekdayCode = "weekday_error";
+            switch (weekday){
+                case 1:
+                    weekdayCode = "2w";
+                    break;
+                case 2:
+                    weekdayCode = "1w";
+                    break;
+                case 3:
+                    weekdayCode = "1w";
+                    break;
+                case 4:
+                    weekdayCode = "1w";
+                    break;
+                case 5:
+                    weekdayCode = "1w";
+                    break;
+                case 6:
+                    weekdayCode = "1w";
+                    break;
+                case 7:
+                    weekdayCode = "2w";
+                    break;
+            }
+            return weekdayCode;
+        }
+
+        public static String daytimeToInt(int hour){
+            String timeCode = "error time";
+            if (hour < 11){
+                timeCode = "1 time";
+            }
+            else if(hour >= 11 && hour < 15){
+                timeCode = "2 time";
+            }
+            else if (hour >= 15) {
+                timeCode = "3 time" ;
+            }
+            return timeCode;
         }
 
         public static String seatbelt_get_code(String occupants, String belted){
-            String code = "error";
+            String code = "error_code";
             if (occupants.equalsIgnoreCase("one") && belted.equalsIgnoreCase("driver")){
-                return "1";
+                return "1 code";
             }
             else if (occupants.equalsIgnoreCase("one") && belted.equalsIgnoreCase("not")){
-                return "2";
+                return "2 code";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("both")){
-                return "3";
+                return "3 code";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("not")){
-                return "4";
+                return "4 code";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("driver")){
-                return "5";
+                return "5 code";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("passenger")){
-                return "6";
+                return "6 code";
             }
             else{
                 return code;

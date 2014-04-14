@@ -25,6 +25,7 @@ public class SelectSurvey extends Activity {
         String weather = weather_spinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, SeatbeltSurvey.class);
+        intent.putExtras(bundle);
         startActivity(intent);
     }
 
