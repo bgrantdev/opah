@@ -2,7 +2,7 @@
 <resources>
 
     <!--Application Strings-->
-    <string name="app_name">opah - seatbelt survey</string>
+    <string name="app_name">Select Site</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
 
@@ -67,6 +67,9 @@
     <string name="times">Day/Night:</string>
     <string name="weather">Weather:</string>
     <string name="cellphone">Cell Phone:</string>
+    <string name="vehicle">Vehicle:</string>
+    <string name="occupants">Occupants:</string>
+
 
 
     <!--Survey Options-->
@@ -84,6 +87,13 @@
     <string name="both">Both</string>
 
     <string name="yes">Yes</string>
-    <string name="no">no</string>
+    <string name="no">No</string>
+
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+
+
+
+
 
 </resources>

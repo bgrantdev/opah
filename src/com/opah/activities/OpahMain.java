@@ -46,7 +46,7 @@ public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<
                 R.string.drawer_close  /* "close drawer" description for accessibility */
         ) {
             public void onDrawerClosed(View view) {
-                getActionBar().setTitle("Opah");
+                getActionBar().setTitle("Opah - Select Site");
                 invalidateOptionsMenu(); // creates call to onPrepareOptionsMenu()
             }
 
@@ -134,8 +134,6 @@ public class OpahMain extends Activity implements LoaderManager.LoaderCallbacks<
                     startActivity(startMain);
                     break;
             }
-            Intent intent = new Intent(OpahMain.this, Sites.class);
-            startActivity(intent);
         }
     }
 

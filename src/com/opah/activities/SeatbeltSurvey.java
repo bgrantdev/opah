@@ -34,6 +34,7 @@ public class SeatbeltSurvey extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.seatbelt_survey);
+        getActionBar().setTitle("Seatbelt Survey");
         initVariables();
     }
 
@@ -76,31 +77,48 @@ public class SeatbeltSurvey extends Activity {
 
 
     public void add_record(View view) {
-        RadioButton car_button = (RadioButton)findViewById(car_group.getCheckedRadioButtonId());
         RadioButton number_button = (RadioButton)findViewById(number_group.getCheckedRadioButtonId());
         RadioButton belted_button = (RadioButton)findViewById(belted_group.getCheckedRadioButtonId());
-        ToggleButton cell_button = (ToggleButton)findViewById(R.id.cell_button);
-        String [] entry = { Integer.toString(entry_count),
-                            code,
-                            Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
-                            Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
-                            Utilities.CSV.weatherToInt(weather, this),
-                            Utilities.CSV.islandToInt(island, this),
-                            Utilities.CSV.vehicleToInt(car_button.getText().toString(), this),
-                            Utilities.CSV.cellToInt(cell_button.isChecked(), this),
-                            Utilities.CSV.seatbelt_get_code(number_button.getText().toString(), belted_button.getText().toString()),
-                          };
+        String [] entry = create_entry();
+        entry[entry.length-1] = Utilities.CSV.seatbelt_get_code(number_button.getText().toString(), belted_button.getText().toString());
         csvwriter.writeNext(entry);
         entry_count++;
         entry_count_view.setText(String.format("Entries: %d", entry_count));
     }
 
     public void add_common_record(View view){
-
+        String [] entry = create_entry();
+        entry[entry.length-1] = Utilities.CSV.common_case_code;
+        csvwriter.writeNext(entry);
+        entry_count++;
+        entry_count_view.setText(String.format("Entries: %d", entry_count));
     }
 
     public void add_unsure_record(View view){
+        String [] entry = create_entry();
+        entry[entry.length-1] = Utilities.CSV.unsure_code;
+        csvwriter.writeNext(entry);
+        entry_count++;
+        entry_count_view.setText(String.format("Entries: %d", entry_count));
+    }
 
+    public String [] create_entry(){
+        RadioButton car_button = (RadioButton)findViewById(car_group.getCheckedRadioButtonId());
+        RadioButton number_button = (RadioButton)findViewById(number_group.getCheckedRadioButtonId());
+        RadioButton belted_button = (RadioButton)findViewById(belted_group.getCheckedRadioButtonId());
+        ToggleButton cell_button = (ToggleButton)findViewById(R.id.cell_button);
+        String [] entry = {
+                Integer.toString(entry_count),
+                code,
+                Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
+                Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
+                Utilities.CSV.weatherToInt(weather, this),
+                Utilities.CSV.islandToInt(island, this),
+                Utilities.CSV.vehicleToInt(car_button.getText().toString(), this),
+                Utilities.CSV.cellToInt(cell_button.isChecked(), this),
+                "code placeholder",
+        };
+        return entry;
     }
 
     @Override

@@ -7,9 +7,11 @@
               android:layout_height="match_parent">
 
     <TextView android:text="@string/code"
-              android:textSize="25sp"
+              android:textSize="20sp"
               android:layout_width="fill_parent"
-              android:layout_height="wrap_content"/>
+              android:layout_height="wrap_content"
+              android:textColor="@color/white"
+              android:background="@color/SteelBlue"/>
 
     <EditText android:id="@+id/site_code_input"
               android:background="@color/white"
@@ -20,9 +22,11 @@
               android:inputType="number"/>
 
     <TextView android:text="@string/description"
-              android:textSize="25sp"
+              android:textSize="20sp"
               android:layout_width="fill_parent"
-              android:layout_height="wrap_content"/>
+              android:layout_height="wrap_content"
+              android:textColor="@color/white"
+              android:background="@color/SteelBlue"/>
 
     <EditText android:id="@+id/site_description_input"
               android:background="@color/white"
@@ -44,9 +48,11 @@
 
             <TextView android:text="@string/island"
                       android:textSize="25sp"
-                      android:layout_width="wrap_content"
+                      android:layout_width="fill_parent"
                       android:layout_height="wrap_content"
-                      android:layout_weight="1"/>
+                      android:layout_weight="1"
+                      android:textColor="@color/white"
+                      android:background="@color/SteelBlue"/>
 
             <Spinner android:id="@+id/island_spinner"
                      android:layout_width="fill_parent"
@@ -65,9 +71,11 @@
 
             <TextView android:text="@string/times"
                       android:textSize="25sp"
-                      android:layout_width="wrap_content"
+                      android:layout_width="fill_parent"
                       android:layout_height="wrap_content"
-                      android:layout_weight="1"/>
+                      android:layout_weight="1"
+                      android:textColor="@color/white"
+                      android:background="@color/SteelBlue"/>
 
             <Spinner android:id="@+id/time_spinner"
                      android:layout_width="fill_parent"

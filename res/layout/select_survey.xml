@@ -9,13 +9,13 @@
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
                   android:layout_alignParentTop="true">
-    <TextView
-            android:text="@string/survey_select_label"
-            android:textSize="20sp"
-            android:textColor="@color/white"
-            android:background="@color/SteelBlue"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"/>
+    <!--<TextView-->
+            <!--android:text="@string/survey_select_label"-->
+            <!--android:textSize="20sp"-->
+            <!--android:textColor="@color/white"-->
+            <!--android:background="@color/SteelBlue"-->
+            <!--android:layout_width="fill_parent"-->
+            <!--android:layout_height="wrap_content"/>-->
 
     <TextView
             android:text="@string/survey_select_instructions"
@@ -35,7 +35,9 @@
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
                 android:text="@string/weather"
-                android:textSize="25sp"/>
+                android:textSize="20sp"
+                android:textColor="@color/white"
+                android:background="@color/SteelBlue"/>
 
         <Spinner android:id="@+id/weather_spinner"
                 android:layout_width="fill_parent"
@@ -43,22 +45,26 @@
                 android:entries="@array/weather"/>
 
 
-        <Button android:text="@string/seatbelt_survey_regular"
+        <Button android:id="@+id/seatbelt_button"
+                android:text="@string/seatbelt_survey_regular"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:onClick="launch_seatbelt_survey"/>
 
-        <Button android:text="@string/seatbelt_survey_night"
+        <Button
+                android:text="@string/seatbelt_survey_night"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:onClick="launch_seatbelt_night_survey"/>
 
-        <Button android:text="@string/childseat_survey"
+        <Button android:id="@+id/childseat_button"
+                android:text="@string/childseat_survey"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:onClick="launch_childseat_survey"/>
 
-        <Button android:text="@string/misc_survey"
+        <Button android:id="@+id/other_button"
+                android:text="@string/misc_survey"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:onClick="launch_misc_survey"/>

@@ -17,6 +17,9 @@
         <activity android:name=".Site"/>
         <activity android:name=".SelectSurvey"/>
         <activity android:name=".SeatbeltSurvey"/>
+        <activity android:name=".SeatbeltSurveyNight"/>
+        <activity android:name=".ChildseatSurvey"/>
+        <activity android:name=".OtherSurvey"/>
         <provider android:authorities="com.opah.data.OpahContentProvider" android:name="com.opah.data.OpahContentProvider"></provider>
     </application>
 </manifest>

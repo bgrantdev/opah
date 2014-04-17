@@ -25,12 +25,14 @@ public class Site extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.site);
+        getActionBar().setTitle("New Site");
         code_input = (EditText)findViewById(R.id.site_code_input);
         description_input = (EditText)findViewById(R.id.site_description_input);
         island_spinner = (Spinner)findViewById(R.id.island_spinner);
         time_spinner = (Spinner)findViewById(R.id.time_spinner);
 
         if (getIntent().getExtras() != null){
+            getActionBar().setTitle("Edit Site");
             site_id = getIntent().getIntExtra("id", -1);
             code = getIntent().getStringExtra("code");
             description = getIntent().getStringExtra("description");
