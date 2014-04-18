@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:onClick="launch_seatbelt_survey"/>
 
-        <Button
+        <Button android:id="@+id/night_button"
                 android:text="@string/seatbelt_survey_night"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"

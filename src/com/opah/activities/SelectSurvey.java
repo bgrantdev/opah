@@ -14,13 +14,14 @@ public class SelectSurvey extends Activity {
 
     private Spinner weather_spinner;
     private Bundle bundle;
-    private Button seatbelt_button, childseat_button, other_button;
+    private Button seatbelt_button, night_button, childseat_button, other_button;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.select_survey);
         getActionBar().setTitle("Select Survey");
         seatbelt_button = (Button)findViewById(R.id.seatbelt_button);
+        night_button = (Button)findViewById(R.id.night_button);
         childseat_button = (Button)findViewById(R.id.childseat_button);
         other_button = (Button)findViewById(R.id.other_button);
         weather_spinner = (Spinner)findViewById(R.id.weather_spinner);
@@ -31,6 +32,9 @@ public class SelectSurvey extends Activity {
             seatbelt_button.setEnabled(false);
             childseat_button.setEnabled(false);
 
+        }
+        if(time.equalsIgnoreCase("day")){
+            night_button.setEnabled(false);
         }
     }
 

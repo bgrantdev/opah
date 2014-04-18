@@ -44,7 +44,8 @@
                 android:orientation="vertical"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:paddingRight="10dp">
 
             <TextView android:text="@string/island"
                       android:textSize="25sp"
@@ -67,7 +68,8 @@
                 android:orientation="vertical"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:paddingLeft="0dp">
 
             <TextView android:text="@string/times"
                       android:textSize="25sp"
@@ -91,6 +93,7 @@
     <Button android:text="@string/save"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:onClick="save_site"></Button>
+            android:onClick="save_site"
+            android:background="@color/green"></Button>
 
 </LinearLayout>

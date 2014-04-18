@@ -115,17 +115,12 @@
                     android:enabled="false"/>
         </RadioGroup>
 
-        <!--<LinearLayout android:orientation="horizontal"-->
-                      <!--android:layout_width="fill_parent"-->
-                      <!--android:layout_height="wrap_content">-->
-
             <TextView android:text="@string/cellphone"
                       android:textSize="20sp"
                       android:layout_width="fill_parent"
                       android:layout_height="wrap_content"
                       android:textColor="@color/white"
-                      android:background="@color/SteelBlue"
-                    />
+                      android:background="@color/SteelBlue"/>
 
 
             <ToggleButton android:id="@+id/cell_button"
@@ -134,7 +129,6 @@
                     android:textOn="@string/yes"
                     android:textOff="@string/no"/>
 
-        <!--</LinearLayout>-->
 
     </LinearLayout>
 

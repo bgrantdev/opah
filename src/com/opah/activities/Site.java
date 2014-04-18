@@ -49,6 +49,9 @@ public class Site extends Activity {
         if (code_input.getText().toString().isEmpty() || description_input.getText().toString().isEmpty()){
             Utilities.raiseErrorMessage("Fields cannot be blank", this);
         }
+        if (code_input.getText().toString().length() > 4 || code_input.getText().toString().length() < 4){
+            Utilities.raiseErrorMessage("Site code must be four digits.", this);
+        }
         else{
             try{
                 ContentValues values = new ContentValues();
@@ -68,6 +71,7 @@ public class Site extends Activity {
             catch(Exception exception){
                 Utilities.raiseErrorMessage(exception.toString(), this);
             }
+            this.finish();
         }
     }
 
