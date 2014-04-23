@@ -37,6 +37,17 @@ public class SeatbeltSurveyNight extends Activity {
         getActionBar().setTitle("Seatbelt Survey Night");
         initVariables();
     }
+
+    @Override
+    public void onPause(){
+        super.onPause();
+        try {
+            csvwriter.writeNext(Utilities.CSV.seatbelt_night_csv_columns);
+            csvwriter.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     
     public void initVariables(){
         filename_view = (TextView)findViewById(R.id.filename);
