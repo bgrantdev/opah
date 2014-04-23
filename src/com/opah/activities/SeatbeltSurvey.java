@@ -45,10 +45,10 @@ public class SeatbeltSurvey extends Activity {
         if (Utilities.isExternalStorageWritable()){
             File file = Utilities.getAlbumStorageDir("opah");
             cal = Calendar.getInstance();
-            String filename = String.format("sb_%d%d%d_%d%d.csv",
+            String filename = String.format("sb%s_%d%d_%d%d.csv",
+                    code,
                     (cal.get(Calendar.MONTH)+1),
                     cal.get(Calendar.DAY_OF_MONTH),
-                    cal.get(Calendar.YEAR),
                     cal.get(Calendar.HOUR_OF_DAY),
                     cal.get(Calendar.MINUTE));
             filename_view.setText(filename);
@@ -104,8 +104,6 @@ public class SeatbeltSurvey extends Activity {
 
     public String [] create_entry(){
         RadioButton car_button = (RadioButton)findViewById(car_group.getCheckedRadioButtonId());
-        RadioButton number_button = (RadioButton)findViewById(number_group.getCheckedRadioButtonId());
-        RadioButton belted_button = (RadioButton)findViewById(belted_group.getCheckedRadioButtonId());
         ToggleButton cell_button = (ToggleButton)findViewById(R.id.cell_button);
         String [] entry = {
                 Integer.toString(entry_count),

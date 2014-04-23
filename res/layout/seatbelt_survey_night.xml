@@ -116,60 +116,55 @@
         </RadioGroup>
 
 
-                <TextView android:text="@string/driver"
-                          android:textSize="20sp"
-                          android:textColor="@color/white"
-                          android:background="@color/SteelBlue"
-                          android:layout_width="fill_parent"
-                          android:layout_height="wrap_content"/>
+        <TextView android:text="@string/driver"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content"/>
 
-                <RadioGroup android:id="@+id/driver_gender_group"
-                            android:orientation="horizontal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignBottom="@+id/driver_label"
-                            android:layout_weight="0.14">
+        <RadioGroup android:id="@+id/driver_gender_group"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.14">
 
-                    <RadioButton android:text="@string/male"
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                 android:checked="true"/>
+            <RadioButton android:text="@string/male"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:id="@+id/male_driver_button"/>
 
-                    <RadioButton android:text="@string/female"
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"/>
-                </RadioGroup>
-
+            <RadioButton android:text="@string/female"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+        </RadioGroup>
 
 
-                <TextView android:text="@string/passenger"
-                          android:textSize="20sp"
-                          android:textColor="@color/white"
-                          android:background="@color/SteelBlue"
-                          android:layout_width="fill_parent"
-                          android:layout_height="wrap_content"/>
+        <TextView android:text="@string/passenger"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content"/>
 
-                <RadioGroup android:id="@+id/passenger_gender_group"
-                            android:orientation="horizontal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="0.14">
+        <RadioGroup android:id="@+id/passenger_gender_group"
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.14">
 
-                    <RadioButton android:id="@+id/no_passenger_button"
-                                android:text="@string/not"
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"
-                                android:checked="true"/>
 
-                    <RadioButton android:text="@string/male"
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"/>
+            <RadioButton android:id="@+id/male_passenger_button"
+                         android:text="@string/male"
+                         android:enabled="false"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
 
-                    <RadioButton android:text="@string/female"
-                                 android:layout_width="wrap_content"
-                                 android:layout_height="wrap_content"/>
-                </RadioGroup>
-
+            <RadioButton android:text="@string/female"
+                         android:enabled="false"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+        </RadioGroup>
 
 
         <TextView android:text="@string/cellphone"

@@ -58,6 +58,9 @@ public class Utilities {
         public static final String [] seatbelt_csv_columns = {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEH", "CELL", "CODE"
         };
+        public static final String [] seatbelt_night_csv_columns = {
+                "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEH", "CELL", "DRVGDR", "PASSGDR", "CODE"
+        };
 
 
         public static String islandToInt(String island, Context context){
@@ -149,6 +152,16 @@ public class Utilities {
             else{
                 return code;
             }
+        }
+
+        public static String genderToInt(String gender) {
+            String code;
+            if (gender.equalsIgnoreCase("Male")){
+                code = "4";
+            }else{
+                code = "6";
+            }
+            return code;
         }
     }
 }
