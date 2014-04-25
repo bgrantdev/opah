@@ -1,8 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:orientation="vertical"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_height="match_parent"
+                android:layout_width="match_parent">
 
-</LinearLayout>
+    <LinearLayout android:layout_alignParentTop="true"
+                  android:orientation="vertical"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent" android:weightSum="1">
+
+        <LinearLayout android:orientation="horizontal"
+                      android:layout_width="fill_parent"
+                      android:layout_height="wrap_content">
+
+            <TextView android:id="@+id/filename"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"/>
+
+            <TextView android:id="@+id/entry_count"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"/>
+
+        </LinearLayout>
+
+        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
+                  android:text="@string/occupants"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"/>
+
+        <RadioGroup android:id="@+id/number_group"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.1">
+
+            <RadioButton android:id="@+id/one_button"
+                         android:text="@string/one"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:checked="true"
+                         android:onClick="disable_belted_options"/>
+
+            <RadioButton android:id="@+id/two_button"
+                         android:text="@string/two"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:onClick="enable_belted_buttons"/>
+
+        </RadioGroup>
+        <RadioGroup android:id="@+id/belted_group"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.1">
+
+            <RadioButton android:id="@+id/not_button"
+                         android:text="@string/not"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:checked="true"/>
+
+            <RadioButton android:id="@+id/driver_button"
+                         android:text="@string/driver"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+
+            <RadioButton android:id="@+id/passenger_button"
+                         android:text="@string/passenger"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:enabled="false"/>
+
+            <RadioButton android:id="@+id/both_button"
+                         android:text="@string/both"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:enabled="false"/>
+        </RadioGroup>
+
+        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
+                  android:text="@string/code"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"/>
+
+        <Spinner android:layout_width="fill_parent"
+                 android:layout_height="wrap_content"
+                 android:entries="@array/weather">
+
+        </Spinner>
+
+        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
+                  android:text="@string/child"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"/>
+
+
+        <RadioGroup android:id="@+id/child_group"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.1">
+
+            <RadioButton
+                         android:text="@string/infant"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:checked="true"/>
+
+            <RadioButton
+                         android:text="@string/toddler"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+
+            <RadioButton
+                         android:text="@string/youth"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+
+        </RadioGroup>
+
+        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
+                  android:text="@string/child"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"/>
+
+        <RadioGroup
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_weight="0.1">
+
+            <RadioButton
+                         android:text="@string/front"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:checked="true"/>
+
+            <RadioButton
+                         android:text="@string/back"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"/>
+
+        </RadioGroup>
+
+        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
+                  android:text="@string/position"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"/>
+
+        <RadioGroup
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_weight="0.1">
+
+            <RadioButton
+                    android:text="@string/forward"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"/>
+
+            <RadioButton
+                    android:text="@string/rear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+            <RadioButton
+                    android:text="@string/side"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+        </RadioGroup>
+
+
+    </LinearLayout>
+
+
+</RelativeLayout>

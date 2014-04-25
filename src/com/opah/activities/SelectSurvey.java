@@ -63,7 +63,7 @@ public class SelectSurvey extends Activity {
     public void launch_childseat_survey(View view) {
         String weather = weather_spinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
-        Intent intent = new Intent(this, SeatbeltSurvey.class);
+        Intent intent = new Intent(this, ChildseatSurvey.class);
         startActivity(intent);
     }
 

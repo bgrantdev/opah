@@ -50,15 +50,18 @@
     <string name="common">C1D</string>
     <string name="unsure">Unsure</string>
 
+
     <!--Activity Labels-->
     <string name="site_select_label">Select Site to Survey</string>
     <string name="site_add_edit">Add or Edit Sites</string>
     <string name="survey_select_label">Select Survey Type</string>
 
+
     <!--Instructions-->
     <string name="site_select_instructions">Scroll through the sites list and click the site to begin survey.</string>
     <string name="site_add_edit_instructions">Add a new site by clicking the add site button or edit an existing site </string>
     <string name="survey_select_instructions">Select weather conditions from the dropdown and then press the button for the survey type</string>
+
 
     <!--Input Labels Text-->
     <string name="code">Code:</string>
@@ -69,10 +72,12 @@
     <string name="cellphone">Cell Phone:</string>
     <string name="vehicle">Vehicle:</string>
     <string name="occupants">Occupants:</string>
+    <string name="child">Child:</string>
+    <string name="location">Location:</string>
+    <string name="position">Position:</string>
 
 
-
-    <!--Survey Options-->
+    <!--Radio Buttons Text-->
     <string name="car">Car</string>
     <string name="truck">Truck</string>
     <string name="van">Van</string>
@@ -92,8 +97,15 @@
     <string name="male">Male</string>
     <string name="female">Female</string>
 
+    <string name="infant">Infant</string>
+    <string name="toddler">Toddler</string>
+    <string name="youth">Youth</string>
 
+    <string name="front">Front</string>
+    <string name="back">Back</string>
 
-
+    <string name="forward">Forward</string>
+    <string name="rear">Rear</string>
+    <string name="side">Side</string>
 
 </resources>
