@@ -62,6 +62,10 @@ public class Utilities {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEH", "CELL", "DRVGDR", "PASSGDR", "CODE"
         };
 
+        public static final String [] childseat_csv_columns = {
+                "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "DRIVER", "KID", "LOC", "CODE", "POS"
+        };
+
 
         public static String islandToInt(String island, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.islands)));
@@ -76,6 +80,11 @@ public class Utilities {
         public static String vehicleToInt(String vehicle, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.car_types)));
             return Integer.toString((list.indexOf(vehicle) + 1)) + " veh";
+        }
+
+        public static String kidToInt(String kid,Context context) {
+            ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.childseat_options)));
+            return Integer.toString((list.indexOf(kid) + 1)) + " kid";
         }
 
         public static String cellToInt(Boolean checked, Context context){
@@ -160,6 +169,41 @@ public class Utilities {
                 code = "4";
             }else{
                 code = "6";
+            }
+            return code;
+        }
+
+        public static String positionToInt(String position){
+            String code;
+            if (position.equalsIgnoreCase("Front")){
+                code = "1";
+            } else {
+                code = "2";
+            }
+            return code;
+        }
+
+        public static String locationToInt(String location){
+            String code;
+            if (location.equalsIgnoreCase("Forward")){
+                code = "1";
+            } else if (location.equalsIgnoreCase("Rear")){
+                code = "2";
+            } else {
+                code = "3";
+            }
+            return code;
+        }
+
+
+        public static String childToInt(String child) {
+            String code;
+            if (child.equalsIgnoreCase("Infant")){
+                code = "1";
+            } else if (child.equalsIgnoreCase("Toddler")){
+                code = "2";
+            } else {
+                code = "3";
             }
             return code;
         }

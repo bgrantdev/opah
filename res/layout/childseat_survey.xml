@@ -85,9 +85,10 @@
                   android:textColor="@color/white"
                   android:background="@color/SteelBlue"/>
 
-        <Spinner android:layout_width="fill_parent"
-                 android:layout_height="wrap_content"
-                 android:entries="@array/weather">
+        <Spinner android:id="@+id/code_spinner"
+                android:layout_width="fill_parent"
+                 android:layout_height="40sp"
+                 android:entries="@array/childseat_options">
 
         </Spinner>
 
@@ -122,12 +123,12 @@
         </RadioGroup>
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
-                  android:text="@string/child"
+                  android:text="@string/position"
                   android:textSize="20sp"
                   android:textColor="@color/white"
                   android:background="@color/SteelBlue"/>
 
-        <RadioGroup
+        <RadioGroup android:id="@+id/position_group"
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_weight="0.1">
@@ -146,12 +147,12 @@
         </RadioGroup>
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
-                  android:text="@string/position"
+                  android:text="@string/location"
                   android:textSize="20sp"
                   android:textColor="@color/white"
                   android:background="@color/SteelBlue"/>
 
-        <RadioGroup
+        <RadioGroup android:id="@+id/location_group"
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_weight="0.1">
@@ -175,6 +176,23 @@
         </RadioGroup>
 
 
+    </LinearLayout>
+
+    <LinearLayout android:layout_alignParentBottom="true"
+                  android:orientation="horizontal"
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content">
+        <Button android:text="@string/unsure"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+
+        <Button android:text="@string/next"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:onClick="add_record"/>
     </LinearLayout>
 
 

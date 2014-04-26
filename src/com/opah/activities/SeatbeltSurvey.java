@@ -42,6 +42,7 @@ public class SeatbeltSurvey extends Activity {
     private void initVariables() {
         filename_view = (TextView)findViewById(R.id.filename);
         entry_count_view = (TextView)findViewById(R.id.entry_count);
+        entry_count = 0;
         if (Utilities.isExternalStorageWritable()){
             File file = Utilities.getAlbumStorageDir("opah");
             cal = Calendar.getInstance();

@@ -38,6 +38,17 @@
         <item>Cloudy/Rainy</item>
     </string-array>
 
+    <string-array name="childseat_options">
+        <item>Unrestrained</item>
+        <item>Restrained</item>
+        <item>Sitting on Lap</item>
+        <item>Sitting on Lap in Safety Seat</item>
+        <item>Seat Belted</item>
+        <item>Improperly Harnessed</item>
+        <item>Unharnessed in Seat</item>
+        <item>Safety Seat Improperly Attached</item>
+    </string-array>
+
 
     <!--Buttons Text-->
     <string name="add_site">Add Site</string>
