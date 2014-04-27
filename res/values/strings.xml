@@ -49,6 +49,18 @@
         <item>Safety Seat Improperly Attached</item>
     </string-array>
 
+    <string-array name="number_people">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+    </string-array>
+
 
     <!--Buttons Text-->
     <string name="add_site">Add Site</string>
@@ -87,12 +99,23 @@
     <string name="location">Location:</string>
     <string name="position">Position:</string>
 
+    <string name="truck_survey">Truck Survey</string>
+    <string name="helmet_survey">Helmet Survey</string>
+    <string name="backseat_survey">Backseat Survey</string>
+
+    <string name="inbed">In Bed</string>
+    <string name="under_twelve">Under 12</string>
+
 
     <!--Radio Buttons Text-->
     <string name="car">Car</string>
     <string name="truck">Truck</string>
     <string name="van">Van</string>
     <string name="suv">SUV</string>
+
+    <string name="bike">Bike</string>
+    <string name="motorcycle">Motorcycle</string>
+    <string name="moped">Moped</string>
 
     <string name="one">One</string>
     <string name="two">Two</string>

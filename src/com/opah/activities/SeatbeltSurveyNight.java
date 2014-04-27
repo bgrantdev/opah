@@ -50,6 +50,13 @@ public class SeatbeltSurveyNight extends Activity {
     }
     
     public void initVariables(){
+        if (getIntent().getExtras() != null){
+            code = getIntent().getStringExtra("code");
+            description = getIntent().getStringExtra("description");
+            island = getIntent().getStringExtra("island");
+            time = getIntent().getStringExtra("time");
+        }
+
         filename_view = (TextView)findViewById(R.id.filename);
         entry_count_view = (TextView)findViewById(R.id.entry_count);
         if (Utilities.isExternalStorageWritable()){
@@ -81,12 +88,7 @@ public class SeatbeltSurveyNight extends Activity {
         male_driver_button.setChecked(true);
         both_button = (RadioButton)findViewById(R.id.both_button);
         male_passenger_button = (RadioButton)findViewById(R.id.male_passenger_button);
-        if (getIntent().getExtras() != null){
-            code = getIntent().getStringExtra("code");
-            description = getIntent().getStringExtra("description");
-            island = getIntent().getStringExtra("island");
-            time = getIntent().getStringExtra("time");
-        }
+
     }
 
     public void add_record(View view){
@@ -152,7 +154,6 @@ public class SeatbeltSurveyNight extends Activity {
         for(int i = 0; i < passenger_gender_group.getChildCount(); i++){
             ((RadioButton)passenger_gender_group.getChildAt(i)).setEnabled(false);
         }
-
     }
 
     public void enable_belted_buttons(View view) {
@@ -162,6 +163,5 @@ public class SeatbeltSurveyNight extends Activity {
             ((RadioButton)passenger_gender_group.getChildAt(i)).setEnabled(true);
         }
         male_passenger_button.setChecked(true);
-
     }
 }

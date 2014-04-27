@@ -43,6 +43,15 @@ public class SeatbeltSurvey extends Activity {
         filename_view = (TextView)findViewById(R.id.filename);
         entry_count_view = (TextView)findViewById(R.id.entry_count);
         entry_count = 0;
+
+        if (getIntent().getExtras() != null){
+            code = getIntent().getStringExtra("code");
+            description = getIntent().getStringExtra("description");
+            island = getIntent().getStringExtra("island");
+            time = getIntent().getStringExtra("time");
+            weather = getIntent().getStringExtra("weather");
+        }
+
         if (Utilities.isExternalStorageWritable()){
             File file = Utilities.getAlbumStorageDir("opah");
             cal = Calendar.getInstance();
@@ -67,13 +76,7 @@ public class SeatbeltSurvey extends Activity {
         belted_group = (RadioGroup)findViewById(R.id.belted_group);
         passenger_button = (RadioButton)findViewById(R.id.passenger_button);
         both_button = (RadioButton)findViewById(R.id.both_button);
-        if (getIntent().getExtras() != null){
-            code = getIntent().getStringExtra("code");
-            description = getIntent().getStringExtra("description");
-            island = getIntent().getStringExtra("island");
-            time = getIntent().getStringExtra("time");
-            weather = getIntent().getStringExtra("weather");
-        }
+
     }
 
 
