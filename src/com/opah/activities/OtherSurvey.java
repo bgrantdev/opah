@@ -3,6 +3,7 @@ package com.opah.activities;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import au.com.bytecode.opencsv.CSVWriter;
 import com.opah.utilities.Utilities;
@@ -24,6 +25,7 @@ public class OtherSurvey extends Activity {
     private int truck_count, helmet_count, backseat_count;
     private TextView truck_filename_view, truck_entry_view, helmet_filename_view, helmet_entry_view, backseat_filename_view, backseat_entry_view;
     private Calendar calendar;
+    private RadioGroup truck_occ_group, truck_belt_group, helm_veh_group, helm_occ_group, helm_helm_group;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
