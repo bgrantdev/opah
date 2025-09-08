@@ -47,14 +47,14 @@ public class Sites extends AppCompatActivity implements SiteAdapter.OnSiteClickL
         bundle.putString("description", site.description);
         bundle.putString("island", site.island);
         bundle.putString("time", site.time);
-        Intent intent = new Intent(Sites.this, Site.class);
+        Intent intent = new Intent(Sites.this, com.opah.activities.Site.class);
         intent.putExtras(bundle);
         startActivity(intent);
     }
 
 
     public void launch_site_activity(View view) {
-        Intent intent = new Intent(this, Site.class);
+        Intent intent = new Intent(this, com.opah.activities.Site.class);
         startActivity(intent);
     }
 }

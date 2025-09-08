@@ -2,8 +2,10 @@ package com.opah.utilities;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Environment;
 import android.util.Log;
+import androidx.core.content.ContextCompat;
 import com.opah.activities.R;
 
 import java.io.File;
@@ -25,20 +27,59 @@ public class Utilities {
         alert.show();
     }
 
-    public static boolean isExternalStorageWritable() {
+    public static boolean isExternalStorageWritable(Context context) {
+        // Check if external storage is mounted
         String state = Environment.getExternalStorageState();
-        if (Environment.MEDIA_MOUNTED.equals(state)) {
-            return true;
+        if (!Environment.MEDIA_MOUNTED.equals(state)) {
+            return false;
         }
-        return false;
+        
+        // Check for write permission on Android 6.0+ (API 23+)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            int writePermission = ContextCompat.checkSelfPermission(context, 
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            if (writePermission != PackageManager.PERMISSION_GRANTED) {
+                return false;
+            }
+        }
+        
+        return true;
     }
 
     public static File getAlbumStorageDir(String albumName) {
-        // Get the directory for the user's public pictures directory.
-        File file = new File(Environment.getExternalStoragePublicDirectory(
-                Environment.DIRECTORY_DOWNLOADS), albumName);
-        if (!file.mkdirs()) {
-            Log.e("LOG_TAG", "Directory not created");
+        File file;
+        
+        // Try to use external storage public directory first
+        if (Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
+            file = new File(Environment.getExternalStoragePublicDirectory(
+                    Environment.DIRECTORY_DOWNLOADS), albumName);
+        } else {
+            // Fallback to external files directory (app-specific)
+            // Note: This requires Context, but we'll handle that in a separate method
+            Log.w("Utilities", "External storage not available, using fallback directory");
+            file = new File(Environment.getExternalStorageDirectory(), "Download/" + albumName);
+        }
+        
+        if (!file.exists() && !file.mkdirs()) {
+            Log.e("Utilities", "Directory not created: " + file.getAbsolutePath());
+        }
+        return file;
+    }
+    
+    public static File getAlbumStorageDir(Context context, String albumName) {
+        File file;
+        
+        // For Android 10+ with scoped storage, use app-specific external files directory
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            file = new File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), albumName);
+        } else {
+            // Use public external storage for older Android versions
+            file = new File(Environment.getExternalStoragePublicDirectory(
+                    Environment.DIRECTORY_DOWNLOADS), albumName);
+        }
+        
+        if (!file.exists() && !file.mkdirs()) {
+            Log.e("Utilities", "Directory not created: " + file.getAbsolutePath());
         }
         return file;
     }

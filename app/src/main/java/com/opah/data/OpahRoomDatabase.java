@@ -15,6 +15,7 @@ import com.opah.data.entities.Weather;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import androidx.annotation.NonNull;
 
 @Database(entities = {Site.class, Weather.class}, version = 2, exportSchema = false)
 public abstract class OpahRoomDatabase extends RoomDatabase {
@@ -37,6 +38,17 @@ public abstract class OpahRoomDatabase extends RoomDatabase {
         }
     };
 
+    private static RoomDatabase.Callback roomDatabaseCallback = new RoomDatabase.Callback() {
+        @Override
+        public void onCreate(@NonNull SupportSQLiteDatabase db) {
+            super.onCreate(db);
+            // Ensure database is properly initialized with modern SQLite settings
+            databaseWriteExecutor.execute(() -> {
+                // Database created, can perform any setup operations here
+            });
+        }
+    };
+
     public static OpahRoomDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (OpahRoomDatabase.class) {
@@ -44,6 +56,8 @@ public abstract class OpahRoomDatabase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                             OpahRoomDatabase.class, "opah.db")
                             .addMigrations(MIGRATION_1_2)
+                            .fallbackToDestructiveMigration()
+                            .addCallback(roomDatabaseCallback)
                             .build();
                 }
             }

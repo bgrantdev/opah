@@ -4,7 +4,8 @@
               android:orientation="vertical"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
-              android:weightSum="1">
+              android:weightSum="1"
+              android:background="@android:color/black">
     <TextView
             android:text="@string/truck_survey"
             android:textSize="20sp"
@@ -53,15 +54,27 @@
 
                 <RadioButton android:id="@+id/truck_one_button"
                              android:text="@string/one"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:checked="true"
                              android:onClick="disable_belted_options"/>
 
                 <RadioButton android:id="@+id/truck_two_button"
                              android:text="@string/two"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:onClick="enable_belted_buttons"/>
 
             </RadioGroup>
@@ -72,25 +85,49 @@
 
                 <RadioButton android:id="@+id/truck_not_button"
                              android:text="@string/not"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:checked="true"/>
 
                 <RadioButton android:id="@+id/truck_driver_button"
                              android:text="@string/driver"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"/>
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"/>
 
                 <RadioButton android:id="@+id/truck_passenger_button"
                              android:text="@string/passenger"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:enabled="false"/>
 
                 <RadioButton android:id="@+id/truck_both_button"
                              android:text="@string/both"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:enabled="false"/>
             </RadioGroup>
 
@@ -111,8 +148,10 @@
                               android:textSize="15sp"/>
 
                     <Spinner android:layout_width="fill_parent"
-                             android:layout_height="wrap_content"
-                             android:entries="@array/number_people">
+                             android:layout_height="48dp"
+                             android:entries="@array/number_people"
+                             android:background="@color/white"
+                             android:popupBackground="@color/white">
 
                     </Spinner>
 
@@ -132,8 +171,10 @@
                               android:textSize="15sp"/>
 
                     <Spinner android:layout_width="fill_parent"
-                             android:layout_height="fill_parent"
-                             android:entries="@array/number_people">
+                             android:layout_height="48dp"
+                             android:entries="@array/number_people"
+                             android:background="@color/white"
+                             android:popupBackground="@color/white">
 
                     </Spinner>
 
@@ -201,19 +242,37 @@
 
                 <RadioButton android:id="@+id/helmet_bike_button"
                              android:text="@string/bike"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:checked="true"/>
 
                 <RadioButton android:id="@+id/helmet_motorcycle_button"
                              android:text="@string/motorcycle"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"/>
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"/>
 
                 <RadioButton android:id="@+id/helmet_moped_button"
                              android:text="@string/moped"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"/>
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"/>
             </RadioGroup>
 
 
@@ -232,15 +291,27 @@
 
                 <RadioButton android:id="@+id/helmet_one_button"
                              android:text="@string/one"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:checked="true"
                              android:onClick="disable_belted_options"/>
 
                 <RadioButton android:id="@+id/helmet_two_button"
                              android:text="@string/two"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:onClick="enable_belted_buttons"/>
 
             </RadioGroup>
@@ -251,25 +322,49 @@
 
                 <RadioButton android:id="@+id/helmet_not_button"
                              android:text="@string/not"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:checked="true"/>
 
                 <RadioButton android:id="@+id/helmet_driver_button"
                              android:text="@string/driver"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"/>
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"/>
 
                 <RadioButton android:id="@+id/helmet_passenger_button"
                              android:text="@string/passenger"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:enabled="false"/>
 
                 <RadioButton android:id="@+id/helmet_both_button"
                              android:text="@string/both"
-                             android:layout_width="wrap_content"
-                             android:layout_height="wrap_content"
+                             android:layout_width="0dp"
+                             android:layout_height="match_parent"
+                             android:layout_weight="1"
+                             android:textColor="@color/white"
+                             android:background="@drawable/custom_radio_button"
+                             android:button="@null"
+                             android:gravity="center"
+                             android:padding="12dp"
                              android:enabled="false"/>
             </RadioGroup>
 

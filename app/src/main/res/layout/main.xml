@@ -12,7 +12,8 @@
         <LinearLayout
                 android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:background="@android:color/black">
 
         <!--<TextView-->
                 <!--android:text="@string/site_select_label"-->

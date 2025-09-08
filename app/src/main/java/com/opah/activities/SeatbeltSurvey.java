@@ -33,7 +33,9 @@ public class SeatbeltSurvey extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.seatbelt_survey);
-        getActionBar().setTitle("Seatbelt Survey");
+        if (getActionBar() != null) {
+            getActionBar().setTitle("Seatbelt Survey");
+        }
         initVariables();
     }
 
@@ -51,7 +53,7 @@ public class SeatbeltSurvey extends Activity {
             weather = getIntent().getStringExtra("weather");
         }
 
-        if (Utilities.isExternalStorageWritable()){
+        if (Utilities.isExternalStorageWritable(this)){
             File file = Utilities.getAlbumStorageDir("opah");
             cal = Calendar.getInstance();
             String filename = String.format("sb%s_%d%d_%d%d.csv",

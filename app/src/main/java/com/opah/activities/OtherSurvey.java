@@ -29,7 +29,9 @@ public class OtherSurvey extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.other_survey);
-        getActionBar().setTitle("Truckbed/Helmet/Backseat Survey");
+        if (getActionBar() != null) {
+            getActionBar().setTitle("Truckbed/Helmet/Backseat Survey");
+        }
         initVariables();
     }
 
@@ -61,7 +63,7 @@ public class OtherSurvey extends Activity {
         helmet_entry_view = (TextView) findViewById(R.id.helmet_entry_view);
         backseat_filename_view = (TextView) findViewById(R.id.backseat_filename_view);
         backseat_entry_view = (TextView) findViewById(R.id.backseat_entry_view);
-        if (Utilities.isExternalStorageWritable()) {
+        if (Utilities.isExternalStorageWritable(this)) {
             File file = Utilities.getAlbumStorageDir("opah");
             calendar = Calendar.getInstance();
             String truck_filename = String.format("tb%s_%d%d_%d%d.csv",

@@ -33,7 +33,9 @@ public class SeatbeltSurveyNight extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.seatbelt_survey_night);
-        getActionBar().setTitle("Seatbelt Survey Night");
+        if (getActionBar() != null) {
+            getActionBar().setTitle("Seatbelt Survey Night");
+        }
         initVariables();
     }
 
@@ -45,6 +47,8 @@ public class SeatbeltSurveyNight extends Activity {
     }
     
     public void initVariables(){
+        entry_count = 0; // Initialize entry_count to 0
+        
         if (getIntent().getExtras() != null){
             code = getIntent().getStringExtra("code");
             description = getIntent().getStringExtra("description");
@@ -54,17 +58,20 @@ public class SeatbeltSurveyNight extends Activity {
 
         filename_view = (TextView)findViewById(R.id.filename);
         entry_count_view = (TextView)findViewById(R.id.entry_count);
-        if (Utilities.isExternalStorageWritable()){
+        entry_count_view.setText("Entries: 0"); // Always initialize the entry count display
+        
+        // Always generate and display the filename
+        calendar = Calendar.getInstance();
+        String filename = String.format("sbn%s_%d%d_%d%d.csv",
+                code,
+                (calendar.get(Calendar.MONTH)+1),
+                calendar.get(Calendar.DAY_OF_MONTH),
+                calendar.get(Calendar.HOUR_OF_DAY),
+                calendar.get(Calendar.MINUTE));
+        filename_view.setText(filename);
+        
+        if (Utilities.isExternalStorageWritable(this)){
             File file = Utilities.getAlbumStorageDir("opah");
-            calendar = Calendar.getInstance();
-            String filename = String.format("sbn%s_%d%d_%d%d.csv",
-                    code,
-                    (calendar.get(Calendar.MONTH)+1),
-                    calendar.get(Calendar.DAY_OF_MONTH),
-                    calendar.get(Calendar.HOUR_OF_DAY),
-                    calendar.get(Calendar.MINUTE));
-            filename_view.setText(filename);
-            entry_count_view.setText("Entries: 0");
             out_put = new File(file, filename);
             try{
                 csvwriter = new Utilities.CSVWriter(new FileWriter(out_put, true));

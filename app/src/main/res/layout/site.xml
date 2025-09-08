@@ -4,7 +4,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:orientation="vertical"
               android:layout_width="match_parent"
-              android:layout_height="match_parent">
+              android:layout_height="match_parent"
+              android:background="@android:color/black">
 
     <TextView android:text="@string/code"
               android:textSize="20sp"
@@ -57,9 +58,11 @@
 
             <Spinner android:id="@+id/island_spinner"
                      android:layout_width="fill_parent"
-                     android:layout_height="wrap_content"
+                     android:layout_height="48dp"
                      android:entries="@array/islands"
-                     android:layout_weight="1">
+                     android:layout_weight="1"
+                     android:background="@color/white"
+                     android:popupBackground="@color/white">
             </Spinner>
 
         </LinearLayout>
@@ -81,9 +84,11 @@
 
             <Spinner android:id="@+id/time_spinner"
                      android:layout_width="fill_parent"
-                     android:layout_height="wrap_content"
+                     android:layout_height="48dp"
                      android:entries="@array/times"
-                     android:layout_weight="1">
+                     android:layout_weight="1"
+                     android:background="@color/white"
+                     android:popupBackground="@color/white">
             </Spinner>
 
         </LinearLayout>

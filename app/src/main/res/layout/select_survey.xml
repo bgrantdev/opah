@@ -2,21 +2,15 @@
 
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_height="match_parent"
-        android:layout_width="match_parent">
+        android:layout_width="match_parent"
+        android:background="@android:color/black">
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
                   android:orientation="vertical"
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
                   android:layout_alignParentTop="true">
-    <!--<TextView-->
-            <!--android:text="@string/survey_select_label"-->
-            <!--android:textSize="20sp"-->
-            <!--android:textColor="@color/white"-->
-            <!--android:background="@color/SteelBlue"-->
-            <!--android:layout_width="fill_parent"-->
-            <!--android:layout_height="wrap_content"/>-->
-
+    
     <TextView
             android:text="@string/survey_select_instructions"
             android:textSize="15sp"
@@ -24,6 +18,114 @@
             android:background="@color/Blue"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"/>
+
+    <!-- Site Information Display -->
+    <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:background="@color/SteelBlue"
+            android:layout_margin="8dp">
+        
+        <TextView
+                android:text="Site Information"
+                android:textSize="18sp"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="8dp"/>
+        
+        <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+            
+            <TextView
+                    android:text="Code: "
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            
+            <TextView
+                    android:id="@+id/site_code_display"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+        </LinearLayout>
+        
+        <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+            
+            <TextView
+                    android:text="Description: "
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            
+            <TextView
+                    android:id="@+id/site_description_display"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"/>
+        </LinearLayout>
+        
+        <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+            
+            <TextView
+                    android:text="Island: "
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            
+            <TextView
+                    android:id="@+id/site_island_display"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+        </LinearLayout>
+        
+        <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+            
+            <TextView
+                    android:text="Time: "
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            
+            <TextView
+                    android:id="@+id/site_time_display"
+                    android:textSize="14sp"
+                    android:textColor="@color/white"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
 
     </LinearLayout>
 
@@ -41,33 +143,39 @@
 
         <Spinner android:id="@+id/weather_spinner"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:entries="@array/weather"/>
+                android:layout_height="48dp"
+                android:entries="@array/weather"
+                android:background="@color/white"
+                android:popupBackground="@color/white"/>
 
 
         <Button android:id="@+id/seatbelt_button"
                 android:text="@string/seatbelt_survey_regular"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:onClick="launch_seatbelt_survey"/>
+                android:onClick="launch_seatbelt_survey"
+                android:textColor="@color/white"/>
 
         <Button android:id="@+id/night_button"
                 android:text="@string/seatbelt_survey_night"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:onClick="launch_seatbelt_night_survey"/>
+                android:onClick="launch_seatbelt_night_survey"
+                android:textColor="@color/white"/>
 
         <Button android:id="@+id/childseat_button"
                 android:text="@string/childseat_survey"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:onClick="launch_childseat_survey"/>
+                android:onClick="launch_childseat_survey"
+                android:textColor="@color/white"/>
 
         <Button android:id="@+id/other_button"
                 android:text="@string/misc_survey"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:onClick="launch_misc_survey"/>
+                android:onClick="launch_misc_survey"
+                android:textColor="@color/white"/>
     </LinearLayout>
 
 </RelativeLayout>

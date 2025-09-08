@@ -29,7 +29,9 @@ public class ChildseatSurvey extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.childseat_survey);
-        getActionBar().setTitle("Childseat Survey");
+        if (getActionBar() != null) {
+            getActionBar().setTitle("Childseat Survey");
+        }
         initVariables();
     }
 
@@ -52,7 +54,7 @@ public class ChildseatSurvey extends Activity {
 //      File Init
         filename_view = (TextView) findViewById(R.id.filename);
         entry_count_view = (TextView) findViewById(R.id.entry_count);
-        if (Utilities.isExternalStorageWritable()) {
+        if (Utilities.isExternalStorageWritable(this)) {
             File file = Utilities.getAlbumStorageDir("opah");
             cal = Calendar.getInstance();
             String filename = String.format("css%s_%d%d_%d%d.csv",
