@@ -1,6 +1,6 @@
 package com.opah.activities;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RadioGroup;
@@ -15,22 +15,22 @@ import java.util.Calendar;
 /**
  * Created by brandon on 4/16/14.
  */
-public class OtherSurvey extends Activity {
+public class OtherSurvey extends AppCompatActivity {
 
 
     private String code, island, weather, time;
-    private Utilities.CSVWriter truck_writer, helmet_writer, backseat_writer;
-    private File truck_file, helmet_file, backseat_file;
-    private int truck_count, helmet_count, backseat_count;
-    private TextView truck_filename_view, truck_entry_view, helmet_filename_view, helmet_entry_view, backseat_filename_view, backseat_entry_view;
+    private Utilities.CSVWriter truckWriter, helmetWriter, backseatWriter;
+    private File truckFile, helmetFile, backseatFile;
+    private int truckCount, helmetCount, backseatCount;
+    private TextView truckFilenameView, truckEntryView, helmetFilenameView, helmetEntryView, backseatFilenameView, backseatEntryView;
     private Calendar calendar;
-    private RadioGroup truck_occ_group, truck_belt_group, helm_veh_group, helm_occ_group, helm_helm_group;
+    private RadioGroup truckOccGroup, truckBeltGroup, helmVehGroup, helmOccGroup, helmHelmGroup;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.other_survey);
-        if (getActionBar() != null) {
-            getActionBar().setTitle("Truckbed/Helmet/Backseat Survey");
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Truckbed/Helmet/Backseat Survey");
         }
         initVariables();
     }
@@ -57,49 +57,49 @@ public class OtherSurvey extends Activity {
             }
         }
 
-        truck_filename_view = (TextView) findViewById(R.id.truck_filename_view);
-        truck_entry_view = (TextView) findViewById(R.id.truck_entry_view);
-        helmet_filename_view = (TextView) findViewById(R.id.helmet_filename_view);
-        helmet_entry_view = (TextView) findViewById(R.id.helmet_entry_view);
-        backseat_filename_view = (TextView) findViewById(R.id.backseat_filename_view);
-        backseat_entry_view = (TextView) findViewById(R.id.backseat_entry_view);
+        truckFilenameView = (TextView) findViewById(R.id.truck_filename_view);
+        truckEntryView = (TextView) findViewById(R.id.truck_entry_view);
+        helmetFilenameView = (TextView) findViewById(R.id.helmet_filename_view);
+        helmetEntryView = (TextView) findViewById(R.id.helmet_entry_view);
+        backseatFilenameView = (TextView) findViewById(R.id.backseat_filename_view);
+        backseatEntryView = (TextView) findViewById(R.id.backseat_entry_view);
         if (Utilities.isExternalStorageWritable(this)) {
             File file = Utilities.getAlbumStorageDir("opah");
             calendar = Calendar.getInstance();
-            String truck_filename = String.format("tb%s_%d%d_%d%d.csv",
+            String truckFilename = String.format("tb%s_%d%d_%d%d.csv",
                     code,
                     (calendar.get(Calendar.MONTH) + 1),
                     calendar.get(Calendar.DAY_OF_MONTH),
                     calendar.get(Calendar.HOUR_OF_DAY),
                     calendar.get(Calendar.MINUTE)
             );
-            truck_filename_view.setText(truck_filename);
-            truck_entry_view.setText("Entries: 0");
-            String helmet_filename = String.format("hlm%s_%d%d_%d%d.csv",
+            truckFilenameView.setText(truckFilename);
+            truckEntryView.setText("Entries: 0");
+            String helmetFilename = String.format("hlm%s_%d%d_%d%d.csv",
                     code,
                     (calendar.get(Calendar.MONTH) + 1),
                     calendar.get(Calendar.DAY_OF_MONTH),
                     calendar.get(Calendar.HOUR_OF_DAY),
                     calendar.get(Calendar.MINUTE)
             );
-            helmet_filename_view.setText(helmet_filename);
-            helmet_entry_view.setText("Entries: 0");
-            String backseat_filename = String.format("bss%s_%d%d_%d%d.csv",
+            helmetFilenameView.setText(helmetFilename);
+            helmetEntryView.setText("Entries: 0");
+            String backseatFilename = String.format("bss%s_%d%d_%d%d.csv",
                     code,
                     (calendar.get(Calendar.MONTH) + 1),
                     calendar.get(Calendar.DAY_OF_MONTH),
                     calendar.get(Calendar.HOUR_OF_DAY),
                     calendar.get(Calendar.MINUTE)
             );
-            backseat_filename_view.setText(backseat_filename);
-            backseat_entry_view.setText("Entries: 0");
-            truck_file = new File(file, truck_filename);
-            helmet_file = new File(file, helmet_filename);
-            backseat_file = new File(file, backseat_filename);
+            backseatFilenameView.setText(backseatFilename);
+            backseatEntryView.setText("Entries: 0");
+            truckFile = new File(file, truckFilename);
+            helmetFile = new File(file, helmetFilename);
+            backseatFile = new File(file, backseatFilename);
             try {
-                truck_writer = new Utilities.CSVWriter(new FileWriter(truck_file, true));
-                helmet_writer = new Utilities.CSVWriter(new FileWriter(helmet_file, true));
-                backseat_writer = new Utilities.CSVWriter(new FileWriter(backseat_file, true));
+                truckWriter = new Utilities.CSVWriter(new FileWriter(truckFile, true));
+                helmetWriter = new Utilities.CSVWriter(new FileWriter(helmetFile, true));
+                backseatWriter = new Utilities.CSVWriter(new FileWriter(backseatFile, true));
             }
             catch (IOException e){
                 Utilities.raiseErrorMessage(e.toString(), OtherSurvey.this);
@@ -107,23 +107,23 @@ public class OtherSurvey extends Activity {
         }
     }
 
-    public void add_backseat_record(View view) {
+    public void addBackseatRecord(View view) {
 
-        backseat_count++;
-        backseat_entry_view.setText(String.format("Entries: %d", backseat_count));
+        backseatCount++;
+        backseatEntryView.setText(String.format("Entries: %d", backseatCount));
     }
 
-    public void add_helmet_record(View view) {
+    public void addHelmetRecord(View view) {
 
-        helmet_count++;
-        helmet_entry_view.setText(String.format("Entries: %d", helmet_count));
+        helmetCount++;
+        helmetEntryView.setText(String.format("Entries: %d", helmetCount));
     }
 
-    public void add_truck_record(View view) {
+    public void addTruckRecord(View view) {
 
 
-        truck_count++;
-        truck_entry_view.setText(String.format("Entries: %d", truck_count));
+        truckCount++;
+        truckEntryView.setText(String.format("Entries: %d", truckCount));
 
     }
 }

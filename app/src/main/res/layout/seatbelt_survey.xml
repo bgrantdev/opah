@@ -48,6 +48,7 @@
                          android:layout_weight="1"
                          android:checked="true"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -59,6 +60,7 @@
                          android:layout_height="match_parent"
                          android:layout_weight="1"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -70,6 +72,7 @@
                          android:layout_height="match_parent"
                          android:layout_weight="1"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -81,6 +84,7 @@
                          android:layout_height="match_parent"
                          android:layout_weight="1"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -107,6 +111,7 @@
                          android:checked="true"
                          android:onClick="disable_belted_options"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -119,6 +124,7 @@
                          android:layout_weight="1"
                         android:onClick="enable_belted_buttons"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -137,6 +143,7 @@
                          android:layout_weight="1"
                     android:checked="true"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -148,6 +155,7 @@
                          android:layout_height="match_parent"
                          android:layout_weight="1"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -160,6 +168,7 @@
                          android:layout_weight="1"
                     android:enabled="false"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -172,6 +181,7 @@
                          android:layout_weight="1"
                     android:enabled="false"
                          android:textColor="@color/white"
+                         android:textSize="18sp"
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
@@ -188,8 +198,9 @@
 
             <ToggleButton android:id="@+id/cell_button"
                     android:layout_width="fill_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:layout_height="120dp"
+                    android:textColor="@android:color/black"
+                    android:textSize="36sp"
                     android:textOn="@string/yes"
                     android:textOff="@string/no"/>
 
@@ -197,26 +208,105 @@
     </LinearLayout>
 
     <LinearLayout android:layout_alignParentBottom="true"
-                  android:orientation="horizontal"
+                  android:orientation="vertical"
                   android:layout_width="fill_parent"
                   android:layout_height="wrap_content">
-        <Button android:text="@string/unsure"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:onClick="add_unsure_record"/>
-
-        <Button android:text="@string/common"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:onClick="add_common_record"/>
-
-        <Button android:text="@string/next"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:onClick="add_record"/>
+        
+        <!-- 3x2 Grid for buttons -->
+        <LinearLayout android:orientation="vertical"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content">
+            
+            <!-- First row: UNSURE, CAR1D -->
+            <LinearLayout android:orientation="horizontal"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginBottom="4dp">
+                
+                <Button android:id="@+id/unsure_button"
+                        android:text="@string/unsure"
+                        android:layout_width="0dp"
+                        android:layout_height="105dp"
+                        android:layout_weight="1"
+                        android:layout_marginRight="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+                
+                <Button android:id="@+id/car1d_button"
+                        android:text="CAR1D"
+                        android:layout_width="0dp"
+                        android:layout_height="105dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+            </LinearLayout>
+            
+            <!-- Second row: TRUCK1D, VAN1D -->
+            <LinearLayout android:orientation="horizontal"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginBottom="4dp">
+                
+                <Button android:id="@+id/truck1d_button"
+                        android:text="TRUCK1D"
+                        android:layout_width="0dp"
+                        android:layout_height="105dp"
+                        android:layout_weight="1"
+                        android:layout_marginRight="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+                
+                <Button android:id="@+id/van1d_button"
+                        android:text="VAN1D"
+                        android:layout_width="0dp"
+                        android:layout_height="105dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+            </LinearLayout>
+            
+            <!-- Third row: SUV1D, CAR2D -->
+            <LinearLayout android:orientation="horizontal"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginBottom="8dp">
+                
+                <Button android:id="@+id/suv1d_button"
+                        android:text="SUV1D"
+                        android:layout_width="0dp"
+                        android:layout_height="105dp"
+                        android:layout_weight="1"
+                        android:layout_marginRight="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+                
+                <Button android:id="@+id/car2d_button"
+                        android:text="CAR2D"
+                        android:layout_width="0dp"
+                        android:layout_height="105dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        
+        <!-- Next button below grid, full width -->
+        <Button android:id="@+id/next_button"
+                android:text="@string/next"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
     </LinearLayout>
 
 

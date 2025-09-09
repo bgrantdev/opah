@@ -13,10 +13,10 @@ import android.widget.TextView;
  */
 public class SelectSurvey extends AppCompatActivity {
 
-    private Spinner weather_spinner;
+    private Spinner weatherSpinner;
     private Bundle bundle;
-    private Button seatbelt_button, night_button, childseat_button, other_button;
-    private TextView site_code_display, site_description_display, site_island_display, site_time_display;
+    private Button seatbeltButton, nightButton, childseatButton, otherButton;
+    private TextView siteCodeDisplay, siteDescriptionDisplay, siteIslandDisplay, siteTimeDisplay;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,17 +24,17 @@ public class SelectSurvey extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle("Select Survey");
         }
-        seatbelt_button = (Button)findViewById(R.id.seatbelt_button);
-        night_button = (Button)findViewById(R.id.night_button);
-        childseat_button = (Button)findViewById(R.id.childseat_button);
-        other_button = (Button)findViewById(R.id.other_button);
-        weather_spinner = (Spinner)findViewById(R.id.weather_spinner);
+        seatbeltButton = (Button)findViewById(R.id.seatbelt_button);
+        nightButton = (Button)findViewById(R.id.night_button);
+        childseatButton = (Button)findViewById(R.id.childseat_button);
+        otherButton = (Button)findViewById(R.id.other_button);
+        weatherSpinner = (Spinner)findViewById(R.id.weather_spinner);
         
         // Initialize site information TextViews
-        site_code_display = (TextView)findViewById(R.id.site_code_display);
-        site_description_display = (TextView)findViewById(R.id.site_description_display);
-        site_island_display = (TextView)findViewById(R.id.site_island_display);
-        site_time_display = (TextView)findViewById(R.id.site_time_display);
+        siteCodeDisplay = (TextView)findViewById(R.id.site_code_display);
+        siteDescriptionDisplay = (TextView)findViewById(R.id.site_description_display);
+        siteIslandDisplay = (TextView)findViewById(R.id.site_island_display);
+        siteTimeDisplay = (TextView)findViewById(R.id.site_time_display);
         
         bundle = getIntent().getExtras();
         
@@ -45,25 +45,25 @@ public class SelectSurvey extends AppCompatActivity {
             String island = bundle.getString("island", "N/A");
             String time = bundle.getString("time", "N/A");
             
-            site_code_display.setText(code);
-            site_description_display.setText(description);
-            site_island_display.setText(island);
-            site_time_display.setText(time);
+            siteCodeDisplay.setText(code);
+            siteDescriptionDisplay.setText(description);
+            siteIslandDisplay.setText(island);
+            siteTimeDisplay.setText(time);
         }
         String time = bundle.getString("time");
         if (time.equalsIgnoreCase("night")){
-            weather_spinner.setEnabled(false);
-            seatbelt_button.setEnabled(false);
-            childseat_button.setEnabled(false);
+            weatherSpinner.setEnabled(false);
+            seatbeltButton.setVisibility(View.GONE);
+            childseatButton.setEnabled(false);
 
         }
         if(time.equalsIgnoreCase("day")){
-            night_button.setEnabled(false);
+            nightButton.setVisibility(View.GONE);
         }
     }
 
     public void launch_seatbelt_survey(View view) {
-        String weather = weather_spinner.getSelectedItem().toString();
+        String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, SeatbeltSurvey.class);
         intent.putExtras(bundle);
@@ -71,7 +71,7 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_seatbelt_night_survey(View view) {
-        String weather = weather_spinner.getSelectedItem().toString();
+        String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, SeatbeltSurveyNight.class);
         intent.putExtras(bundle);
@@ -79,7 +79,7 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_misc_survey(View view) {
-        String weather = weather_spinner.getSelectedItem().toString();
+        String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, OtherSurvey.class);
         intent.putExtras(bundle);
@@ -87,7 +87,7 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_childseat_survey(View view) {
-        String weather = weather_spinner.getSelectedItem().toString();
+        String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, ChildseatSurvey.class);
         intent.putExtras(bundle);

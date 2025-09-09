@@ -25,18 +25,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="12dp"
-            android:background="@color/SteelBlue"
             android:layout_margin="8dp">
         
         <TextView
                 android:text="Site Information"
                 android:textSize="18sp"
-                android:textColor="@color/white"
+                android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:paddingBottom="8dp"/>
+                android:paddingBottom="8dp"
+                android:background="@color/SteelBlue"/>
         
         <LinearLayout
                 android:orientation="horizontal"
@@ -46,7 +46,7 @@
             <TextView
                     android:text="Code: "
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
@@ -54,7 +54,7 @@
             <TextView
                     android:id="@+id/site_code_display"
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
         </LinearLayout>
@@ -68,7 +68,7 @@
             <TextView
                     android:text="Description: "
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
@@ -76,7 +76,7 @@
             <TextView
                     android:id="@+id/site_description_display"
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"/>
@@ -91,7 +91,7 @@
             <TextView
                     android:text="Island: "
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
@@ -99,7 +99,7 @@
             <TextView
                     android:id="@+id/site_island_display"
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
         </LinearLayout>
@@ -113,7 +113,7 @@
             <TextView
                     android:text="Time: "
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
@@ -121,7 +121,7 @@
             <TextView
                     android:id="@+id/site_time_display"
                     android:textSize="14sp"
-                    android:textColor="@color/white"
+                    android:textColor="#FFFFFF"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
         </LinearLayout>
@@ -138,7 +138,7 @@
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
                 android:text="@string/weather"
                 android:textSize="20sp"
-                android:textColor="@color/white"
+                android:textColor="@android:color/black"
                 android:background="@color/SteelBlue"/>
 
         <Spinner android:id="@+id/weather_spinner"
@@ -152,30 +152,38 @@
         <Button android:id="@+id/seatbelt_button"
                 android:text="@string/seatbelt_survey_regular"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="80dp"
                 android:onClick="launch_seatbelt_survey"
-                android:textColor="@color/white"/>
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
 
         <Button android:id="@+id/night_button"
                 android:text="@string/seatbelt_survey_night"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="80dp"
                 android:onClick="launch_seatbelt_night_survey"
-                android:textColor="@color/white"/>
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
 
         <Button android:id="@+id/childseat_button"
                 android:text="@string/childseat_survey"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="80dp"
                 android:onClick="launch_childseat_survey"
-                android:textColor="@color/white"/>
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
 
         <Button android:id="@+id/other_button"
                 android:text="@string/misc_survey"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="80dp"
                 android:onClick="launch_misc_survey"
-                android:textColor="@color/white"/>
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
     </LinearLayout>
 
 </RelativeLayout>

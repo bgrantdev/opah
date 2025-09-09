@@ -28,7 +28,9 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:text="@string/add_site"
-            android:onClick="launch_site_activity"/>
+            android:onClick="launch_site_activity"
+            android:backgroundTint="#708090"
+            android:textColor="#FFFFFF"/>
 
     <androidx.recyclerview.widget.RecyclerView
             android:id="@android:id/list"

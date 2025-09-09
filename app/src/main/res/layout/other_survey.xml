@@ -190,7 +190,9 @@
                 android:onClick="add_truck_record"
                 android:layout_width="fill_parent" 
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"/>
+                android:layout_alignParentBottom="true"
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"/>
         
     </RelativeLayout>
 
@@ -376,7 +378,9 @@
                 android:onClick="add_helmet_record"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"/>
+                android:layout_alignParentBottom="true"
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"/>
 
     </RelativeLayout>
 
@@ -421,7 +425,9 @@
                 android:onClick="add_backseat_record"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"/>
+                android:layout_alignParentBottom="true"
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"/>
 
     </RelativeLayout>
 

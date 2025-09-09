@@ -52,12 +52,12 @@ public class Utilities {
         // Try to use external storage public directory first
         if (Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
             file = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_DOWNLOADS), albumName);
+                    Environment.DIRECTORY_DOCUMENTS), albumName);
         } else {
             // Fallback to external files directory (app-specific)
             // Note: This requires Context, but we'll handle that in a separate method
             Log.w("Utilities", "External storage not available, using fallback directory");
-            file = new File(Environment.getExternalStorageDirectory(), "Download/" + albumName);
+            file = new File(Environment.getExternalStorageDirectory(), "Documents/" + albumName);
         }
         
         if (!file.exists() && !file.mkdirs()) {
@@ -71,11 +71,11 @@ public class Utilities {
         
         // For Android 10+ with scoped storage, use app-specific external files directory
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            file = new File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), albumName);
+            file = new File(context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), albumName);
         } else {
             // Use public external storage for older Android versions
             file = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_DOWNLOADS), albumName);
+                    Environment.DIRECTORY_DOCUMENTS), albumName);
         }
         
         if (!file.exists() && !file.mkdirs()) {
@@ -96,17 +96,17 @@ public class Utilities {
 
     public static class CSV {
 
-        public static final String common_case_code = "1";
-        public static final String unsure_code = "9";
+        public static final String commonCaseCode = "1";
+        public static final String unsureCode = "9";
 
-        public static final String [] seatbelt_csv_columns = {
+        public static final String [] seatbeltCsvColumns = {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEH", "CELL", "CODE"
         };
-        public static final String [] seatbelt_night_csv_columns = {
+        public static final String [] seatbeltNightCsvColumns = {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEH", "CELL", "DRVGDR", "PASSGDR", "CODE"
         };
 
-        public static final String [] childseat_csv_columns = {
+        public static final String [] childseatCsvColumns = {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "DRIVER", "KID", "LOC", "CODE", "POS"
         };
 
@@ -182,7 +182,7 @@ public class Utilities {
             return timeCode;
         }
 
-        public static String seatbelt_get_code(String occupants, String belted){
+        public static String seatbeltGetCode(String occupants, String belted){
             String code = "error_code";
             if (occupants.equalsIgnoreCase("one") && belted.equalsIgnoreCase("driver")){
                 return "1 code";

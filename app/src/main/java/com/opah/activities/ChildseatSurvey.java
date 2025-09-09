@@ -1,6 +1,6 @@
 package com.opah.activities;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
@@ -14,23 +14,23 @@ import java.util.Calendar;
 /**
  * Created by brandon on 4/16/14.
  */
-public class ChildseatSurvey extends Activity {
+public class ChildseatSurvey extends AppCompatActivity {
 
-    private TextView filename_view, entry_count_view;
+    private TextView filenameView, entryCountView;
     private String code, island, time, weather;
-    private File out_put;
+    private File outPut;
     private Utilities.CSVWriter csvwriter;
     private Calendar cal;
-    private int entry_count;
-    private RadioGroup number_group, belted_group, child_group, location_group, position_group;
-    private RadioButton passenger_button, both_button;
-    private Spinner code_spinner;
+    private int entryCount;
+    private RadioGroup numberGroup, beltedGroup, childGroup, locationGroup, positionGroup;
+    private RadioButton passengerButton, bothButton;
+    private Spinner codeSpinner;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.childseat_survey);
-        if (getActionBar() != null) {
-            getActionBar().setTitle("Childseat Survey");
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Childseat Survey");
         }
         initVariables();
     }
@@ -52,8 +52,8 @@ public class ChildseatSurvey extends Activity {
         }
 
 //      File Init
-        filename_view = (TextView) findViewById(R.id.filename);
-        entry_count_view = (TextView) findViewById(R.id.entry_count);
+        filenameView = (TextView) findViewById(R.id.filename);
+        entryCountView = (TextView) findViewById(R.id.entry_count);
         if (Utilities.isExternalStorageWritable(this)) {
             File file = Utilities.getAlbumStorageDir("opah");
             cal = Calendar.getInstance();
@@ -63,91 +63,91 @@ public class ChildseatSurvey extends Activity {
                     cal.get(Calendar.DAY_OF_MONTH),
                     cal.get(Calendar.HOUR_OF_DAY),
                     cal.get(Calendar.MINUTE));
-            filename_view.setText(filename);
-            entry_count_view.setText("Entries: 0");
-            out_put = new File(file, filename);
+            filenameView.setText(filename);
+            entryCountView.setText("Entries: 0");
+            outPut = new File(file, filename);
             try {
-                csvwriter = new Utilities.CSVWriter(new FileWriter(out_put, true));
+                csvwriter = new Utilities.CSVWriter(new FileWriter(outPut, true));
             } catch (IOException e) {
                 Utilities.raiseErrorMessage(e.toString(), ChildseatSurvey.this);
             }
         }
 
 //      Views Init
-        number_group = (RadioGroup) findViewById(R.id.number_group);
-        number_group.check(R.id.one_button);
+        numberGroup = (RadioGroup) findViewById(R.id.number_group);
+        numberGroup.check(R.id.one_button);
 
-        belted_group = (RadioGroup) findViewById(R.id.belted_group);
-        belted_group.check(R.id.not_button);
+        beltedGroup = (RadioGroup) findViewById(R.id.belted_group);
+        beltedGroup.check(R.id.not_button);
 
-        child_group = (RadioGroup) findViewById(R.id.child_group);
-        child_group.check(R.id.infant_button);
+        childGroup = (RadioGroup) findViewById(R.id.child_group);
+        childGroup.check(R.id.infant_button);
 
-        position_group = (RadioGroup) findViewById(R.id.position_group);
-        position_group.check(R.id.front_button);
+        positionGroup = (RadioGroup) findViewById(R.id.position_group);
+        positionGroup.check(R.id.front_button);
 
-        location_group = (RadioGroup) findViewById(R.id.location_group);
-        location_group.check(R.id.forward_button);
+        locationGroup = (RadioGroup) findViewById(R.id.location_group);
+        locationGroup.check(R.id.forward_button);
 
-        passenger_button = (RadioButton) findViewById(R.id.passenger_button);
-        both_button = (RadioButton) findViewById(R.id.both_button);
-        code_spinner = (Spinner) findViewById(R.id.code_spinner);
+        passengerButton = (RadioButton) findViewById(R.id.passenger_button);
+        bothButton = (RadioButton) findViewById(R.id.both_button);
+        codeSpinner = (Spinner) findViewById(R.id.code_spinner);
 
 
     }
 
-    public void add_record(View view) {
-        String[] entry = create_entry("Standard");
+    public void addRecord(View view) {
+        String[] entry = createEntry("Standard");
         csvwriter.writeNext(entry);
-        entry_count++;
-        entry_count_view.setText(String.format("Entries: %d", entry_count));
+        entryCount++;
+        entryCountView.setText(String.format("Entries: %d", entryCount));
     }
 
-    public void add_unsure_record(View view) {
-        String[] entry = create_entry("Unsure");
+    public void addUnsureRecord(View view) {
+        String[] entry = createEntry("Unsure");
         csvwriter.writeNext(entry);
-        entry_count++;
-        entry_count_view.setText(String.format("Entries: %d", entry_count));
+        entryCount++;
+        entryCountView.setText(String.format("Entries: %d", entryCount));
     }
 
-    public String[] create_entry(String type) {
-        RadioButton number_button = (RadioButton) findViewById(number_group.getCheckedRadioButtonId());
-        RadioButton belted_button = (RadioButton) findViewById(belted_group.getCheckedRadioButtonId());
-        RadioButton child_button = (RadioButton) findViewById(child_group.getCheckedRadioButtonId());
-        RadioButton location_button = (RadioButton) findViewById(location_group.getCheckedRadioButtonId());
-        RadioButton position_button = (RadioButton) findViewById(position_group.getCheckedRadioButtonId());
-        String driver_code;
+    public String[] createEntry(String type) {
+        RadioButton numberButton = (RadioButton) findViewById(numberGroup.getCheckedRadioButtonId());
+        RadioButton beltedButton = (RadioButton) findViewById(beltedGroup.getCheckedRadioButtonId());
+        RadioButton childButton = (RadioButton) findViewById(childGroup.getCheckedRadioButtonId());
+        RadioButton locationButton = (RadioButton) findViewById(locationGroup.getCheckedRadioButtonId());
+        RadioButton positionButton = (RadioButton) findViewById(positionGroup.getCheckedRadioButtonId());
+        String driverCode;
 
         if (type.equalsIgnoreCase("Standard")) {
-            driver_code = Utilities.CSV.seatbelt_get_code(number_button.getText().toString(), belted_button.getText().toString());
+            driverCode = Utilities.CSV.seatbelt_get_code(numberButton.getText().toString(), beltedButton.getText().toString());
         } else {
-            driver_code = Utilities.CSV.unsure_code;
+            driverCode = Utilities.CSV.unsure_code;
         }
         String[] entry = {
-                Integer.toString(entry_count),
+                Integer.toString(entryCount),
                 code,
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
                 Utilities.CSV.weatherToInt(weather, this),
                 Utilities.CSV.islandToInt(island, this),
-                driver_code,
-                Utilities.CSV.childToInt(child_button.getText().toString()),
-                Utilities.CSV.locationToInt(location_button.getText().toString()),
-                Utilities.CSV.kidToInt(code_spinner.getSelectedItem().toString(), this),
-                Utilities.CSV.positionToInt(position_button.getText().toString())
+                driverCode,
+                Utilities.CSV.childToInt(childButton.getText().toString()),
+                Utilities.CSV.locationToInt(locationButton.getText().toString()),
+                Utilities.CSV.kidToInt(codeSpinner.getSelectedItem().toString(), this),
+                Utilities.CSV.positionToInt(positionButton.getText().toString())
         };
         return entry;
     }
 
-    public void disable_belted_options(View view) {
-        passenger_button.setEnabled(false);
-        both_button.setEnabled(false);
+    public void disableBeltedOptions(View view) {
+        passengerButton.setEnabled(false);
+        bothButton.setEnabled(false);
 
     }
 
-    public void enable_belted_buttons(View view) {
-        passenger_button.setEnabled(true);
-        both_button.setEnabled(true);
+    public void enableBeltedButtons(View view) {
+        passengerButton.setEnabled(true);
+        bothButton.setEnabled(true);
 
     }
 

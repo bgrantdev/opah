@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import com.opah.utilities.Utilities;
@@ -16,6 +17,7 @@ public class Site extends AppCompatActivity {
 
     Spinner island_spinner, time_spinner;
     EditText code_input, description_input;
+    Button delete_button;
     String code, island, description, time;
     int site_id;
     private SiteViewModel siteViewModel;
@@ -33,6 +35,7 @@ public class Site extends AppCompatActivity {
         description_input = (EditText)findViewById(R.id.site_description_input);
         island_spinner = (Spinner)findViewById(R.id.island_spinner);
         time_spinner = (Spinner)findViewById(R.id.time_spinner);
+        delete_button = (Button)findViewById(R.id.delete_button);
 
         if (getIntent().getExtras() != null){
             if (getSupportActionBar() != null) {
@@ -62,10 +65,21 @@ public class Site extends AppCompatActivity {
             } else {
                 time_spinner.setSelection(1);
             }
+            
+            // Show delete button and set up click listener for existing sites
+            delete_button.setVisibility(View.VISIBLE);
+            delete_button.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    deleteSite();
+                }
+            });
         } else {
             if (getSupportActionBar() != null) {
                 getSupportActionBar().setTitle("New Site");
             }
+            // Hide delete button for new sites
+            delete_button.setVisibility(View.GONE);
         }
     }
 
@@ -115,5 +129,16 @@ public class Site extends AppCompatActivity {
         ArrayList<String> list = new ArrayList(Arrays.asList(getResources().getStringArray(array)));
         int index = list.indexOf(value);
         return index;
+    }
+    
+    private void deleteSite() {
+        if (currentSite != null && site_id != -1) {
+            try {
+                siteViewModel.delete(currentSite);
+                this.finish();
+            } catch (Exception e) {
+                Utilities.raiseErrorMessage("Error deleting site: " + e.getMessage(), this);
+            }
+        }
     }
 }
