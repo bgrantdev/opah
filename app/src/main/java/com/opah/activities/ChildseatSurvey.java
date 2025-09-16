@@ -38,7 +38,7 @@ public class ChildseatSurvey extends AppCompatActivity {
     @Override
     public void onPause() {
         super.onPause();
-        csvwriter.writeNext(Utilities.CSV.childseat_csv_columns);
+        csvwriter.writeNext(Utilities.CSV.childseatCsvColumns);
         csvwriter.close();
     }
 
@@ -55,7 +55,7 @@ public class ChildseatSurvey extends AppCompatActivity {
         filenameView = (TextView) findViewById(R.id.filename);
         entryCountView = (TextView) findViewById(R.id.entry_count);
         if (Utilities.isExternalStorageWritable(this)) {
-            File file = Utilities.getAlbumStorageDir("opah");
+            File file = Utilities.getAlbumStorageDir(this, "opah");
             cal = Calendar.getInstance();
             String filename = String.format("css%s_%d%d_%d%d.csv",
                     code,
@@ -119,9 +119,9 @@ public class ChildseatSurvey extends AppCompatActivity {
         String driverCode;
 
         if (type.equalsIgnoreCase("Standard")) {
-            driverCode = Utilities.CSV.seatbelt_get_code(numberButton.getText().toString(), beltedButton.getText().toString());
+            driverCode = Utilities.CSV.seatbeltGetCode(numberButton.getText().toString(), beltedButton.getText().toString());
         } else {
-            driverCode = Utilities.CSV.unsure_code;
+            driverCode = Utilities.CSV.unsureCode;
         }
         String[] entry = {
                 Integer.toString(entryCount),

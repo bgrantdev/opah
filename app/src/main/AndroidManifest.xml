@@ -2,12 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" 
-                     tools:ignore="ScopedStorage" />
+    <!-- For Android 13+ (API 33+), we only need READ_MEDIA_* permissions for media access -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    
+    <!-- Legacy permissions for older Android versions -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" 
+                     android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" 
+                     android:maxSdkVersion="28" 
+                     tools:ignore="ScopedStorage" />
 
     <application
         android:allowBackup="true"
@@ -16,7 +21,6 @@
         android:icon="@drawable/opah"
         android:label="@string/app_name"
         android:theme="@style/AppTheme"
-        android:requestLegacyExternalStorage="true"
         tools:targetApi="31">
         
         <activity
@@ -50,6 +54,9 @@
         <activity
             android:name=".OtherSurvey"
             android:exported="false" />
-            
+        <activity
+            android:name=".SelectSite"
+            android:exported="false" />
+
     </application>
 </manifest>

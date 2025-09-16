@@ -31,56 +31,88 @@ public class Utilities {
         // Check if external storage is mounted
         String state = Environment.getExternalStorageState();
         if (!Environment.MEDIA_MOUNTED.equals(state)) {
+            Log.w("Utilities", "External storage not mounted. State: " + state);
             return false;
         }
-        
-        // Check for write permission on Android 6.0+ (API 23+)
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-            int writePermission = ContextCompat.checkSelfPermission(context, 
+
+        // For app-specific external storage (Android 10+), no permissions needed
+        // For older versions, check WRITE_EXTERNAL_STORAGE permission
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            // Android 10+ (API 29+) - app-specific external storage doesn't need permissions
+            Log.d("Utilities", "Android 10+ detected - app-specific storage available without permissions");
+            return true;
+        } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            // Android 6-9 (API 23-28) - check WRITE_EXTERNAL_STORAGE permission
+            int writePermission = ContextCompat.checkSelfPermission(context,
                 android.Manifest.permission.WRITE_EXTERNAL_STORAGE);
             if (writePermission != PackageManager.PERMISSION_GRANTED) {
+                Log.w("Utilities", "WRITE_EXTERNAL_STORAGE permission not granted");
                 return false;
             }
         }
-        
+
+        Log.d("Utilities", "External storage is writable");
         return true;
     }
 
+    @Deprecated
     public static File getAlbumStorageDir(String albumName) {
-        File file;
-        
-        // Try to use external storage public directory first
-        if (Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
-            file = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_DOCUMENTS), albumName);
-        } else {
-            // Fallback to external files directory (app-specific)
-            // Note: This requires Context, but we'll handle that in a separate method
-            Log.w("Utilities", "External storage not available, using fallback directory");
-            file = new File(Environment.getExternalStorageDirectory(), "Documents/" + albumName);
-        }
-        
-        if (!file.exists() && !file.mkdirs()) {
-            Log.e("Utilities", "Directory not created: " + file.getAbsolutePath());
-        }
-        return file;
+        // This method is deprecated. Use getAlbumStorageDir(Context, String) instead
+        // for proper scoped storage compliance
+        Log.w("Utilities", "Using deprecated getAlbumStorageDir method. Please use the Context version.");
+        return new File(Environment.getExternalStorageDirectory(), "Documents/" + albumName);
     }
     
     public static File getAlbumStorageDir(Context context, String albumName) {
+        Log.d("Utilities", "getAlbumStorageDir called with albumName: " + albumName);
+
         File file;
-        
-        // For Android 10+ with scoped storage, use app-specific external files directory
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            file = new File(context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), albumName);
-        } else {
-            // Use public external storage for older Android versions
-            file = new File(Environment.getExternalStoragePublicDirectory(
-                    Environment.DIRECTORY_DOCUMENTS), albumName);
+
+        // Always use app-specific external files directory for scoped storage compliance
+        // This works on all Android versions and doesn't require special permissions
+        File externalFilesDir = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
+        Log.d("Utilities", "External files dir: " + (externalFilesDir != null ? externalFilesDir.getAbsolutePath() : "null"));
+
+        file = new File(externalFilesDir, albumName);
+        Log.d("Utilities", "Target directory: " + file.getAbsolutePath());
+
+        // Check if external storage is available
+        boolean isWritable = isExternalStorageWritable(context);
+        Log.d("Utilities", "Storage writable check: " + isWritable);
+
+        if (!isWritable) {
+            Log.w("Utilities", "External storage not writable, using internal storage");
+            // Fallback to internal app files directory
+            file = new File(context.getFilesDir(), albumName);
+            Log.d("Utilities", "Fallback to internal storage: " + file.getAbsolutePath());
         }
-        
-        if (!file.exists() && !file.mkdirs()) {
-            Log.e("Utilities", "Directory not created: " + file.getAbsolutePath());
+
+        // Create directory if it doesn't exist
+        Log.d("Utilities", "Directory exists: " + file.exists());
+        if (!file.exists()) {
+            Log.d("Utilities", "Creating directory...");
+            boolean created = file.mkdirs();
+            Log.d("Utilities", "Directory creation result: " + created);
+
+            if (!created) {
+                Log.e("Utilities", "Directory not created: " + file.getAbsolutePath());
+                // Final fallback to internal storage
+                file = new File(context.getFilesDir(), albumName);
+                Log.d("Utilities", "Final fallback directory: " + file.getAbsolutePath());
+                if (!file.exists() && !file.mkdirs()) {
+                    Log.e("Utilities", "Failed to create fallback directory: " + file.getAbsolutePath());
+                } else {
+                    Log.d("Utilities", "Fallback directory created successfully");
+                }
+            }
         }
+
+        // Test write access
+        Log.d("Utilities", "Testing write access...");
+        Log.d("Utilities", "Directory canWrite: " + file.canWrite());
+        Log.d("Utilities", "Directory isDirectory: " + file.isDirectory());
+
+        Log.d("Utilities", "Final storage directory: " + file.getAbsolutePath());
         return file;
     }
 
@@ -258,11 +290,15 @@ public class Utilities {
 
         public CSVWriter(FileWriter fileWriter) throws IOException {
             this.writer = new PrintWriter(fileWriter);
+            Log.d("CSVWriter", "CSVWriter initialized successfully");
         }
 
         public void writeNext(String[] values) {
+            Log.d("CSVWriter", "writeNext called with values: " + java.util.Arrays.toString(values));
             if (values == null || values.length == 0) {
+                Log.d("CSVWriter", "Writing empty line");
                 writer.println();
+                writer.flush(); // Ensure data is written immediately
                 return;
             }
 
@@ -282,7 +318,10 @@ public class Utilities {
                     line.append(",");
                 }
             }
+            Log.d("CSVWriter", "Writing line: " + line.toString());
             writer.println(line.toString());
+            writer.flush(); // Ensure data is written immediately
+            Log.d("CSVWriter", "Line written and flushed");
         }
 
         public void close() {

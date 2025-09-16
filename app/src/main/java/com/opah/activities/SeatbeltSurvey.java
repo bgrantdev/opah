@@ -2,6 +2,7 @@ package com.opah.activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -56,24 +57,42 @@ public class SeatbeltSurvey extends AppCompatActivity {
             weather = getIntent().getStringExtra("weather");
         }
 
+        // Initialize calendar regardless of storage availability
+        cal = Calendar.getInstance();
+
+        Log.d("SeatbeltSurvey", "Checking external storage availability...");
         if (Utilities.isExternalStorageWritable(this)){
-            File file = Utilities.getAlbumStorageDir("opah");
-            cal = Calendar.getInstance();
+            Log.d("SeatbeltSurvey", "External storage is writable, creating CSV file...");
+            File file = Utilities.getAlbumStorageDir(this, "opah");
             String filename = String.format("sb%s_%d%d_%d%d.csv",
                     code,
                     (cal.get(Calendar.MONTH)+1),
                     cal.get(Calendar.DAY_OF_MONTH),
                     cal.get(Calendar.HOUR_OF_DAY),
                     cal.get(Calendar.MINUTE));
+            Log.d("SeatbeltSurvey", "Generated filename: " + filename);
             filenameView.setText(filename);
             entryCountView.setText("Entries: 0");
             outPut = new File(file, filename);
+            Log.d("SeatbeltSurvey", "Full file path: " + outPut.getAbsolutePath());
+            Log.d("SeatbeltSurvey", "File parent exists: " + outPut.getParentFile().exists());
+            Log.d("SeatbeltSurvey", "File parent canWrite: " + outPut.getParentFile().canWrite());
             try{
+                Log.d("SeatbeltSurvey", "Creating CSV writer...");
                 csvwriter = new Utilities.CSVWriter(new FileWriter(outPut, true));
+                Log.d("SeatbeltSurvey", "CSV writer created successfully");
+                Log.d("SeatbeltSurvey", "File exists after creation: " + outPut.exists());
+                Log.d("SeatbeltSurvey", "File length: " + outPut.length());
             }
             catch (IOException e){
+                Log.e("SeatbeltSurvey", "Failed to create CSV writer: " + e.getMessage(), e);
                 Utilities.raiseErrorMessage(e.toString(), SeatbeltSurvey.this);
             }
+        } else {
+            Log.w("SeatbeltSurvey", "External storage not writable");
+            // External storage not available - notify user
+            filenameView.setText("Storage unavailable - data not saved");
+            entryCountView.setText("Entries: 0");
         }
         carGroup = (RadioGroup)findViewById(R.id.car_group);
         numberGroup = (RadioGroup)findViewById(R.id.number_group);
@@ -147,23 +166,30 @@ public class SeatbeltSurvey extends AppCompatActivity {
         RadioButton beltedButton = (RadioButton)findViewById(beltedGroup.getCheckedRadioButtonId());
         String [] entry = createEntry();
         entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(numberButton.getText().toString(), beltedButton.getText().toString());
-        csvwriter.writeNext(entry);
+        Log.d("SeatbeltSurvey", "Writing record entry: " + java.util.Arrays.toString(entry));
+        if (csvwriter != null) {
+            Log.d("SeatbeltSurvey", "CSV writer is available, writing entry...");
+            csvwriter.writeNext(entry);
+            Log.d("SeatbeltSurvey", "Entry written successfully");
+            if (outPut != null) {
+                Log.d("SeatbeltSurvey", "File size after write: " + outPut.length());
+            }
+        } else {
+            Log.w("SeatbeltSurvey", "CSV writer is null - entry not saved to file");
+        }
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
+        Log.d("SeatbeltSurvey", "Entry count updated to: " + entryCount);
     }
 
-    public void addCar1dRecord(View view) {
-        String [] entry = createEntry();
-        entry[entry.length-1] = "CAR1D";
-        csvwriter.writeNext(entry);
-        entryCount++;
-        entryCountView.setText(String.format("Entries: %d", entryCount));
-    }
+
 
     public void addUnsureRecord(View view){
         String [] entry = createEntry();
         entry[entry.length-1] = Utilities.CSV.unsureCode;
-        csvwriter.writeNext(entry);
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
     }
@@ -171,6 +197,12 @@ public class SeatbeltSurvey extends AppCompatActivity {
     public String [] createEntry(){
         RadioButton carButton = (RadioButton)findViewById(carGroup.getCheckedRadioButtonId());
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
+
+        // Ensure calendar is initialized
+        if (cal == null) {
+            cal = Calendar.getInstance();
+        }
+
         String [] entry = {
                 Integer.toString(entryCount),
                 code,
@@ -188,8 +220,25 @@ public class SeatbeltSurvey extends AppCompatActivity {
     @Override
     public void onPause(){
         super.onPause();
-        csvwriter.writeNext(Utilities.CSV.seatbeltCsvColumns);
-        csvwriter.close();
+        closeCSVWriter();
+    }
+    
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        closeCSVWriter();
+    }
+    
+    private void closeCSVWriter() {
+        if (csvwriter != null) {
+            try {
+                csvwriter.writeNext(Utilities.CSV.seatbeltCsvColumns);
+                csvwriter.close();
+                csvwriter = null;
+            } catch (Exception e) {
+                Log.e("SeatbeltSurvey", "Error closing CSV writer", e);
+            }
+        }
     }
 
     public void disableBeltedOptions(View view) {
@@ -203,36 +252,96 @@ public class SeatbeltSurvey extends AppCompatActivity {
         bothButton.setEnabled(true);
 
     }
+
+    public void addCar1dRecord(View view) {
+        // Set radio button selections
+        RadioButton carButton = (RadioButton)findViewById(R.id.car_button);
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton driverButton = (RadioButton)findViewById(R.id.driver_button);
+
+        carButton.setChecked(true);
+        oneButton.setChecked(true);
+        driverButton.setChecked(true);
+
+        // Create and save the record
+        String[] entry = createEntry();
+        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
+
+    }
     
     public void addTruck1dRecord(View view) {
-        String [] entry = createEntry();
-        entry[entry.length-1] = "TRUCK1D";
-        csvwriter.writeNext(entry);
-        entryCount++;
-        entryCountView.setText(String.format("Entries: %d", entryCount));
+        RadioButton truckButton = (RadioButton)findViewById(R.id.truck_button);
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton driverButton = (RadioButton)findViewById(R.id.driver_button);
+
+        truckButton.setChecked(true);
+        oneButton.setChecked(true);
+        driverButton.setChecked(true);
+
+        // Create and save the record
+        String[] entry = createEntry();
+        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
+
     }
     
     public void addVan1dRecord(View view) {
-        String [] entry = createEntry();
-        entry[entry.length-1] = "VAN1D";
-        csvwriter.writeNext(entry);
+        RadioButton vanButton = (RadioButton)findViewById(R.id.van_button);
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton driverButton = (RadioButton)findViewById(R.id.driver_button);
+
+        vanButton.setChecked(true);
+        oneButton.setChecked(true);
+        driverButton.setChecked(true);
+
+        // Create and save the record
+        String[] entry = createEntry();
+        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
     }
     
     public void addSuv1dRecord(View view) {
-        String [] entry = createEntry();
-        entry[entry.length-1] = "SUV1D";
-        csvwriter.writeNext(entry);
-        entryCount++;
-        entryCountView.setText(String.format("Entries: %d", entryCount));
+        RadioButton suvButton = (RadioButton)findViewById(R.id.suv_button);
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton driverButton = (RadioButton)findViewById(R.id.driver_button);
+
+        suvButton.setChecked(true);
+        oneButton.setChecked(true);
+        driverButton.setChecked(true);
+
+        // Create and save the record
+        String[] entry = createEntry();
+        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
+
     }
     
     public void addCar2dRecord(View view) {
-        String [] entry = createEntry();
-        entry[entry.length-1] = "CAR2D";
-        csvwriter.writeNext(entry);
-        entryCount++;
-        entryCountView.setText(String.format("Entries: %d", entryCount));
+        RadioButton carButton = (RadioButton)findViewById(R.id.car_button);
+        RadioButton twoButton = (RadioButton)findViewById(R.id.two_button);
+        RadioButton bothButton = (RadioButton)findViewById(R.id.both_button);
+
+        carButton.setChecked(true);
+        twoButton.setChecked(true);
+        bothButton.setChecked(true);
+
+        // Create and save the record
+        String[] entry = createEntry();
+        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(twoButton.getText().toString(), bothButton.getText().toString());
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
+
     }
 }

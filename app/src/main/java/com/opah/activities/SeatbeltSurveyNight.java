@@ -44,8 +44,25 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
     @Override
     public void onPause(){
         super.onPause();
-        csvwriter.writeNext(Utilities.CSV.seatbelt_night_csv_columns);
-        csvwriter.close();
+        closeCSVWriter();
+    }
+    
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        closeCSVWriter();
+    }
+    
+    private void closeCSVWriter() {
+        if (csvwriter != null) {
+            try {
+                csvwriter.writeNext(Utilities.CSV.seatbeltNightCsvColumns);
+                csvwriter.close();
+                csvwriter = null;
+            } catch (Exception e) {
+                android.util.Log.e("SeatbeltSurveyNight", "Error closing CSV writer", e);
+            }
+        }
     }
     
     public void initVariables(){
@@ -73,7 +90,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         filenameView.setText(filename);
         
         if (Utilities.isExternalStorageWritable(this)){
-            File file = Utilities.getAlbumStorageDir("opah");
+            File file = Utilities.getAlbumStorageDir(this, "opah");
             output = new File(file, filename);
             try{
                 csvwriter = new Utilities.CSVWriter(new FileWriter(output, true));
@@ -125,7 +142,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         RadioButton numberButton = (RadioButton)findViewById(numberGroup.getCheckedRadioButtonId());
         RadioButton beltedButton = (RadioButton)findViewById(beltedGroup.getCheckedRadioButtonId());
         String [] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.seatbelt_get_code(numberButton.getText().toString(), beltedButton.getText().toString());
+        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(numberButton.getText().toString(), beltedButton.getText().toString());
         csvwriter.writeNext(entry);
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
@@ -134,7 +151,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
 
     public void add_common_record(View view){
         String [] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.common_case_code;
+        entry[entry.length-1] = Utilities.CSV.commonCaseCode;
         csvwriter.writeNext(entry);
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
@@ -143,7 +160,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
 
     public void add_unsure_record(View view){
         String [] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.unsure_code;
+        entry[entry.length-1] = Utilities.CSV.unsureCode;
         csvwriter.writeNext(entry);
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));

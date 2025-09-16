@@ -72,6 +72,11 @@
     <string name="misc_survey">Helmet/Truckbed/Backseat Survey</string>
     <string name="common">C1D</string>
     <string name="unsure">Unsure</string>
+    <string name="car1d">CAR1D</string>
+    <string name="truck1d">TRUCK1D</string>
+    <string name="van1d">VAN1D</string>
+    <string name="suv1d">SUV1D</string>
+    <string name="car2d">CAR2D</string>
 
 
     <!--Activity Labels-->

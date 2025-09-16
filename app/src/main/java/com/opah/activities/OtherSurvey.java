@@ -64,7 +64,7 @@ public class OtherSurvey extends AppCompatActivity {
         backseatFilenameView = (TextView) findViewById(R.id.backseat_filename_view);
         backseatEntryView = (TextView) findViewById(R.id.backseat_entry_view);
         if (Utilities.isExternalStorageWritable(this)) {
-            File file = Utilities.getAlbumStorageDir("opah");
+            File file = Utilities.getAlbumStorageDir(this, "opah");
             calendar = Calendar.getInstance();
             String truckFilename = String.format("tb%s_%d%d_%d%d.csv",
                     code,

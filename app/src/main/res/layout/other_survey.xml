@@ -1,180 +1,211 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:orientation="vertical"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:weightSum="1"
-              android:background="@android:color/black">
-    <TextView
-            android:text="@string/truck_survey"
-            android:textSize="20sp"
-            android:textColor="@color/white"
-            android:background="@color/Blue"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"/>
-    
-    <RelativeLayout 
-            android:layout_width="fill_parent" 
-            android:layout_height="wrap_content"
-            android:layout_weight=".33">
-        
-        <LinearLayout android:layout_alignParentTop="true"
-                android:orientation="vertical"
-                android:layout_width="fill_parent" 
-                android:layout_height="fill_parent">
-            
-            <LinearLayout android:orientation="horizontal"
-                    android:layout_width="fill_parent" 
-                    android:layout_height="wrap_content">
-                
-                <TextView android:id="@+id/truck_filename_view"
-                          android:layout_width="wrap_content" 
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"/>
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:orientation="vertical"
+    android:weightSum="1">
 
-                <TextView android:id="@+id/truck_entry_view" 
-                        android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"/>
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/Blue"
+        android:text="@string/truck_survey"
+        android:textColor="@color/white"
+        android:textSize="20sp" />
+
+    <RelativeLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight=".33">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="60dp"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/truck_filename_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/truck_entry_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
-            <TextView android:layout_width="fill_parent"
-                      android:layout_height="wrap_content"
-                      android:text="@string/occupants"
-                      android:textColor="@color/white"
-                      android:background="@color/SteelBlue"
-                      android:textSize="15sp"/>
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/SteelBlue"
+                android:text="@string/occupants"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
 
-            <RadioGroup android:id="@+id/truck_number_group"
-                        android:orientation="horizontal"
+            <RadioGroup
+                android:id="@+id/truck_number_group"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/truck_one_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:onClick="disable_belted_options"
+                    android:padding="12dp"
+                    android:text="@string/one"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/truck_two_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:onClick="enable_belted_buttons"
+                    android:padding="12dp"
+                    android:text="@string/two"
+                    android:textColor="@color/white" />
+
+            </RadioGroup>
+
+            <RadioGroup
+                android:id="@+id/truck_belted_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/truck_not_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/not"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/truck_driver_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/driver"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/truck_passenger_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/passenger"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/truck_both_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/both"
+                    android:textColor="@color/white" />
+            </RadioGroup>
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
                         android:layout_width="fill_parent"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:background="@color/SteelBlue"
+                        android:text="@string/inbed"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
 
-                <RadioButton android:id="@+id/truck_one_button"
-                             android:text="@string/one"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:checked="true"
-                             android:onClick="disable_belted_options"/>
-
-                <RadioButton android:id="@+id/truck_two_button"
-                             android:text="@string/two"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:onClick="enable_belted_buttons"/>
-
-            </RadioGroup>
-            <RadioGroup android:id="@+id/truck_belted_group"
-                        android:orientation="horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                <RadioButton android:id="@+id/truck_not_button"
-                             android:text="@string/not"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:checked="true"/>
-
-                <RadioButton android:id="@+id/truck_driver_button"
-                             android:text="@string/driver"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"/>
-
-                <RadioButton android:id="@+id/truck_passenger_button"
-                             android:text="@string/passenger"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:enabled="false"/>
-
-                <RadioButton android:id="@+id/truck_both_button"
-                             android:text="@string/both"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:enabled="false"/>
-            </RadioGroup>
-
-            <LinearLayout android:orientation="horizontal"
-                          android:layout_width="fill_parent"
-                          android:layout_height="wrap_content">
-
-                <LinearLayout android:orientation="vertical"
-                              android:layout_width="fill_parent"
-                              android:layout_height="wrap_content"
-                              android:layout_weight="1">
-
-                    <TextView android:text="@string/inbed"
-                              android:layout_width="fill_parent"
-                              android:layout_height="wrap_content"
-                              android:textColor="@color/white"
-                              android:background="@color/SteelBlue"
-                              android:textSize="15sp"/>
-
-                    <Spinner android:layout_width="fill_parent"
-                             android:layout_height="48dp"
-                             android:entries="@array/number_people"
-                             android:background="@color/white"
-                             android:popupBackground="@color/white">
+                    <Spinner
+                        android:layout_width="fill_parent"
+                        android:layout_height="48dp"
+                        android:background="@color/white"
+                        android:entries="@array/number_people"
+                        android:popupBackground="@color/white">
 
                     </Spinner>
 
 
                 </LinearLayout>
 
-                <LinearLayout android:orientation="vertical"
-                              android:layout_width="fill_parent"
-                              android:layout_height="wrap_content"
-                              android:layout_weight="1">
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                    <TextView android:text="@string/under_twelve"
-                              android:layout_width="fill_parent"
-                              android:layout_height="wrap_content"
-                              android:textColor="@color/white"
-                              android:background="@color/SteelBlue"
-                              android:textSize="15sp"/>
+                    <TextView
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/SteelBlue"
+                        android:text="@string/under_twelve"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
 
-                    <Spinner android:layout_width="fill_parent"
-                             android:layout_height="48dp"
-                             android:entries="@array/number_people"
-                             android:background="@color/white"
-                             android:popupBackground="@color/white">
+                    <Spinner
+                        android:layout_width="fill_parent"
+                        android:layout_height="48dp"
+                        android:background="@color/white"
+                        android:entries="@array/number_people"
+                        android:popupBackground="@color/white">
 
                     </Spinner>
 
@@ -182,252 +213,631 @@
                 </LinearLayout>
 
             </LinearLayout>
-            
-            
-        </LinearLayout>
-        
-        <Button android:text="@string/next"
-                android:onClick="add_truck_record"
-                android:layout_width="fill_parent" 
-                android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
-        
-    </RelativeLayout>
 
-    <TextView
-            android:text="@string/helmet_survey"
-            android:textSize="20sp"
-            android:textColor="@color/white"
-            android:background="@color/Blue"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"/>
-    
-    <RelativeLayout
+
+        </LinearLayout>
+
+        <Button
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:layout_weight=".33">
-
-        <LinearLayout android:layout_alignParentTop="true"
-                      android:orientation="vertical"
-                      android:layout_width="fill_parent"
-                      android:layout_height="wrap_content">
-
-            <LinearLayout android:orientation="horizontal"
-                          android:layout_width="fill_parent"
-                          android:layout_height="wrap_content">
-
-                <TextView android:id="@+id/helmet_filename_view"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"/>
-
-                <TextView android:id="@+id/helmet_entry_view"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"/>
-
-            </LinearLayout>
-
-            <TextView android:layout_width="fill_parent"
-                      android:layout_height="wrap_content"
-                      android:text="@string/vehicle"
-                      android:textColor="@color/white"
-                      android:background="@color/SteelBlue"
-                      android:textSize="15sp"/>
-
-            <RadioGroup android:id="@+id/helmet_vehicle_group"
-                        android:orientation="horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                <RadioButton android:id="@+id/helmet_bike_button"
-                             android:text="@string/bike"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:checked="true"/>
-
-                <RadioButton android:id="@+id/helmet_motorcycle_button"
-                             android:text="@string/motorcycle"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"/>
-
-                <RadioButton android:id="@+id/helmet_moped_button"
-                             android:text="@string/moped"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"/>
-            </RadioGroup>
-
-
-
-            <TextView android:layout_width="fill_parent"
-                      android:layout_height="wrap_content"
-                      android:text="@string/occupants"
-                      android:textColor="@color/white"
-                      android:background="@color/SteelBlue"
-                      android:textSize="15sp"/>
-
-            <RadioGroup android:id="@+id/helmet_number_group"
-                        android:orientation="horizontal"
-                        android:layout_width="fill_parent"
-                        android:layout_height="wrap_content">
-
-                <RadioButton android:id="@+id/helmet_one_button"
-                             android:text="@string/one"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:checked="true"
-                             android:onClick="disable_belted_options"/>
-
-                <RadioButton android:id="@+id/helmet_two_button"
-                             android:text="@string/two"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:onClick="enable_belted_buttons"/>
-
-            </RadioGroup>
-            <RadioGroup android:id="@+id/helmet_belted_group"
-                        android:orientation="horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                <RadioButton android:id="@+id/helmet_not_button"
-                             android:text="@string/not"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:checked="true"/>
-
-                <RadioButton android:id="@+id/helmet_driver_button"
-                             android:text="@string/driver"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"/>
-
-                <RadioButton android:id="@+id/helmet_passenger_button"
-                             android:text="@string/passenger"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:enabled="false"/>
-
-                <RadioButton android:id="@+id/helmet_both_button"
-                             android:text="@string/both"
-                             android:layout_width="0dp"
-                             android:layout_height="match_parent"
-                             android:layout_weight="1"
-                             android:textColor="@color/white"
-                             android:background="@drawable/custom_radio_button"
-                             android:button="@null"
-                             android:gravity="center"
-                             android:padding="12dp"
-                             android:enabled="false"/>
-            </RadioGroup>
-
-
-
-        </LinearLayout>
-
-        <Button android:text="@string/next"
-                android:onClick="add_helmet_record"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
+            android:layout_alignParentBottom="true"
+            android:backgroundTint="#708090"
+            android:onClick="add_truck_record"
+            android:text="@string/next"
+            android:textColor="#FFFFFF" />
 
     </RelativeLayout>
 
     <TextView
-            android:text="@string/backseat_survey"
-            android:textSize="20sp"
-            android:textColor="@color/white"
-            android:background="@color/Blue"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"/>
-    
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/Blue"
+        android:text="@string/helmet_survey"
+        android:textColor="@color/white"
+        android:textSize="20sp" />
+
     <RelativeLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight=".35">
+
+        <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:layout_weight=".33">
+            android:layout_alignParentTop="true"
+            android:orientation="vertical">
 
-        <LinearLayout android:layout_alignParentTop="true"
-                      android:orientation="vertical"
-                      android:layout_width="fill_parent"
-                      android:layout_height="wrap_content">
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="60dp"
+                android:orientation="horizontal"
+                android:padding="8dp">
 
-            <LinearLayout android:orientation="horizontal"
-                          android:layout_width="fill_parent"
-                          android:layout_height="wrap_content">
+                <TextView
+                    android:id="@+id/helmet_filename_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
 
-                <TextView android:id="@+id/backseat_filename_view"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"/>
-
-                <TextView android:id="@+id/backseat_entry_view"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"/>
+                <TextView
+                    android:id="@+id/helmet_entry_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
 
             </LinearLayout>
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/SteelBlue"
+                android:text="@string/vehicle"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <RadioGroup
+                android:id="@+id/helmet_vehicle_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/helmet_bike_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/bike"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/helmet_motorcycle_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/motorcycle"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/helmet_moped_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/moped"
+                    android:textColor="@color/white" />
+            </RadioGroup>
+
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/SteelBlue"
+                android:text="@string/occupants"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <RadioGroup
+                android:id="@+id/helmet_number_group"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/helmet_one_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:onClick="disable_belted_options"
+                    android:padding="12dp"
+                    android:text="@string/one"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/helmet_two_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:onClick="enable_belted_buttons"
+                    android:padding="12dp"
+                    android:text="@string/two"
+                    android:textColor="@color/white" />
+
+            </RadioGroup>
+
+            <RadioGroup
+                android:id="@+id/helmet_belted_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/helmet_not_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/not"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/helmet_driver_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/driver"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/helmet_passenger_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/passenger"
+                    android:textColor="@color/white" />
+
+                <RadioButton
+                    android:id="@+id/helmet_both_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/both"
+                    android:textColor="@color/white" />
+            </RadioGroup>
 
 
         </LinearLayout>
 
-        <Button android:text="@string/next"
-                android:onClick="add_backseat_record"
+        <Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:backgroundTint="#708090"
+            android:onClick="add_helmet_record"
+            android:text="@string/next"
+            android:textColor="#FFFFFF" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/Blue"
+        android:text="@string/backseat_survey"
+        android:textColor="@color/white"
+        android:textSize="20sp" />
+
+    <RelativeLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight=".33">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="60dp"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/backseat_filename_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/backseat_entry_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <TextView
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
+                android:background="@color/SteelBlue"
+                android:text="@string/vehicle"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <RadioGroup
+                android:id="@+id/backseat_car_group"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/backseat_car_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/car"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_truck_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/truck"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_suv_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/suv"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_van_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:text="@string/van"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/SteelBlue"
+                android:text="Code"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <RadioGroup
+                android:id="@+id/backseat_code_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/backseat_ab_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="AB"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_bb_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="BB"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_cb_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="CB"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_db_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="DB"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_eb_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="EB"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_fb_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="FB"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+            </RadioGroup>
+
+            <RadioGroup
+                android:id="@+id/backseat_code_group2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/backseat_au_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="AU"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_bu_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="BU"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_cu_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="CU"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_du_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="DU"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_eu_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="EU"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_fu_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="FU"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+            </RadioGroup>
+
+            <RadioGroup
+                android:id="@+id/backseat_code_group3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/backseat_aq_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="A?"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_bq_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="B?"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_cq_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="C?"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_dq_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="D?"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_eq_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="E?"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/backseat_fq_button"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_radio_button"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:text="F?"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+        <Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="30dp"
+            android:backgroundTint="#708090"
+            android:onClick="add_backseat_record"
+            android:text="@string/next"
+            android:textColor="#FFFFFF" />
 
     </RelativeLayout>
 
