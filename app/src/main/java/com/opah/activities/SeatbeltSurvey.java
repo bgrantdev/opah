@@ -196,6 +196,8 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
     public String [] createEntry(){
         RadioButton carButton = (RadioButton)findViewById(carGroup.getCheckedRadioButtonId());
+        RadioButton numberButton = (RadioButton)findViewById(numberGroup.getCheckedRadioButtonId());
+        RadioButton beltedButton = (RadioButton)findViewById(beltedGroup.getCheckedRadioButtonId());
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
 
         // Ensure calendar is initialized
@@ -212,7 +214,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
                 Utilities.CSV.islandToInt(island, this),
                 Utilities.CSV.vehicleToInt(carButton.getText().toString(), this),
                 Utilities.CSV.cellToInt(cellButton.isChecked(), this),
-                "code placeholder",
+                Utilities.CSV.seatbeltGetCode(numberButton.getText().toString(), beltedButton.getText().toString()),
         };
         return entry;
     }
@@ -263,12 +265,6 @@ public class SeatbeltSurvey extends AppCompatActivity {
         oneButton.setChecked(true);
         driverButton.setChecked(true);
 
-        // Create and save the record
-        String[] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
-        if (csvwriter != null) {
-            csvwriter.writeNext(entry);
-        }
 
     }
     
@@ -281,12 +277,6 @@ public class SeatbeltSurvey extends AppCompatActivity {
         oneButton.setChecked(true);
         driverButton.setChecked(true);
 
-        // Create and save the record
-        String[] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
-        if (csvwriter != null) {
-            csvwriter.writeNext(entry);
-        }
 
     }
     
@@ -299,14 +289,6 @@ public class SeatbeltSurvey extends AppCompatActivity {
         oneButton.setChecked(true);
         driverButton.setChecked(true);
 
-        // Create and save the record
-        String[] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
-        if (csvwriter != null) {
-            csvwriter.writeNext(entry);
-        }
-        entryCount++;
-        entryCountView.setText(String.format("Entries: %d", entryCount));
     }
     
     public void addSuv1dRecord(View view) {
@@ -318,13 +300,6 @@ public class SeatbeltSurvey extends AppCompatActivity {
         oneButton.setChecked(true);
         driverButton.setChecked(true);
 
-        // Create and save the record
-        String[] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(oneButton.getText().toString(), driverButton.getText().toString());
-        if (csvwriter != null) {
-            csvwriter.writeNext(entry);
-        }
-
     }
     
     public void addCar2dRecord(View view) {
@@ -335,13 +310,6 @@ public class SeatbeltSurvey extends AppCompatActivity {
         carButton.setChecked(true);
         twoButton.setChecked(true);
         bothButton.setChecked(true);
-
-        // Create and save the record
-        String[] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.seatbeltGetCode(twoButton.getText().toString(), bothButton.getText().toString());
-        if (csvwriter != null) {
-            csvwriter.writeNext(entry);
-        }
 
     }
 }

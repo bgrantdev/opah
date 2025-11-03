@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Environment;
 import android.util.Log;
+import android.widget.RadioButton;
 import androidx.core.content.ContextCompat;
 import com.opah.activities.R;
 
@@ -26,6 +27,7 @@ public class Utilities {
         alert.setMessage(message);
         alert.show();
     }
+
 
     public static boolean isExternalStorageWritable(Context context) {
         // Check if external storage is mounted
@@ -142,33 +144,45 @@ public class Utilities {
                 "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "DRIVER", "KID", "LOC", "CODE", "POS"
         };
 
+        public static final String [] truckbedCsvColumns = {
+                "CASE", "SITE", "ISLAND", "WEEK", "TIME", "WEATHER", "PASSENGER", "DRIVER", "PASSENGER_BELTED", "TRUCKBED", "CHILDREN"
+        };
+
+        public static final String [] helmetCsvColumns = {
+                "CASE", "SITE", "WEEK", "TIME", "WEATHER", "ISLAND", "VEHICLE", "DRIVER_HELMET", "PASSENGER", "PASSENGER_HELMET"
+        };
+
+        public static final String [] backseatCsvColumns = {
+                "CASE", "SITE", "ISLAND","WEEK", "TIME", "WEATHER", "VEHICLE", "A", "B", "C", "D", "E", "F"
+        };
+
 
         public static String islandToInt(String island, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.islands)));
-            return Integer.toString((list.indexOf(island) + 1)) + " i";
+            return Integer.toString((list.indexOf(island) + 1));
         }
 
         public static String weatherToInt(String weather, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.weather)));
-            return Integer.toString((list.indexOf(weather) + 1)) + " weat";
+            return Integer.toString((list.indexOf(weather) + 1));
         }
 
         public static String vehicleToInt(String vehicle, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.car_types)));
-            return Integer.toString((list.indexOf(vehicle) + 1)) + " veh";
+            return Integer.toString((list.indexOf(vehicle) + 1));
         }
 
         public static String kidToInt(String kid,Context context) {
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.childseat_options)));
-            return Integer.toString((list.indexOf(kid) + 1)) + " kid";
+            return Integer.toString((list.indexOf(kid) + 1));
         }
 
         public static String cellToInt(Boolean checked, Context context){
             if (checked){
-                return "9 cell";
+                return "9";
             }
             else {
-                return "1 cell";
+                return "1";
             }
         }
 
@@ -176,25 +190,25 @@ public class Utilities {
             String weekdayCode = "weekday_error";
             switch (weekday){
                 case 1:
-                    weekdayCode = "2w";
+                    weekdayCode = "2";
                     break;
                 case 2:
-                    weekdayCode = "1w";
+                    weekdayCode = "1";
                     break;
                 case 3:
-                    weekdayCode = "1w";
+                    weekdayCode = "1";
                     break;
                 case 4:
-                    weekdayCode = "1w";
+                    weekdayCode = "1";
                     break;
                 case 5:
-                    weekdayCode = "1w";
+                    weekdayCode = "1";
                     break;
                 case 6:
-                    weekdayCode = "1w";
+                    weekdayCode = "1";
                     break;
                 case 7:
-                    weekdayCode = "2w";
+                    weekdayCode = "2";
                     break;
             }
             return weekdayCode;
@@ -203,13 +217,13 @@ public class Utilities {
         public static String daytimeToInt(int hour){
             String timeCode = "error time";
             if (hour < 11){
-                timeCode = "1 time";
+                timeCode = "1";
             }
             else if(hour >= 11 && hour < 15){
-                timeCode = "2 time";
+                timeCode = "2";
             }
             else if (hour >= 15) {
-                timeCode = "3 time" ;
+                timeCode = "3" ;
             }
             return timeCode;
         }
@@ -217,22 +231,22 @@ public class Utilities {
         public static String seatbeltGetCode(String occupants, String belted){
             String code = "error_code";
             if (occupants.equalsIgnoreCase("one") && belted.equalsIgnoreCase("driver")){
-                return "1 code";
+                return "1";
             }
             else if (occupants.equalsIgnoreCase("one") && belted.equalsIgnoreCase("not")){
-                return "2 code";
+                return "2";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("both")){
-                return "3 code";
+                return "3";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("not")){
-                return "4 code";
+                return "4";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("driver")){
-                return "5 code";
+                return "5";
             }
             else if (occupants.equalsIgnoreCase("two") && belted.equalsIgnoreCase("passenger")){
-                return "6 code";
+                return "6";
             }
             else{
                 return code;
@@ -282,6 +296,83 @@ public class Utilities {
                 code = "3";
             }
             return code;
+        }
+
+        public static String childseatCodeToInt(String seat) {
+            String code;
+            if (seat.equalsIgnoreCase("Unrestrained")){
+                code = "1";
+            } else if (seat.equalsIgnoreCase("Restrained")) {
+                code ="2";
+            } else if (seat.equalsIgnoreCase("On Lap")) {
+                code = "3";
+            } else if (seat.equalsIgnoreCase("Seat Belted")) {
+                code = "4";
+            }
+            else {
+                code = "5";
+            }
+            return code;
+        }
+
+        public static String backseatGetCode(RadioButton radioButton) {
+            if (radioButton == null) {
+                return "9";
+            }
+
+            String text = radioButton.getText().toString();
+            if (text.length() < 2) {
+                return "9";
+            }
+
+            char secondChar = text.charAt(1);
+            if (secondChar == 'B' || secondChar == 'b') {
+                return "1";
+            } else if (secondChar == 'U' || secondChar == 'u') {
+                return "2";
+            } else if (secondChar == '?') {
+                return "8";
+            }
+
+            return "9";
+        }
+
+        public static String helmetVehicleToInt(String vehicle) {
+            if (vehicle.equalsIgnoreCase("Bike")) {
+                return "1";
+            } else if (vehicle.equalsIgnoreCase("Motorcycle")) {
+                return "2";
+            } else {
+                return "3";
+            }
+        }
+
+        public static String getDriverHelmetCode(String helmet) {
+            if (helmet.equalsIgnoreCase("Driver") || helmet.equalsIgnoreCase("Both")) {
+                return "1";
+            } else {
+                return "0";
+            }
+        }
+
+        public static String getPassengerHelmetPresenceCode(String passengers) {
+            if (passengers.equalsIgnoreCase("One")) {
+                return "0";
+            } else if (passengers.equalsIgnoreCase("Two")) {
+                return "1";
+            } else {
+                return "0";
+            }
+        }
+
+        public static String getPassengerHelmetCode(String helmet) {
+            if (helmet.equalsIgnoreCase("Driver") || helmet.equalsIgnoreCase("Not")) {
+                return "0";
+            } else if (helmet.equalsIgnoreCase("Passenger") || helmet.equalsIgnoreCase("Both")) {
+                return "1";
+            } else {
+                return "0";
+            }
         }
     }
 

@@ -271,12 +271,37 @@
 
         <ToggleButton android:id="@+id/cell_button"
                       android:layout_width="fill_parent"
-                      android:layout_height="wrap_content"
+                      android:layout_height="120dp"
+                      android:textColor="@android:color/black"
+                      android:textSize="36sp"
                       android:textOn="@string/yes"
-                      android:textOff="@string/no"
-                      android:backgroundTint="#708090"
-                      android:textColor="#FFFFFF"/>
+                      android:textOff="@string/no"/>
 
+        <LinearLayout android:orientation="horizontal"
+                      android:layout_width="fill_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginBottom="4dp">
+
+            <Button android:id="@+id/unsure_button"
+                    android:text="@string/unsure"
+                    android:layout_width="0dp"
+                    android:layout_height="105dp"
+                    android:layout_weight="1"
+                    android:layout_marginRight="2dp"
+                    android:backgroundTint="#708090"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"/>
+
+            <Button android:id="@+id/common_button"
+                    android:text="@string/common"
+                    android:layout_width="0dp"
+                    android:layout_height="105dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="2dp"
+                    android:backgroundTint="#708090"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"/>
+        </LinearLayout>
 
     </LinearLayout>
 
@@ -284,29 +309,13 @@
                   android:orientation="horizontal"
                   android:layout_width="fill_parent"
                   android:layout_height="wrap_content">
-        <Button android:id="@+id/unsure_button"
-                android:text="@string/unsure"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
-
-        <Button android:id="@+id/common_button"
-                android:text="@string/common"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
-
         <Button android:id="@+id/next_button"
                 android:text="@string/next"
                 android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_height="105dp"
                 android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"/>
     </LinearLayout>
 
 

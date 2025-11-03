@@ -150,18 +150,22 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
     }
 
     public void add_common_record(View view){
-        String [] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.commonCaseCode;
-        csvwriter.writeNext(entry);
-        entryCount++;
-        entryCountView.setText(String.format("Entries: %d", entryCount));
+        RadioButton carButton = (RadioButton)findViewById(R.id.car_button);
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton driverButton = (RadioButton)findViewById(R.id.driver_button);
+
+        carButton.setChecked(true);
+        oneButton.setChecked(true);
+        driverButton.setChecked(true);
 
     }
 
     public void add_unsure_record(View view){
         String [] entry = createEntry();
         entry[entry.length-1] = Utilities.CSV.unsureCode;
-        csvwriter.writeNext(entry);
+        if (csvwriter != null) {
+            csvwriter.writeNext(entry);
+        }
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
@@ -169,6 +173,8 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
 
     public String [] createEntry(){
         RadioButton carButton = (RadioButton)findViewById(carGroup.getCheckedRadioButtonId());
+        RadioButton numberButton = (RadioButton)findViewById(numberGroup.getCheckedRadioButtonId());
+        RadioButton beltedButton = (RadioButton)findViewById(beltedGroup.getCheckedRadioButtonId());
         RadioButton driverGenderButton = (RadioButton)findViewById(driverGenderGroup.getCheckedRadioButtonId());
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
         String passGender;
@@ -188,7 +194,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
                 Utilities.CSV.cellToInt(cellButton.isChecked(), this),
                 Utilities.CSV.genderToInt(driverGenderButton.getText().toString()),
                 passGender,
-                "code placeholder"
+                Utilities.CSV.seatbeltGetCode(numberButton.getText().toString(), beltedButton.getText().toString()),
 
         };
         return entry;

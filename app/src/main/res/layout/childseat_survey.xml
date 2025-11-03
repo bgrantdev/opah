@@ -124,21 +124,6 @@
         </RadioGroup>
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
-                  android:text="@string/code"
-                  android:textSize="20sp"
-                  android:textColor="@color/white"
-                  android:background="@color/SteelBlue"/>
-
-        <Spinner android:id="@+id/code_spinner"
-                android:layout_width="fill_parent"
-                 android:layout_height="48dp"
-                 android:entries="@array/childseat_options"
-                 android:background="@color/white"
-                 android:popupBackground="@color/white">
-
-        </Spinner>
-
-        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
                   android:text="@string/child"
                   android:textSize="20sp"
                   android:textColor="@color/white"
@@ -186,7 +171,7 @@
         </RadioGroup>
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
-                  android:text="@string/position"
+                  android:text="@string/location"
                   android:textSize="20sp"
                   android:textColor="@color/white"
                   android:background="@color/SteelBlue"/>
@@ -221,7 +206,7 @@
         </RadioGroup>
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
-                  android:text="@string/location"
+                  android:text="@string/position"
                   android:textSize="20sp"
                   android:textColor="@color/white"
                   android:background="@color/SteelBlue"/>
@@ -266,28 +251,85 @@
 
         </RadioGroup>
 
+        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
+                  android:text="Child Seat"
+                  android:textSize="20sp"
+                  android:textColor="@color/white"
+                  android:background="@color/SteelBlue"/>
 
-    </LinearLayout>
+        <RadioGroup android:id="@+id/childseat_group"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp" android:layout_weight="0.1">
 
-    <LinearLayout android:layout_alignParentBottom="true"
-                  android:orientation="horizontal"
-                  android:layout_width="fill_parent"
-                  android:layout_height="wrap_content">
-        <Button android:text="@string/unsure"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
+            <RadioButton android:id="@+id/unrestrained_button"
+                         android:text="Unrestrained"
+                         android:layout_width="0dp"
+                         android:layout_height="match_parent"
+                         android:layout_weight="1"
+                         android:textColor="@color/white"
+                         android:background="@drawable/custom_radio_button"
+                         android:button="@null"
+                         android:gravity="center"
+                         android:padding="12dp"/>
 
+            <RadioButton android:id="@+id/restrained_button"
+                         android:text="Restrained"
+                         android:layout_width="0dp"
+                         android:layout_height="match_parent"
+                         android:layout_weight="1"
+                         android:textColor="@color/white"
+                         android:background="@drawable/custom_radio_button"
+                         android:button="@null"
+                         android:gravity="center"
+                         android:padding="12dp"/>
 
-        <Button android:text="@string/next"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+            <RadioButton android:id="@+id/on_lap_button"
+                         android:text="On Lap"
+                         android:layout_width="0dp"
+                         android:layout_height="match_parent"
+                         android:layout_weight="1"
+                         android:textColor="@color/white"
+                         android:background="@drawable/custom_radio_button"
+                         android:button="@null"
+                         android:gravity="center"
+                         android:padding="12dp"/>
+
+            <RadioButton android:id="@+id/seat_belted_button"
+                         android:text="Seat Belted"
+                         android:layout_width="0dp"
+                         android:layout_height="match_parent"
+                         android:layout_weight="1"
+                         android:textColor="@color/white"
+                         android:background="@drawable/custom_radio_button"
+                         android:button="@null"
+                         android:gravity="center"
+                         android:padding="12dp"/>
+
+            <RadioButton android:id="@+id/improper_button"
+                         android:text="Improper"
+                         android:layout_width="0dp"
+                         android:layout_height="match_parent"
+                         android:layout_weight="1"
+                         android:textColor="@color/white"
+                         android:background="@drawable/custom_radio_button"
+                         android:button="@null"
+                         android:gravity="center"
+                         android:padding="12dp"/>
+
+        </RadioGroup>
+
+        <Button android:id="@+id/next_button"
+                android:text="@string/next"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:layout_marginTop="8dp"
                 android:onClick="add_record"
                 android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"/>
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
+
+
     </LinearLayout>
 
 

@@ -22,9 +22,8 @@ public class ChildseatSurvey extends AppCompatActivity {
     private Utilities.CSVWriter csvwriter;
     private Calendar cal;
     private int entryCount;
-    private RadioGroup numberGroup, beltedGroup, childGroup, locationGroup, positionGroup;
+    private RadioGroup numberGroup, beltedGroup, childGroup, locationGroup, positionGroup, childseatGroup;
     private RadioButton passengerButton, bothButton;
-    private Spinner codeSpinner;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -89,9 +88,11 @@ public class ChildseatSurvey extends AppCompatActivity {
         locationGroup = (RadioGroup) findViewById(R.id.location_group);
         locationGroup.check(R.id.forward_button);
 
+        childseatGroup = (RadioGroup) findViewById(R.id.childseat_group);
+        childseatGroup.check(R.id.unrestrained_button);
+
         passengerButton = (RadioButton) findViewById(R.id.passenger_button);
         bothButton = (RadioButton) findViewById(R.id.both_button);
-        codeSpinner = (Spinner) findViewById(R.id.code_spinner);
 
 
     }
@@ -116,6 +117,7 @@ public class ChildseatSurvey extends AppCompatActivity {
         RadioButton childButton = (RadioButton) findViewById(childGroup.getCheckedRadioButtonId());
         RadioButton locationButton = (RadioButton) findViewById(locationGroup.getCheckedRadioButtonId());
         RadioButton positionButton = (RadioButton) findViewById(positionGroup.getCheckedRadioButtonId());
+        RadioButton childseatButton = (RadioButton) findViewById(childseatGroup.getCheckedRadioButtonId());
         String driverCode;
 
         if (type.equalsIgnoreCase("Standard")) {
@@ -133,7 +135,7 @@ public class ChildseatSurvey extends AppCompatActivity {
                 driverCode,
                 Utilities.CSV.childToInt(childButton.getText().toString()),
                 Utilities.CSV.locationToInt(locationButton.getText().toString()),
-                Utilities.CSV.kidToInt(codeSpinner.getSelectedItem().toString(), this),
+                Utilities.CSV.childseatCodeToInt(childseatButton.getText().toString()),
                 Utilities.CSV.positionToInt(positionButton.getText().toString())
         };
         return entry;

@@ -75,8 +75,8 @@ public class SiteRepository {
             // Add sample sites if database is empty
             siteDao.insertSite(new Site(101, "Honolulu Harbor", "Oahu", "day"));
             siteDao.insertSite(new Site(102, "Keehi Lagoon", "Oahu", "day"));
-            siteDao.insertSite(new Site(201, "Hilo Bay", "Big Island", "night"));
-            siteDao.insertSite(new Site(202, "Kona Coast", "Big Island", "day"));
+            siteDao.insertSite(new Site(201, "Hilo Bay", "Hawaii", "night"));
+            siteDao.insertSite(new Site(202, "Kona Coast", "Hawaii", "day"));
             siteDao.insertSite(new Site(301, "Lahaina", "Maui", "day"));
             siteDao.insertSite(new Site(302, "Kahului Harbor", "Maui", "night"));
         });
