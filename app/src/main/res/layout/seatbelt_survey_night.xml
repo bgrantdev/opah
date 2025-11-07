@@ -71,16 +71,17 @@
                          android:gravity="center"
                          android:padding="12dp"/>
 
-            <RadioButton android:id="@+id/suv_button"
-                         android:text="@string/suv"
-                         android:layout_width="0dp"
-                         android:layout_height="match_parent"
-                         android:layout_weight="1"
-                         android:textColor="@color/white"
-                         android:background="@drawable/custom_radio_button"
-                         android:button="@null"
-                         android:gravity="center"
-                         android:padding="12dp"/>
+            <RadioButton
+                android:id="@+id/suv_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/custom_radio_button"
+                android:button="@null"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="@string/suv"
+                android:textColor="@color/white" />
 
             <RadioButton android:id="@+id/van_button"
                          android:text="@string/van"

@@ -218,86 +218,123 @@
                   android:orientation="vertical"
                   android:layout_width="fill_parent"
                   android:layout_height="wrap_content">
-        
-        <!-- 3x2 Grid for buttons -->
+
+        <!-- Unsure button - full width, above other buttons -->
+        <Button android:id="@+id/unsure_button"
+                android:text="@string/unsure"
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:layout_marginBottom="4dp"
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"/>
+
+        <!-- 4x2 Grid: 1D buttons on left, 2B buttons on right, matching vehicle types -->
         <LinearLayout android:orientation="vertical"
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content">
-            
-            <!-- First row: UNSURE, CAR1D -->
+
+            <!-- First row: CAR1D, CAR2B -->
             <LinearLayout android:orientation="horizontal"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:layout_marginBottom="4dp">
-                
-                <Button android:id="@+id/unsure_button"
-                        android:text="@string/unsure"
-                        android:layout_width="0dp"
-                        android:layout_height="105dp"
-                        android:layout_weight="1"
-                        android:layout_marginRight="2dp"
-                        android:backgroundTint="#708090"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"/>
-                
+
                 <Button android:id="@+id/car1d_button"
                         android:text="@string/car1d"
                         android:layout_width="0dp"
-                        android:layout_height="105dp"
-                        android:layout_weight="1"
-                        android:layout_marginLeft="2dp"
-                        android:backgroundTint="#708090"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"/>
-            </LinearLayout>
-            
-            <!-- Second row: TRUCK1D, VAN1D -->
-            <LinearLayout android:orientation="horizontal"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:layout_marginBottom="4dp">
-                
-                <Button android:id="@+id/truck1d_button"
-                        android:text="@string/truck1d"
-                        android:layout_width="0dp"
-                        android:layout_height="105dp"
+                        android:layout_height="80dp"
                         android:layout_weight="1"
                         android:layout_marginRight="2dp"
                         android:backgroundTint="#708090"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"/>
-                
-                <Button android:id="@+id/van1d_button"
-                        android:text="@string/van1d"
+
+                <Button android:id="@+id/car2d_button"
+                        android:text="@string/car2d"
                         android:layout_width="0dp"
-                        android:layout_height="105dp"
+                        android:layout_height="80dp"
                         android:layout_weight="1"
                         android:layout_marginLeft="2dp"
                         android:backgroundTint="#708090"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"/>
             </LinearLayout>
-            
-            <!-- Third row: SUV1D, CAR2D -->
+
+            <!-- Second row: TRUCK1D, TRUCK2B -->
+            <LinearLayout android:orientation="horizontal"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginBottom="4dp">
+
+                <Button android:id="@+id/truck1d_button"
+                        android:text="@string/truck1d"
+                        android:layout_width="0dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginRight="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+
+                <Button android:id="@+id/truck2d_button"
+                        android:text="@string/truck2d"
+                        android:layout_width="0dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+            </LinearLayout>
+
+            <!-- Third row: VAN1D, VAN2B -->
+            <LinearLayout android:orientation="horizontal"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginBottom="4dp">
+
+                <Button android:id="@+id/van1d_button"
+                        android:text="@string/van1d"
+                        android:layout_width="0dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginRight="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+
+                <Button android:id="@+id/van2d_button"
+                        android:text="@string/van2d"
+                        android:layout_width="0dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="2dp"
+                        android:backgroundTint="#708090"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+            </LinearLayout>
+
+            <!-- Fourth row: SUV1D, SUV2B -->
             <LinearLayout android:orientation="horizontal"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:layout_marginBottom="8dp">
-                
+
                 <Button android:id="@+id/suv1d_button"
                         android:text="@string/suv1d"
                         android:layout_width="0dp"
-                        android:layout_height="105dp"
+                        android:layout_height="80dp"
                         android:layout_weight="1"
                         android:layout_marginRight="2dp"
                         android:backgroundTint="#708090"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"/>
-                
-                <Button android:id="@+id/car2d_button"
-                        android:text="@string/car2d"
+
+                <Button android:id="@+id/suv2d_button"
+                        android:text="@string/suv2d"
                         android:layout_width="0dp"
-                        android:layout_height="105dp"
+                        android:layout_height="80dp"
                         android:layout_weight="1"
                         android:layout_marginLeft="2dp"
                         android:backgroundTint="#708090"
@@ -305,7 +342,7 @@
                         android:textSize="14sp"/>
             </LinearLayout>
         </LinearLayout>
-        
+
         <!-- Next button below grid, full width -->
         <Button android:id="@+id/next_button"
                 android:text="@string/next"

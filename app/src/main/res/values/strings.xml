@@ -33,6 +33,7 @@
     </string-array>
 
     <string-array name="weather">
+        <item></item>
         <item>Sunny</item>
         <item>Partly Cloudy</item>
         <item>Cloudy/Rainy</item>
@@ -76,7 +77,10 @@
     <string name="truck1d">TRUCK1D</string>
     <string name="van1d">VAN1D</string>
     <string name="suv1d">SUV1D</string>
-    <string name="car2d">CAR2D</string>
+    <string name="car2d">CAR2B</string>
+    <string name="truck2d">TRUCK2B</string>
+    <string name="van2d">VAN2B</string>
+    <string name="suv2d">SUV2B</string>
 
 
     <!--Activity Labels-->

@@ -1,6 +1,8 @@
 package com.opah.activities;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -293,5 +295,52 @@ public class OtherSurvey extends AppCompatActivity {
 
     public void enable_belted_buttons(View view) {
         // TODO: Implement enable belted buttons functionality
+    }
+
+    public void clear_truck_form(View view) {
+        // Clear all truck radio group selections
+        truck_number_group.clearCheck();
+        truck_belted_group.clearCheck();
+
+        // Reset spinners to first position (0)
+        Spinner truckbedPeopleSpinner = (Spinner)findViewById(R.id.truckbed_people_spinner);
+        Spinner numberChildrenSpinner = (Spinner)findViewById(R.id.number_children_spinner);
+        truckbedPeopleSpinner.setSelection(0);
+        numberChildrenSpinner.setSelection(0);
+    }
+
+    public void clear_helmet_form(View view) {
+        // Clear all helmet radio group selections
+        helmet_vehicle_group.clearCheck();
+        helmet_number_group.clearCheck();
+        helmet_belted_group.clearCheck();
+    }
+
+    public void clear_backseat_form(View view) {
+        // Clear backseat car group selection
+        backseat_car_group.clearCheck();
+
+        // Clear all backseat code selections
+        backseat_a_group.clearCheck();
+        backseat_b_group.clearCheck();
+        backseat_c_group.clearCheck();
+        backseat_d_group.clearCheck();
+        backseat_e_group.clearCheck();
+        backseat_f_group.clearCheck();
+    }
+
+    @Override
+    public void onBackPressed() {
+        new AlertDialog.Builder(this)
+            .setTitle("Exit Survey")
+            .setMessage("Are you sure you want to exit this survey? Any unsaved data will be lost.")
+            .setPositiveButton("Exit", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    OtherSurvey.super.onBackPressed();
+                }
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
     }
 }

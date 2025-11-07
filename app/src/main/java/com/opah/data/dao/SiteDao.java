@@ -25,6 +25,9 @@ public interface SiteDao {
     @Query("SELECT * FROM site WHERE code = :code")
     LiveData<Site> getSiteByCode(int code);
 
+    @Query("SELECT COUNT(*) FROM site")
+    int getSiteCount();
+
     @Insert
     long insertSite(Site site);
 

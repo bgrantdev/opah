@@ -1,6 +1,7 @@
 package com.opah.data.repository;
 
 import android.app.Application;
+import android.content.pm.ApplicationInfo;
 
 import androidx.lifecycle.LiveData;
 
@@ -13,8 +14,10 @@ import java.util.List;
 public class SiteRepository {
     private SiteDao siteDao;
     private LiveData<List<Site>> allSites;
+    private Application application;
 
     public SiteRepository(Application application) {
+        this.application = application;
         OpahRoomDatabase db = OpahRoomDatabase.getDatabase(application);
         siteDao = db.siteDao();
         allSites = siteDao.getAllSites();
@@ -71,14 +74,24 @@ public class SiteRepository {
     }
 
     public void initializeWithSampleData() {
+        // Only initialize sample data in debug builds (not in release)
+        // Check if the app is debuggable
+        boolean isDebuggable = (0 != (application.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE));
+        if (!isDebuggable) {
+            return;
+        }
+
         OpahRoomDatabase.databaseWriteExecutor.execute(() -> {
-            // Add sample sites if database is empty
-            siteDao.insertSite(new Site(101, "Honolulu Harbor", "Oahu", "day"));
-            siteDao.insertSite(new Site(102, "Keehi Lagoon", "Oahu", "day"));
-            siteDao.insertSite(new Site(201, "Hilo Bay", "Hawaii", "night"));
-            siteDao.insertSite(new Site(202, "Kona Coast", "Hawaii", "day"));
-            siteDao.insertSite(new Site(301, "Lahaina", "Maui", "day"));
-            siteDao.insertSite(new Site(302, "Kahului Harbor", "Maui", "night"));
+            // Only add sample sites if database is empty
+            int siteCount = siteDao.getSiteCount();
+            if (siteCount == 0) {
+                siteDao.insertSite(new Site(101, "Honolulu Harbor", "Oahu", "day"));
+                siteDao.insertSite(new Site(102, "Keehi Lagoon", "Oahu", "day"));
+                siteDao.insertSite(new Site(201, "Hilo Bay", "Hawaii", "night"));
+                siteDao.insertSite(new Site(202, "Kona Coast", "Hawaii", "day"));
+                siteDao.insertSite(new Site(301, "Lahaina", "Maui", "day"));
+                siteDao.insertSite(new Site(302, "Kahului Harbor", "Maui", "night"));
+            }
         });
     }
 }

@@ -1,6 +1,8 @@
 package com.opah.activities;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -216,5 +218,20 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
             ((RadioButton)passengerGenderGroup.getChildAt(i)).setEnabled(true);
         }
         malePassengerButton.setChecked(true);
+    }
+
+    @Override
+    public void onBackPressed() {
+        new AlertDialog.Builder(this)
+            .setTitle("Exit Survey")
+            .setMessage("Are you sure you want to exit this survey? Any unsaved data will be lost.")
+            .setPositiveButton("Exit", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    SeatbeltSurveyNight.super.onBackPressed();
+                }
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
     }
 }

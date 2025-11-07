@@ -219,14 +219,33 @@
 
         </LinearLayout>
 
-        <Button
+        <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:backgroundTint="#708090"
-            android:onClick="add_truck_record"
-            android:text="@string/next"
-            android:textColor="#FFFFFF" />
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/truck_next_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.7"
+                android:backgroundTint="#708090"
+                android:onClick="add_truck_record"
+                android:text="@string/next"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/truck_clear_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.3"
+                android:backgroundTint="#A9A9A9"
+                android:onClick="clear_truck_form"
+                android:text="Clear"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
 
     </RelativeLayout>
 
@@ -434,14 +453,33 @@
 
         </LinearLayout>
 
-        <Button
+        <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:backgroundTint="#708090"
-            android:onClick="add_helmet_record"
-            android:text="@string/next"
-            android:textColor="#FFFFFF" />
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/helmet_next_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.7"
+                android:backgroundTint="#708090"
+                android:onClick="add_helmet_record"
+                android:text="@string/next"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/helmet_clear_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.3"
+                android:backgroundTint="#A9A9A9"
+                android:onClick="clear_helmet_form"
+                android:text="Clear"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
 
     </RelativeLayout>
 
@@ -847,15 +885,34 @@
 
         </LinearLayout>
 
-        <Button
+        <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="30dp"
-            android:backgroundTint="#708090"
-            android:onClick="add_backseat_record"
-            android:text="@string/next"
-            android:textColor="#FFFFFF" />
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/backseat_next_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.7"
+                android:backgroundTint="#708090"
+                android:onClick="add_backseat_record"
+                android:text="@string/next"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/backseat_clear_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.3"
+                android:backgroundTint="#A9A9A9"
+                android:onClick="clear_backseat_form"
+                android:text="Clear"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
 
     </RelativeLayout>
 

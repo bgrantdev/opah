@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /**
  * Created by brandon on 4/8/14.
@@ -62,7 +63,25 @@ public class SelectSurvey extends AppCompatActivity {
         }
     }
 
+    private boolean isWeatherSelected() {
+        String time = bundle.getString("time");
+        // Skip validation for night surveys since weather is disabled
+        if (time != null && time.equalsIgnoreCase("night")) {
+            return true;
+        }
+
+        String weather = weatherSpinner.getSelectedItem().toString();
+        if (weather == null || weather.trim().isEmpty()) {
+            Toast.makeText(this, "Please select weather conditions before proceeding", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        return true;
+    }
+
     public void launch_seatbelt_survey(View view) {
+        if (!isWeatherSelected()) {
+            return;
+        }
         String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, SeatbeltSurvey.class);
@@ -71,14 +90,16 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_seatbelt_night_survey(View view) {
-        String weather = weatherSpinner.getSelectedItem().toString();
-        bundle.putString("weather", weather);
+        // Night surveys don't require weather selection
         Intent intent = new Intent(this, SeatbeltSurveyNight.class);
         intent.putExtras(bundle);
         startActivity(intent);
     }
 
     public void launch_misc_survey(View view) {
+        if (!isWeatherSelected()) {
+            return;
+        }
         String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, OtherSurvey.class);
@@ -87,6 +108,9 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_childseat_survey(View view) {
+        if (!isWeatherSelected()) {
+            return;
+        }
         String weather = weatherSpinner.getSelectedItem().toString();
         bundle.putString("weather", weather);
         Intent intent = new Intent(this, ChildseatSurvey.class);

@@ -1,6 +1,8 @@
 package com.opah.activities;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
@@ -141,17 +143,31 @@ public class ChildseatSurvey extends AppCompatActivity {
         return entry;
     }
 
-    public void disableBeltedOptions(View view) {
+    public void disable_belted_options(View view) {
         passengerButton.setEnabled(false);
         bothButton.setEnabled(false);
 
     }
 
-    public void enableBeltedButtons(View view) {
+    public void enable_belted_buttons(View view) {
         passengerButton.setEnabled(true);
         bothButton.setEnabled(true);
 
     }
 
+    @Override
+    public void onBackPressed() {
+        new AlertDialog.Builder(this)
+            .setTitle("Exit Survey")
+            .setMessage("Are you sure you want to exit this survey? Any unsaved data will be lost.")
+            .setPositiveButton("Exit", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    ChildseatSurvey.super.onBackPressed();
+                }
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
 
 }
