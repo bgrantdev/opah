@@ -1,5 +1,6 @@
 package com.opah.activities;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,6 +9,7 @@ import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Calendar;
 
 /**
  * Created by brandon on 4/8/14.
@@ -54,12 +56,7 @@ public class SelectSurvey extends AppCompatActivity {
         String time = bundle.getString("time");
         if (time.equalsIgnoreCase("night")){
             weatherSpinner.setEnabled(false);
-            seatbeltButton.setVisibility(View.GONE);
             childseatButton.setEnabled(false);
-
-        }
-        if(time.equalsIgnoreCase("day")){
-            nightButton.setVisibility(View.GONE);
         }
     }
 
@@ -78,7 +75,44 @@ public class SelectSurvey extends AppCompatActivity {
         return true;
     }
 
+    private boolean isWithinAllowedTime() {
+        Calendar calendar = Calendar.getInstance();
+        int currentHour = calendar.get(Calendar.HOUR_OF_DAY);
+        int currentMinute = calendar.get(Calendar.MINUTE);
+
+        // Check if time is between 7:00 AM (7:00) and 5:29 PM (17:29)
+        if (currentHour < 7 || currentHour > 17 || (currentHour == 17 && currentMinute >= 30)) {
+            new AlertDialog.Builder(this)
+                .setTitle("Survey Not Available")
+                .setMessage("This survey can only be launched between 7:00 AM and 5:29 PM.")
+                .setPositiveButton("OK", null)
+                .show();
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isWithinNightSurveyTime() {
+        Calendar calendar = Calendar.getInstance();
+        int currentHour = calendar.get(Calendar.HOUR_OF_DAY);
+        int currentMinute = calendar.get(Calendar.MINUTE);
+
+        // Check if time is between 6:00 PM (18:00) and 11:19 PM (23:19)
+        if (currentHour < 18 || currentHour > 23 || (currentHour == 23 && currentMinute >= 20)) {
+            new AlertDialog.Builder(this)
+                .setTitle("Survey Not Available")
+                .setMessage("This survey can only be launched between 6:00 PM and 11:19 PM.")
+                .setPositiveButton("OK", null)
+                .show();
+            return false;
+        }
+        return true;
+    }
+
     public void launch_seatbelt_survey(View view) {
+        if (!isWithinAllowedTime()) {
+            return;
+        }
         if (!isWeatherSelected()) {
             return;
         }
@@ -90,6 +124,9 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_seatbelt_night_survey(View view) {
+        if (!isWithinNightSurveyTime()) {
+            return;
+        }
         // Night surveys don't require weather selection
         Intent intent = new Intent(this, SeatbeltSurveyNight.class);
         intent.putExtras(bundle);
@@ -97,6 +134,9 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_misc_survey(View view) {
+        if (!isWithinAllowedTime()) {
+            return;
+        }
         if (!isWeatherSelected()) {
             return;
         }
@@ -108,6 +148,9 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_childseat_survey(View view) {
+        if (!isWithinAllowedTime()) {
+            return;
+        }
         if (!isWeatherSelected()) {
             return;
         }

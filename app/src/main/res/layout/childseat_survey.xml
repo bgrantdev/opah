@@ -55,8 +55,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:onClick="disable_belted_options"/>
+                         android:padding="12dp"/>
 
             <RadioButton android:id="@+id/two_button"
                          android:text="@string/two"
@@ -67,8 +66,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:onClick="enable_belted_buttons"/>
+                         android:padding="12dp"/>
 
         </RadioGroup>
         <RadioGroup android:id="@+id/belted_group"
@@ -107,8 +105,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:enabled="false"/>
+                         android:padding="12dp"/>
 
             <RadioButton android:id="@+id/both_button"
                          android:text="@string/both"
@@ -119,8 +116,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:enabled="false"/>
+                         android:padding="12dp"/>
         </RadioGroup>
 
         <TextView android:layout_width="fill_parent" android:layout_height="wrap_content"
@@ -324,7 +320,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="70dp"
                 android:layout_marginTop="8dp"
-                android:onClick="add_record"
+                android:onClick="addRecord"
                 android:backgroundTint="#708090"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"/>

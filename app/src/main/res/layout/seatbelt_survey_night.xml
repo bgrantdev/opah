@@ -57,8 +57,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:checked="true"/>
+                         android:padding="12dp"/>
 
             <RadioButton android:id="@+id/truck_button"
                          android:text="@string/truck"
@@ -117,7 +116,6 @@
                          android:button="@null"
                          android:gravity="center"
                          android:padding="12dp"
-                         android:checked="true"
                          android:onClick="disable_belted_options"/>
 
             <RadioButton android:id="@+id/two_button"
@@ -147,8 +145,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:checked="true"/>
+                         android:padding="12dp"/>
 
             <RadioButton android:id="@+id/driver_button"
                          android:text="@string/driver"
@@ -170,8 +167,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:enabled="false"/>
+                         android:padding="12dp"/>
 
             <RadioButton android:id="@+id/both_button"
                          android:text="@string/both"
@@ -182,8 +178,7 @@
                          android:background="@drawable/custom_radio_button"
                          android:button="@null"
                          android:gravity="center"
-                         android:padding="12dp"
-                         android:enabled="false"/>
+                         android:padding="12dp"/>
         </RadioGroup>
 
 
@@ -278,31 +273,14 @@
                       android:textOn="@string/yes"
                       android:textOff="@string/no"/>
 
-        <LinearLayout android:orientation="horizontal"
-                      android:layout_width="fill_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginBottom="4dp">
-
-            <Button android:id="@+id/unsure_button"
-                    android:text="@string/unsure"
-                    android:layout_width="0dp"
-                    android:layout_height="105dp"
-                    android:layout_weight="1"
-                    android:layout_marginRight="2dp"
-                    android:backgroundTint="#708090"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"/>
-
-            <Button android:id="@+id/common_button"
-                    android:text="@string/common"
-                    android:layout_width="0dp"
-                    android:layout_height="105dp"
-                    android:layout_weight="1"
-                    android:layout_marginLeft="2dp"
-                    android:backgroundTint="#708090"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"/>
-        </LinearLayout>
+        <Button android:id="@+id/unsure_button"
+                android:text="@string/unsure"
+                android:layout_width="fill_parent"
+                android:layout_height="105dp"
+                android:layout_marginBottom="4dp"
+                android:backgroundTint="#708090"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"/>
 
     </LinearLayout>
 

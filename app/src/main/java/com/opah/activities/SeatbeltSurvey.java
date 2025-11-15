@@ -189,6 +189,34 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
 
     public void addRecord(View view) {
+        // Validate that all required radio groups have selections
+        if (carGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select a vehicle type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (numberGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the number of occupants.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (beltedGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select who is belted.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         RadioButton numberButton = (RadioButton)findViewById(numberGroup.getCheckedRadioButtonId());
         RadioButton beltedButton = (RadioButton)findViewById(beltedGroup.getCheckedRadioButtonId());
         String [] entry = createEntry();
@@ -207,6 +235,11 @@ public class SeatbeltSurvey extends AppCompatActivity {
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
         Log.d("SeatbeltSurvey", "Entry count updated to: " + entryCount);
+
+        // Clear all radio button selections
+        carGroup.clearCheck();
+        numberGroup.clearCheck();
+        beltedGroup.clearCheck();
     }
 
 

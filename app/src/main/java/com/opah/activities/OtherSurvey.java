@@ -180,6 +180,31 @@ public class OtherSurvey extends AppCompatActivity {
     }
 
     public void addBackseatRecord(View view) {
+        // Validate that vehicle type is selected
+        if (backseat_car_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select a vehicle type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        // Validate that at least one position has a selection
+        if (backseat_a_group.getCheckedRadioButtonId() == -1 &&
+            backseat_b_group.getCheckedRadioButtonId() == -1 &&
+            backseat_c_group.getCheckedRadioButtonId() == -1 &&
+            backseat_d_group.getCheckedRadioButtonId() == -1 &&
+            backseat_e_group.getCheckedRadioButtonId() == -1 &&
+            backseat_f_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select at least one backseat position.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         if (cal == null) {
             cal = Calendar.getInstance();
         }
@@ -220,6 +245,34 @@ public class OtherSurvey extends AppCompatActivity {
     }
 
     public void addHelmetRecord(View view) {
+        // Validate that all required radio groups have selections
+        if (helmet_vehicle_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select a vehicle type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (helmet_number_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the number of occupants.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (helmet_belted_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select who has a helmet.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         if (cal == null) {
             cal = Calendar.getInstance();
         }
@@ -242,9 +295,33 @@ public class OtherSurvey extends AppCompatActivity {
         helmetWriter.writeNext(entry);
         helmetCount++;
         helmetEntryView.setText(String.format("Entries: %d", helmetCount));
+
+        // Clear all radio button selections
+        helmet_vehicle_group.clearCheck();
+        helmet_number_group.clearCheck();
+        helmet_belted_group.clearCheck();
     }
 
     public void addTruckRecord(View view) {
+        // Validate that all required radio groups have selections
+        if (truck_number_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the number of occupants in the cab.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (truck_belted_group.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select who has a helmet in the cab.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         if (cal == null) {
             cal = Calendar.getInstance();
         }
@@ -275,6 +352,11 @@ public class OtherSurvey extends AppCompatActivity {
         truckCount++;
         truckEntryView.setText(String.format("Entries: %d", truckCount));
 
+        // Clear all radio button selections and reset spinners
+        truck_number_group.clearCheck();
+        truck_belted_group.clearCheck();
+        truckbedPeopleSpinner.setSelection(0);
+        numberChildrenSpinner.setSelection(0);
     }
 
     public void add_truck_record(View view) {

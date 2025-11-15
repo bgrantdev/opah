@@ -76,22 +76,16 @@ public class ChildseatSurvey extends AppCompatActivity {
 
 //      Views Init
         numberGroup = (RadioGroup) findViewById(R.id.number_group);
-        numberGroup.check(R.id.one_button);
 
         beltedGroup = (RadioGroup) findViewById(R.id.belted_group);
-        beltedGroup.check(R.id.not_button);
 
         childGroup = (RadioGroup) findViewById(R.id.child_group);
-        childGroup.check(R.id.infant_button);
 
         positionGroup = (RadioGroup) findViewById(R.id.position_group);
-        positionGroup.check(R.id.front_button);
 
         locationGroup = (RadioGroup) findViewById(R.id.location_group);
-        locationGroup.check(R.id.forward_button);
 
         childseatGroup = (RadioGroup) findViewById(R.id.childseat_group);
-        childseatGroup.check(R.id.unrestrained_button);
 
         passengerButton = (RadioButton) findViewById(R.id.passenger_button);
         bothButton = (RadioButton) findViewById(R.id.both_button);
@@ -100,10 +94,73 @@ public class ChildseatSurvey extends AppCompatActivity {
     }
 
     public void addRecord(View view) {
+        // Validate that all required radio groups have selections
+        if (numberGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the number of occupants.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (beltedGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select who is belted.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (childGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the child type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (positionGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the location (front/back).")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (locationGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the position.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (childseatGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the child seat status.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         String[] entry = createEntry("Standard");
         csvwriter.writeNext(entry);
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
+
+        // Clear all radio button selections
+        numberGroup.clearCheck();
+        beltedGroup.clearCheck();
+        childGroup.clearCheck();
+        positionGroup.clearCheck();
+        locationGroup.clearCheck();
+        childseatGroup.clearCheck();
     }
 
     public void addUnsureRecord(View view) {

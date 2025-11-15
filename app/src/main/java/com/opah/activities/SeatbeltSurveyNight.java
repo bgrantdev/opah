@@ -30,7 +30,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
     private TextView filenameView, entryCountView;
     private RadioGroup carGroup, numberGroup, beltedGroup, driverGenderGroup, passengerGenderGroup;
     private RadioButton passengerButton, bothButton, malePassengerButton, maleDriverButton;
-    private Button unsureButton, commonButton, nextButton;
+    private Button unsureButton, nextButton;
     private static final String weather = "1";
 
 
@@ -114,23 +114,15 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         
         // Initialize buttons and set click listeners
         unsureButton = (Button)findViewById(R.id.unsure_button);
-        commonButton = (Button)findViewById(R.id.common_button);
         nextButton = (Button)findViewById(R.id.next_button);
-        
+
         unsureButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 add_unsure_record(v);
             }
         });
-        
-        commonButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                add_common_record(v);
-            }
-        });
-        
+
         nextButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -141,6 +133,54 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
     }
 
     public void add_record(View view){
+        // Validate that all required radio groups have selections
+        if (carGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select a vehicle type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (numberGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the number of occupants.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (beltedGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select who is belted.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        if (driverGenderGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the driver's gender.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        // Only validate passenger gender if there are 2 occupants
+        if (numberGroup.getCheckedRadioButtonId() == R.id.two_button &&
+            passengerGenderGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select the passenger's gender.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         RadioButton numberButton = (RadioButton)findViewById(numberGroup.getCheckedRadioButtonId());
         RadioButton beltedButton = (RadioButton)findViewById(beltedGroup.getCheckedRadioButtonId());
         String [] entry = createEntry();
@@ -149,18 +189,14 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
+        // Clear all radio button selections
+        carGroup.clearCheck();
+        numberGroup.clearCheck();
+        beltedGroup.clearCheck();
+        driverGenderGroup.clearCheck();
+        passengerGenderGroup.clearCheck();
     }
 
-    public void add_common_record(View view){
-        RadioButton carButton = (RadioButton)findViewById(R.id.car_button);
-        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
-        RadioButton driverButton = (RadioButton)findViewById(R.id.driver_button);
-
-        carButton.setChecked(true);
-        oneButton.setChecked(true);
-        driverButton.setChecked(true);
-
-    }
 
     public void add_unsure_record(View view){
         String [] entry = createEntry();
