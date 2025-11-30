@@ -240,13 +240,34 @@ public class SeatbeltSurvey extends AppCompatActivity {
         carGroup.clearCheck();
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
+
+        // Set cellphone button to No
+        ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
+        cellButton.setChecked(false);
     }
 
 
 
     public void addUnsureRecord(View view){
-        String [] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.unsureCode;
+        // Ensure calendar is initialized
+        if (cal == null) {
+            cal = Calendar.getInstance();
+        }
+
+        ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
+
+        String [] entry = {
+                Integer.toString(entryCount),
+                code,
+                Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
+                Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
+                Utilities.CSV.weatherToInt(weather, this),
+                Utilities.CSV.islandToInt(island, this),
+                "0",  // Default vehicle code for unsure
+                Utilities.CSV.cellToInt(cellButton.isChecked(), this),
+                Utilities.CSV.unsureCode,
+        };
+
         if (csvwriter != null) {
             csvwriter.writeNext(entry);
         }
@@ -257,6 +278,9 @@ public class SeatbeltSurvey extends AppCompatActivity {
         carGroup.clearCheck();
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
+
+        // Set cellphone button to No
+        cellButton.setChecked(false);
     }
 
     public String [] createEntry(){
@@ -375,7 +399,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
         carButton.setChecked(true);
         twoButton.setChecked(true);
         bothButton.setChecked(true);
-        addRecord(view);
+
     }
 
     public void addTruck2dRecord(View view) {
@@ -386,7 +410,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
         truckButton.setChecked(true);
         twoButton.setChecked(true);
         bothButton.setChecked(true);
-        addRecord(view);
+
     }
 
     public void addVan2dRecord(View view) {
@@ -397,7 +421,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
         vanButton.setChecked(true);
         twoButton.setChecked(true);
         bothButton.setChecked(true);
-        addRecord(view);
+
     }
 
     public void addSuv2dRecord(View view) {
@@ -408,7 +432,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
         suvButton.setChecked(true);
         twoButton.setChecked(true);
         bothButton.setChecked(true);
-        addRecord(view);
+
     }
 
     @Override

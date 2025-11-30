@@ -108,7 +108,6 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         passengerGenderGroup = (RadioGroup)findViewById(R.id.passenger_gender_group);
         passengerButton = (RadioButton)findViewById(R.id.passenger_button);
         maleDriverButton = (RadioButton)findViewById(R.id.male_driver_button);
-        maleDriverButton.setChecked(true);
         bothButton = (RadioButton)findViewById(R.id.both_button);
         malePassengerButton = (RadioButton)findViewById(R.id.male_passenger_button);
         
@@ -195,18 +194,44 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         beltedGroup.clearCheck();
         driverGenderGroup.clearCheck();
         passengerGenderGroup.clearCheck();
+
+        // Set cellphone button to No
+        ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
+        cellButton.setChecked(false);
     }
 
 
     public void add_unsure_record(View view){
-        String [] entry = createEntry();
-        entry[entry.length-1] = Utilities.CSV.unsureCode;
+        ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
+
+        String [] entry = {
+                Integer.toString(entryCount),
+                code,
+                Utilities.CSV.weekdayToInt(calendar.get(Calendar.DAY_OF_WEEK)),
+                Utilities.CSV.daytimeToInt(calendar.get(Calendar.HOUR_OF_DAY)),
+                weather,
+                "0",  // Default vehicle code for unsure
+                Utilities.CSV.cellToInt(cellButton.isChecked(), this),
+                "0",  // Default driver gender code for unsure
+                "1",  // Default passenger gender code for unsure (no passenger)
+                Utilities.CSV.unsureCode,
+        };
+
         if (csvwriter != null) {
             csvwriter.writeNext(entry);
         }
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
+        // Clear all radio button selections
+        carGroup.clearCheck();
+        numberGroup.clearCheck();
+        beltedGroup.clearCheck();
+        driverGenderGroup.clearCheck();
+        passengerGenderGroup.clearCheck();
+
+        // Set cellphone button to No
+        cellButton.setChecked(false);
     }
 
     public String [] createEntry(){
@@ -253,7 +278,6 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         for(int i = 0; i < passengerGenderGroup.getChildCount(); i++){
             ((RadioButton)passengerGenderGroup.getChildAt(i)).setEnabled(true);
         }
-        malePassengerButton.setChecked(true);
     }
 
     @Override
