@@ -5,6 +5,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.*;
 import com.opah.utilities.Utilities;
 
@@ -154,6 +156,10 @@ public class ChildseatSurvey extends AppCompatActivity {
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
+        // Flash animation
+        Animation flash = AnimationUtils.loadAnimation(this, R.anim.flash_animation);
+        entryCountView.startAnimation(flash);
+
         // Clear all radio button selections
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
@@ -168,6 +174,10 @@ public class ChildseatSurvey extends AppCompatActivity {
         csvwriter.writeNext(entry);
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
+
+        // Flash animation
+        Animation flash = AnimationUtils.loadAnimation(this, R.anim.flash_animation);
+        entryCountView.startAnimation(flash);
     }
 
     public String[] createEntry(String type) {

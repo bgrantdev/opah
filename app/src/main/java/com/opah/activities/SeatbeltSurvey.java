@@ -6,6 +6,8 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -102,6 +104,24 @@ public class SeatbeltSurvey extends AppCompatActivity {
         beltedGroup = (RadioGroup)findViewById(R.id.belted_group);
         passengerButton = (RadioButton)findViewById(R.id.passenger_button);
         bothButton = (RadioButton)findViewById(R.id.both_button);
+
+        // Set up listeners for one and two buttons
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton twoButton = (RadioButton)findViewById(R.id.two_button);
+
+        oneButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                disableBeltedOptions(v);
+            }
+        });
+
+        twoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                enableBeltedButtons(v);
+            }
+        });
         
         // Initialize buttons and set click listeners
         unsureButton = (Button)findViewById(R.id.unsure_button);
@@ -236,10 +256,18 @@ public class SeatbeltSurvey extends AppCompatActivity {
         entryCountView.setText(String.format("Entries: %d", entryCount));
         Log.d("SeatbeltSurvey", "Entry count updated to: " + entryCount);
 
+        // Flash animation
+        Animation flash = AnimationUtils.loadAnimation(this, R.anim.flash_animation);
+        entryCountView.startAnimation(flash);
+
         // Clear all radio button selections
         carGroup.clearCheck();
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
+
+        // Re-enable passenger and both buttons
+        passengerButton.setEnabled(true);
+        bothButton.setEnabled(true);
 
         // Set cellphone button to No
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
@@ -249,11 +277,22 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
 
     public void addUnsureRecord(View view){
+        // Validate that vehicle type is selected
+        if (carGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select a vehicle type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         // Ensure calendar is initialized
         if (cal == null) {
             cal = Calendar.getInstance();
         }
 
+        RadioButton carButton = (RadioButton)findViewById(carGroup.getCheckedRadioButtonId());
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
 
         String [] entry = {
@@ -263,7 +302,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
                 Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
                 Utilities.CSV.weatherToInt(weather, this),
                 Utilities.CSV.islandToInt(island, this),
-                "0",  // Default vehicle code for unsure
+                Utilities.CSV.vehicleToInt(carButton.getText().toString(), this),
                 Utilities.CSV.cellToInt(cellButton.isChecked(), this),
                 Utilities.CSV.unsureCode,
         };
@@ -274,10 +313,18 @@ public class SeatbeltSurvey extends AppCompatActivity {
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
+        // Flash animation
+        Animation flash = AnimationUtils.loadAnimation(this, R.anim.flash_animation);
+        entryCountView.startAnimation(flash);
+
         // Clear radio group selections
         carGroup.clearCheck();
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
+
+        // Re-enable passenger and both buttons
+        passengerButton.setEnabled(true);
+        bothButton.setEnabled(true);
 
         // Set cellphone button to No
         cellButton.setChecked(false);

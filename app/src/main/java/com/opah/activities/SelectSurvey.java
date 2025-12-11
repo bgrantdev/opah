@@ -134,9 +134,6 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_misc_survey(View view) {
-        if (!isWithinAllowedTime()) {
-            return;
-        }
         if (!isWeatherSelected()) {
             return;
         }

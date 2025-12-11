@@ -5,6 +5,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -110,7 +112,25 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         maleDriverButton = (RadioButton)findViewById(R.id.male_driver_button);
         bothButton = (RadioButton)findViewById(R.id.both_button);
         malePassengerButton = (RadioButton)findViewById(R.id.male_passenger_button);
-        
+
+        // Set up listeners for one and two buttons
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton twoButton = (RadioButton)findViewById(R.id.two_button);
+
+        oneButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                disable_belted_options(v);
+            }
+        });
+
+        twoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                enable_belted_buttons(v);
+            }
+        });
+
         // Initialize buttons and set click listeners
         unsureButton = (Button)findViewById(R.id.unsure_button);
         nextButton = (Button)findViewById(R.id.next_button);
@@ -188,12 +208,23 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
+        // Flash animation
+        Animation flash = AnimationUtils.loadAnimation(this, R.anim.flash_animation);
+        entryCountView.startAnimation(flash);
+
         // Clear all radio button selections
         carGroup.clearCheck();
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
         driverGenderGroup.clearCheck();
         passengerGenderGroup.clearCheck();
+
+        // Re-enable passenger and both buttons and passenger gender group
+        passengerButton.setEnabled(true);
+        bothButton.setEnabled(true);
+        for(int i = 0; i < passengerGenderGroup.getChildCount(); i++){
+            ((RadioButton)passengerGenderGroup.getChildAt(i)).setEnabled(true);
+        }
 
         // Set cellphone button to No
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
@@ -202,6 +233,17 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
 
 
     public void add_unsure_record(View view){
+        // Validate that vehicle type is selected
+        if (carGroup.getCheckedRadioButtonId() == -1) {
+            new AlertDialog.Builder(this)
+                .setTitle("Selection Required")
+                .setMessage("Please select a vehicle type.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
+        RadioButton carButton = (RadioButton)findViewById(carGroup.getCheckedRadioButtonId());
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
 
         String [] entry = {
@@ -210,7 +252,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
                 Utilities.CSV.weekdayToInt(calendar.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(calendar.get(Calendar.HOUR_OF_DAY)),
                 weather,
-                "0",  // Default vehicle code for unsure
+                Utilities.CSV.vehicleToInt(carButton.getText().toString(), this),
                 Utilities.CSV.cellToInt(cellButton.isChecked(), this),
                 "0",  // Default driver gender code for unsure
                 "1",  // Default passenger gender code for unsure (no passenger)
@@ -223,12 +265,23 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         entryCount++;
         entryCountView.setText(String.format("Entries: %d", entryCount));
 
+        // Flash animation
+        Animation flash = AnimationUtils.loadAnimation(this, R.anim.flash_animation);
+        entryCountView.startAnimation(flash);
+
         // Clear all radio button selections
         carGroup.clearCheck();
         numberGroup.clearCheck();
         beltedGroup.clearCheck();
         driverGenderGroup.clearCheck();
         passengerGenderGroup.clearCheck();
+
+        // Re-enable passenger and both buttons and passenger gender group
+        passengerButton.setEnabled(true);
+        bothButton.setEnabled(true);
+        for(int i = 0; i < passengerGenderGroup.getChildCount(); i++){
+            ((RadioButton)passengerGenderGroup.getChildAt(i)).setEnabled(true);
+        }
 
         // Set cellphone button to No
         cellButton.setChecked(false);
