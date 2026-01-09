@@ -109,6 +109,22 @@ public class SelectSurvey extends AppCompatActivity {
         return true;
     }
 
+    private boolean isWithinChildseatSurveyTime() {
+        Calendar calendar = Calendar.getInstance();
+        int currentHour = calendar.get(Calendar.HOUR_OF_DAY);
+
+        // Check if time is between 7:00 AM and 9:00 AM
+        if (currentHour < 7 || currentHour >= 9) {
+            new AlertDialog.Builder(this)
+                .setTitle("Survey Not Available")
+                .setMessage("This survey can only be launched between 7:00 AM and 9:00 AM.")
+                .setPositiveButton("OK", null)
+                .show();
+            return false;
+        }
+        return true;
+    }
+
     public void launch_seatbelt_survey(View view) {
         if (!isWithinAllowedTime()) {
             return;
@@ -145,7 +161,7 @@ public class SelectSurvey extends AppCompatActivity {
     }
 
     public void launch_childseat_survey(View view) {
-        if (!isWithinAllowedTime()) {
+        if (!isWithinChildseatSurveyTime()) {
             return;
         }
         if (!isWeatherSelected()) {

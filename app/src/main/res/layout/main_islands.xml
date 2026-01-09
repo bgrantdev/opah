@@ -13,7 +13,7 @@
         android:layout_weight="1"
         android:layout_marginBottom="8dp"
         android:text="Oahu"
-        android:textSize="24sp"
+        android:textSize="75sp"
         android:backgroundTint="#708090"
         android:textColor="#FFFFFF" />
 
@@ -24,7 +24,7 @@
         android:layout_weight="1"
         android:layout_marginBottom="8dp"
         android:text="Maui"
-        android:textSize="24sp"
+        android:textSize="75sp"
         android:backgroundTint="#708090"
         android:textColor="#FFFFFF" />
 
@@ -35,7 +35,7 @@
         android:layout_weight="1"
         android:layout_marginBottom="8dp"
         android:text="Hawaii"
-        android:textSize="24sp"
+        android:textSize="75sp"
         android:backgroundTint="#708090"
         android:textColor="#FFFFFF" />
 
@@ -45,7 +45,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:text="Kauai"
-        android:textSize="24sp"
+        android:textSize="75sp"
         android:backgroundTint="#708090"
         android:textColor="#FFFFFF" />
 

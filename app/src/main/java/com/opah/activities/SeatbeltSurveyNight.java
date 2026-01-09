@@ -33,7 +33,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
     private RadioGroup carGroup, numberGroup, beltedGroup, driverGenderGroup, passengerGenderGroup;
     private RadioButton passengerButton, bothButton, malePassengerButton, maleDriverButton;
     private Button unsureButton, nextButton;
-    private static final String weather = "1";
+    private static final String weather = "4";
 
 
     public void onCreate(Bundle savedInstanceState) {
@@ -247,7 +247,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
 
         String [] entry = {
-                Integer.toString(entryCount),
+                Integer.toString(entryCount + 1),
                 code,
                 Utilities.CSV.weekdayToInt(calendar.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(calendar.get(Calendar.HOUR_OF_DAY)),
@@ -301,7 +301,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
             passGender = Utilities.CSV.genderToInt(passGenderButton.getText().toString());
         }
         String [] entry = {
-                Integer.toString(entryCount),
+                Integer.toString(entryCount + 1),
                 code,
                 Utilities.CSV.weekdayToInt(calendar.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(calendar.get(Calendar.HOUR_OF_DAY)),
@@ -311,11 +311,9 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
                 Utilities.CSV.genderToInt(driverGenderButton.getText().toString()),
                 passGender,
                 Utilities.CSV.seatbeltGetCode(numberButton.getText().toString(), beltedButton.getText().toString()),
-
         };
         return entry;
     }
-
 
     public void disable_belted_options(View view) {
         passengerButton.setEnabled(false);
@@ -323,6 +321,13 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         for(int i = 0; i < passengerGenderGroup.getChildCount(); i++){
             ((RadioButton)passengerGenderGroup.getChildAt(i)).setEnabled(false);
         }
+
+        // Clear selections if they were previously selected
+        if (beltedGroup.getCheckedRadioButtonId() == R.id.passenger_button ||
+            beltedGroup.getCheckedRadioButtonId() == R.id.both_button) {
+            beltedGroup.clearCheck();
+        }
+        passengerGenderGroup.clearCheck();
     }
 
     public void enable_belted_buttons(View view) {

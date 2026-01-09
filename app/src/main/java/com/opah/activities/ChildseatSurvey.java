@@ -27,7 +27,7 @@ public class ChildseatSurvey extends AppCompatActivity {
     private Calendar cal;
     private int entryCount;
     private RadioGroup numberGroup, beltedGroup, childGroup, locationGroup, positionGroup, childseatGroup;
-    private RadioButton passengerButton, bothButton;
+    private RadioButton passengerButton, bothButton, frontButton;
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -91,7 +91,25 @@ public class ChildseatSurvey extends AppCompatActivity {
 
         passengerButton = (RadioButton) findViewById(R.id.passenger_button);
         bothButton = (RadioButton) findViewById(R.id.both_button);
+        frontButton = (RadioButton) findViewById(R.id.front_button);
 
+        // Set up listeners for one and two buttons
+        RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
+        RadioButton twoButton = (RadioButton)findViewById(R.id.two_button);
+
+        oneButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                disable_belted_options(v);
+            }
+        });
+
+        twoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                enable_belted_buttons(v);
+            }
+        });
 
     }
 
@@ -127,7 +145,7 @@ public class ChildseatSurvey extends AppCompatActivity {
         if (positionGroup.getCheckedRadioButtonId() == -1) {
             new AlertDialog.Builder(this)
                 .setTitle("Selection Required")
-                .setMessage("Please select the location (front/back).")
+                .setMessage("Please select the position.")
                 .setPositiveButton("OK", null)
                 .show();
             return;
@@ -136,7 +154,7 @@ public class ChildseatSurvey extends AppCompatActivity {
         if (locationGroup.getCheckedRadioButtonId() == -1) {
             new AlertDialog.Builder(this)
                 .setTitle("Selection Required")
-                .setMessage("Please select the position.")
+                .setMessage("Please select the location.")
                 .setPositiveButton("OK", null)
                 .show();
             return;
@@ -167,6 +185,11 @@ public class ChildseatSurvey extends AppCompatActivity {
         positionGroup.clearCheck();
         locationGroup.clearCheck();
         childseatGroup.clearCheck();
+
+        // Re-enable passenger, both, and front buttons
+        passengerButton.setEnabled(true);
+        bothButton.setEnabled(true);
+        frontButton.setEnabled(true);
     }
 
     public void addUnsureRecord(View view) {
@@ -195,7 +218,7 @@ public class ChildseatSurvey extends AppCompatActivity {
             driverCode = Utilities.CSV.unsureCode;
         }
         String[] entry = {
-                Integer.toString(entryCount),
+                Integer.toString(entryCount + 1),
                 code,
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
@@ -213,12 +236,22 @@ public class ChildseatSurvey extends AppCompatActivity {
     public void disable_belted_options(View view) {
         passengerButton.setEnabled(false);
         bothButton.setEnabled(false);
+        frontButton.setEnabled(false);
 
+        // Clear selections if they were previously selected
+        if (beltedGroup.getCheckedRadioButtonId() == R.id.passenger_button ||
+            beltedGroup.getCheckedRadioButtonId() == R.id.both_button) {
+            beltedGroup.clearCheck();
+        }
+        if (locationGroup.getCheckedRadioButtonId() == R.id.front_button) {
+            locationGroup.clearCheck();
+        }
     }
 
     public void enable_belted_buttons(View view) {
         passengerButton.setEnabled(true);
         bothButton.setEnabled(true);
+        frontButton.setEnabled(true);
 
     }
 

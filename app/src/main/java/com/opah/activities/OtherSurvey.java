@@ -24,8 +24,8 @@ import java.util.Calendar;
  */
 public class OtherSurvey extends AppCompatActivity {
 
-
     private RadioGroup backseat_a_group, backseat_b_group, backseat_c_group, backseat_d_group, backseat_e_group, backseat_f_group, backseat_car_group, helmet_vehicle_group, helmet_number_group, helmet_belted_group, truck_number_group, truck_belted_group;
+    private RadioButton truck_passenger_button, truck_both_button, helmet_passenger_button, helmet_both_button;
     private String code, island, weather, time;
     private Utilities.CSVWriter truckWriter, helmetWriter, backseatWriter;
     private File truckFile, helmetFile, backseatFile;
@@ -134,6 +134,10 @@ public class OtherSurvey extends AppCompatActivity {
         //Truck Items
         truck_number_group = (RadioGroup)findViewById(R.id.truck_number_group);
         truck_belted_group = (RadioGroup)findViewById(R.id.truck_belted_group);
+        truck_passenger_button = (RadioButton)findViewById(R.id.truck_passenger_button);
+        truck_both_button = (RadioButton)findViewById(R.id.truck_both_button);
+        helmet_passenger_button = (RadioButton)findViewById(R.id.helmet_passenger_button);
+        helmet_both_button = (RadioButton)findViewById(R.id.helmet_both_button);
 
         if (Utilities.isExternalStorageWritable(this)) {
             File file = Utilities.getAlbumStorageDir(this, "opah");
@@ -217,7 +221,7 @@ public class OtherSurvey extends AppCompatActivity {
         RadioButton fButton = (RadioButton)findViewById(backseat_f_group.getCheckedRadioButtonId());
 
         String [] entry = {
-                Integer.toString(backseatCount),
+                Integer.toString(backseatCount + 1),
                 code,
                 Utilities.CSV.islandToInt(island, this),
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
@@ -236,6 +240,7 @@ public class OtherSurvey extends AppCompatActivity {
         backseatEntryView.setText(String.format("Entries: %d", backseatCount));
 
         // Clear all backseat radio group selections
+        backseat_car_group.clearCheck();
         backseat_a_group.clearCheck();
         backseat_b_group.clearCheck();
         backseat_c_group.clearCheck();
@@ -281,7 +286,7 @@ public class OtherSurvey extends AppCompatActivity {
         RadioButton helmetBeltedButton = (RadioButton)findViewById(helmet_belted_group.getCheckedRadioButtonId());
 
         String [] entry = {
-                Integer.toString(helmetCount),
+                Integer.toString(helmetCount + 1),
                 code,
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
@@ -300,6 +305,10 @@ public class OtherSurvey extends AppCompatActivity {
         helmet_vehicle_group.clearCheck();
         helmet_number_group.clearCheck();
         helmet_belted_group.clearCheck();
+
+        // Re-enable passenger and both buttons
+        helmet_passenger_button.setEnabled(true);
+        helmet_both_button.setEnabled(true);
     }
 
     public void addTruckRecord(View view) {
@@ -335,7 +344,7 @@ public class OtherSurvey extends AppCompatActivity {
 
 
         String [] entry = {
-                Integer.toString(truckCount),
+                Integer.toString(truckCount + 1),
                 code,
                 Utilities.CSV.islandToInt(island, this),
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
@@ -357,6 +366,10 @@ public class OtherSurvey extends AppCompatActivity {
         truck_belted_group.clearCheck();
         truckbedPeopleSpinner.setSelection(0);
         numberChildrenSpinner.setSelection(0);
+
+        // Re-enable passenger and both buttons
+        truck_passenger_button.setEnabled(true);
+        truck_both_button.setEnabled(true);
     }
 
     public void add_truck_record(View view) {
@@ -372,11 +385,27 @@ public class OtherSurvey extends AppCompatActivity {
     }
 
     public void disable_belted_options(View view) {
-        // TODO: Implement disable belted options functionality
+        truck_passenger_button.setEnabled(false);
+        truck_both_button.setEnabled(false);
+        helmet_passenger_button.setEnabled(false);
+        helmet_both_button.setEnabled(false);
+
+        // Clear selections if they were previously selected
+        if (truck_belted_group.getCheckedRadioButtonId() == R.id.truck_passenger_button ||
+            truck_belted_group.getCheckedRadioButtonId() == R.id.truck_both_button) {
+            truck_belted_group.clearCheck();
+        }
+        if (helmet_belted_group.getCheckedRadioButtonId() == R.id.helmet_passenger_button ||
+            helmet_belted_group.getCheckedRadioButtonId() == R.id.helmet_both_button) {
+            helmet_belted_group.clearCheck();
+        }
     }
 
     public void enable_belted_buttons(View view) {
-        // TODO: Implement enable belted buttons functionality
+        truck_passenger_button.setEnabled(true);
+        truck_both_button.setEnabled(true);
+        helmet_passenger_button.setEnabled(true);
+        helmet_both_button.setEnabled(true);
     }
 
     public void clear_truck_form(View view) {
@@ -389,6 +418,10 @@ public class OtherSurvey extends AppCompatActivity {
         Spinner numberChildrenSpinner = (Spinner)findViewById(R.id.number_children_spinner);
         truckbedPeopleSpinner.setSelection(0);
         numberChildrenSpinner.setSelection(0);
+
+        // Re-enable passenger and both buttons
+        truck_passenger_button.setEnabled(true);
+        truck_both_button.setEnabled(true);
     }
 
     public void clear_helmet_form(View view) {
@@ -396,6 +429,10 @@ public class OtherSurvey extends AppCompatActivity {
         helmet_vehicle_group.clearCheck();
         helmet_number_group.clearCheck();
         helmet_belted_group.clearCheck();
+
+        // Re-enable passenger and both buttons
+        helmet_passenger_button.setEnabled(true);
+        helmet_both_button.setEnabled(true);
     }
 
     public void clear_backseat_form(View view) {

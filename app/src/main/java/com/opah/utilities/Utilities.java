@@ -164,7 +164,8 @@ public class Utilities {
 
         public static String weatherToInt(String weather, Context context){
             ArrayList<String> list = new ArrayList<String>(Arrays.asList(context.getResources().getStringArray(R.array.weather)));
-            return Integer.toString((list.indexOf(weather) + 1));
+            //Don't need to add a plus one here because of the empty choice in the index
+            return Integer.toString((list.indexOf(weather)));
         }
 
         public static String vehicleToInt(String vehicle, Context context){

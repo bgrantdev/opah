@@ -296,7 +296,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
         ToggleButton cellButton = (ToggleButton)findViewById(R.id.cell_button);
 
         String [] entry = {
-                Integer.toString(entryCount),
+                Integer.toString(entryCount + 1),
                 code,
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
@@ -342,7 +342,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
         }
 
         String [] entry = {
-                Integer.toString(entryCount),
+                Integer.toString(entryCount + 1),
                 code,
                 Utilities.CSV.weekdayToInt(cal.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(cal.get(Calendar.HOUR_OF_DAY)),
