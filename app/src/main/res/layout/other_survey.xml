@@ -202,7 +202,7 @@
                         android:layout_width="fill_parent"
                         android:layout_height="48dp"
                         android:background="@color/white"
-                        android:entries="@array/number_people"
+                        android:entries="@array/under_twelve_number"
                         android:popupBackground="@color/white">
 
                     </Spinner>
