@@ -252,6 +252,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
                 Utilities.CSV.weekdayToInt(calendar.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(calendar.get(Calendar.HOUR_OF_DAY)),
                 weather,
+                Utilities.CSV.islandToInt(island, this),
                 Utilities.CSV.vehicleToInt(carButton.getText().toString(), this),
                 Utilities.CSV.cellToInt(cellButton.isChecked(), this),
                 "0",  // Default driver gender code for unsure
@@ -306,6 +307,7 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
                 Utilities.CSV.weekdayToInt(calendar.get(Calendar.DAY_OF_WEEK)),
                 Utilities.CSV.daytimeToInt(calendar.get(Calendar.HOUR_OF_DAY)),
                 weather,
+                Utilities.CSV.islandToInt(island, this),
                 Utilities.CSV.vehicleToInt(carButton.getText().toString(), this),
                 Utilities.CSV.cellToInt(cellButton.isChecked(), this),
                 Utilities.CSV.genderToInt(driverGenderButton.getText().toString()),

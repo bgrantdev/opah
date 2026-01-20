@@ -266,22 +266,22 @@ public class Utilities {
 
         public static String positionToInt(String position){
             String code;
-            if (position.equalsIgnoreCase("Front")){
+            if (position.equalsIgnoreCase("Forward")){
                 code = "1";
-            } else {
+            } else if (position.equalsIgnoreCase("Rear")){
                 code = "2";
+            } else {
+                code = "3";
             }
             return code;
         }
 
         public static String locationToInt(String location){
             String code;
-            if (location.equalsIgnoreCase("Forward")){
+            if (location.equalsIgnoreCase("Front")){
                 code = "1";
-            } else if (location.equalsIgnoreCase("Rear")){
-                code = "2";
             } else {
-                code = "3";
+                code = "2";
             }
             return code;
         }
