@@ -41,8 +41,38 @@ public class ChildseatSurvey extends AppCompatActivity {
     @Override
     public void onPause() {
         super.onPause();
-        csvwriter.writeNext(Utilities.CSV.childseatCsvColumns);
-        csvwriter.close();
+        closeCSVWriter();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-open CSV writer if it was closed in onPause
+        if (outPut != null && csvwriter == null) {
+            try {
+                csvwriter = new Utilities.CSVWriter(new FileWriter(outPut, true));
+            } catch (IOException e) {
+                Utilities.raiseErrorMessage(e.toString(), ChildseatSurvey.this);
+            }
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        closeCSVWriter();
+    }
+
+    private void closeCSVWriter() {
+        if (csvwriter != null) {
+            try {
+                csvwriter.writeNext(Utilities.CSV.childseatCsvColumns);
+                csvwriter.close();
+                csvwriter = null;
+            } catch (Exception e) {
+                android.util.Log.e("ChildseatSurvey", "Error closing CSV writer", e);
+            }
+        }
     }
 
     private void initVariables() {

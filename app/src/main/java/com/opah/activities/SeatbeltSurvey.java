@@ -360,7 +360,20 @@ public class SeatbeltSurvey extends AppCompatActivity {
         super.onPause();
         closeCSVWriter();
     }
-    
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-open CSV writer if it was closed in onPause
+        if (outPut != null && csvwriter == null) {
+            try {
+                csvwriter = new Utilities.CSVWriter(new FileWriter(outPut, true));
+            } catch (IOException e) {
+                Utilities.raiseErrorMessage(e.toString(), SeatbeltSurvey.this);
+            }
+        }
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();

@@ -49,7 +49,33 @@ public class OtherSurvey extends AppCompatActivity {
         closeHelmetCSVWriter();
         closeBackseatCSVWriter();
         closeTruckCSVWriter();
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-open CSV writers if they were closed in onPause
+        if (truckFile != null && truckWriter == null) {
+            try {
+                truckWriter = new Utilities.CSVWriter(new FileWriter(truckFile, true));
+            } catch (IOException e) {
+                Utilities.raiseErrorMessage(e.toString(), OtherSurvey.this);
+            }
+        }
+        if (helmetFile != null && helmetWriter == null) {
+            try {
+                helmetWriter = new Utilities.CSVWriter(new FileWriter(helmetFile, true));
+            } catch (IOException e) {
+                Utilities.raiseErrorMessage(e.toString(), OtherSurvey.this);
+            }
+        }
+        if (backseatFile != null && backseatWriter == null) {
+            try {
+                backseatWriter = new Utilities.CSVWriter(new FileWriter(backseatFile, true));
+            } catch (IOException e) {
+                Utilities.raiseErrorMessage(e.toString(), OtherSurvey.this);
+            }
+        }
     }
 
     @Override

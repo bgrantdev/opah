@@ -50,7 +50,20 @@ public class SeatbeltSurveyNight extends AppCompatActivity {
         super.onPause();
         closeCSVWriter();
     }
-    
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Re-open CSV writer if it was closed in onPause
+        if (output != null && csvwriter == null) {
+            try {
+                csvwriter = new Utilities.CSVWriter(new FileWriter(output, true));
+            } catch (IOException e) {
+                Utilities.raiseErrorMessage(e.toString(), SeatbeltSurveyNight.this);
+            }
+        }
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();
