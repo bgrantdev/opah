@@ -282,19 +282,22 @@
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"/>
 
+        <Button
+            android:id="@+id/next_button"
+            android:layout_width="fill_parent"
+            android:layout_height="105dp"
+            android:backgroundTint="#708090"
+            android:text="@string/next"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
     </LinearLayout>
 
     <LinearLayout android:layout_alignParentBottom="true"
                   android:orientation="horizontal"
                   android:layout_width="fill_parent"
                   android:layout_height="wrap_content">
-        <Button android:id="@+id/next_button"
-                android:text="@string/next"
-                android:layout_width="fill_parent"
-                android:layout_height="105dp"
-                android:backgroundTint="#708090"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"/>
+
     </LinearLayout>
 
 
