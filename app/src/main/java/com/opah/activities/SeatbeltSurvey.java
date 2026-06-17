@@ -413,10 +413,10 @@ public class SeatbeltSurvey extends AppCompatActivity {
         carButton.setChecked(true);
         oneButton.setChecked(true);
         driverButton.setChecked(true);
-
+        disableBeltedOptions(view);
 
     }
-    
+
     public void addTruck1dRecord(View view) {
         RadioButton truckButton = (RadioButton)findViewById(R.id.truck_button);
         RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
@@ -425,10 +425,10 @@ public class SeatbeltSurvey extends AppCompatActivity {
         truckButton.setChecked(true);
         oneButton.setChecked(true);
         driverButton.setChecked(true);
-
+        disableBeltedOptions(view);
 
     }
-    
+
     public void addVan1dRecord(View view) {
         RadioButton vanButton = (RadioButton)findViewById(R.id.van_button);
         RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
@@ -437,9 +437,10 @@ public class SeatbeltSurvey extends AppCompatActivity {
         vanButton.setChecked(true);
         oneButton.setChecked(true);
         driverButton.setChecked(true);
+        disableBeltedOptions(view);
 
     }
-    
+
     public void addSuv1dRecord(View view) {
         RadioButton suvButton = (RadioButton)findViewById(R.id.suv_button);
         RadioButton oneButton = (RadioButton)findViewById(R.id.one_button);
@@ -448,9 +449,10 @@ public class SeatbeltSurvey extends AppCompatActivity {
         suvButton.setChecked(true);
         oneButton.setChecked(true);
         driverButton.setChecked(true);
+        disableBeltedOptions(view);
 
     }
-    
+
     public void addCar2dRecord(View view) {
         RadioButton carButton = (RadioButton)findViewById(R.id.car_button);
         RadioButton twoButton = (RadioButton)findViewById(R.id.two_button);
@@ -458,6 +460,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
         carButton.setChecked(true);
         twoButton.setChecked(true);
+        enableBeltedButtons(view);
         bothButton.setChecked(true);
 
     }
@@ -469,6 +472,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
         truckButton.setChecked(true);
         twoButton.setChecked(true);
+        enableBeltedButtons(view);
         bothButton.setChecked(true);
 
     }
@@ -480,6 +484,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
         vanButton.setChecked(true);
         twoButton.setChecked(true);
+        enableBeltedButtons(view);
         bothButton.setChecked(true);
 
     }
@@ -491,6 +496,7 @@ public class SeatbeltSurvey extends AppCompatActivity {
 
         suvButton.setChecked(true);
         twoButton.setChecked(true);
+        enableBeltedButtons(view);
         bothButton.setChecked(true);
 
     }
